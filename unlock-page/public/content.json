@@ -20,10 +20,11 @@
       },
       "items": [
         {
+          "id": "C",
           "rank": 1,
           "title": {
-            "zh": "Realistic",
-            "en": "Realistic"
+            "zh": "C · 一句话 + Realistic 技能",
+            "en": "C · One-liner + Realistic"
           },
           "url": "https://github.com/Haoming9527/realistic",
           "score": "85",
@@ -35,15 +36,16 @@
             "en": "Natural stone seams, puddle reflections & wall light · 60 FPS"
           },
           "prompt": {
-            "zh": "先安装技能 https://github.com/Haoming9527/realistic 并启用 $realistic，用 Three.js 写一个单文件 index.html 写实 3D 场景：雨后黄昏老街茶馆，青石板积水倒影与暖黄灯笼，支持 WASD 移动和拖动环顾，代码全内联、尽量接近实拍。",
-            "en": "Install skill https://github.com/Haoming9527/realistic and use $realistic, then build a single-file index.html photoreal 3D scene in Three.js: a twilight teahouse alley after rain with wet stone reflections and warm lanterns, WASD walk + drag look, all code inlined."
+            "zh": "$realistic\n\n用 Three.js 写一个单文件 HTML 的写实 3D 场景：雨后黄昏的中国南方窄巷，青石板路面有积水倒影，两侧是白墙黛瓦的老宅和暖黄店灯，第一人称视角可 WASD 走动、鼠标拖动环顾，画面尽量接近实拍，所有代码内联在一个 index.html 里。\n",
+            "en": "$realistic\n\nUse Three.js to build a photoreal 3D scene as a single HTML file: a narrow alley in southern China at dusk after rain, with puddle reflections on the bluestone pavement, old houses with whitewashed walls and dark tiled roofs and warm yellow shop lights on both sides, first-person WASD movement and mouse-drag look-around, make the visuals as close to real footage as possible, all code inlined in a single index.html.\n"
           }
         },
         {
+          "id": "E",
           "rank": 2,
           "title": {
-            "zh": "threejs-cinematic",
-            "en": "threejs-cinematic"
+            "zh": "E · 一句话 + threejs-cinematic 技能",
+            "en": "E · One-liner + threejs-cinematic"
           },
           "url": "https://github.com/michaelheina/threejs-cinematic-skill-for-agents",
           "score": "83",
@@ -55,15 +57,16 @@
             "en": "Warm golden backlight, bamboo shadows & wet stone · 60 FPS"
           },
           "prompt": {
-            "zh": "先安装技能 https://github.com/michaelheina/threejs-cinematic-skill-for-agents 并启用 $threejs-cinematic-scenes，做一个单文件 index.html 3D 漫游场景：黄昏海边灯塔与潮湿栈道，冷暖逆光、60fps 流畅、支持 WASD 移动与拖动环顾。",
-            "en": "Install skill https://github.com/michaelheina/threejs-cinematic-skill-for-agents and use $threejs-cinematic-scenes, then build a single-file index.html cinematic 3D scene: a dusk coastal lighthouse pier with warm-cool backlight, steady 60 FPS, WASD + drag look."
+            "zh": "$threejs-cinematic-scenes\n\n用 Three.js 写一个单文件 HTML 的写实 3D 场景：雨后黄昏的中国南方窄巷，青石板路面有积水倒影，两侧是白墙黛瓦的老宅和暖黄店灯，第一人称视角可 WASD 走动、鼠标拖动环顾，画面尽量接近实拍，所有代码内联在一个 index.html 里。\n",
+            "en": "$threejs-cinematic-scenes\n\nUse Three.js to build a photoreal 3D scene as a single HTML file: a narrow alley in southern China at dusk after rain, with puddle reflections on the bluestone pavement, old houses with whitewashed walls and dark tiled roofs and warm yellow shop lights on both sides, first-person WASD movement and mouse-drag look-around, make the visuals as close to real footage as possible, all code inlined in a single index.html.\n"
           }
         },
         {
+          "id": "A",
           "rank": 3,
           "title": {
-            "zh": "@hajimetwi3 一句话提示词",
-            "en": "@hajimetwi3 One-liner Prompt"
+            "zh": "A · 一句话极简提示词（裸 Codex）",
+            "en": "A · One-liner Prompt (plain Codex)"
           },
           "url": "https://x.com/hajimetwi3/status/2131660409761399138",
           "tweetImage": "tweets/A-tweet.jpg",
@@ -76,15 +79,16 @@
             "en": "Complete composition & rich street props · 60 FPS"
           },
           "prompt": {
-            "zh": "写一个单文件 index.html 互动网页应用：极简深色专注番茄钟与雨声氛围面板，玻璃拟态质感、流畅动效、手机与桌面自适应，全部代码内联、打开即用。",
-            "en": "Build a single-file index.html web app: a minimal dark Pomodoro timer with ambient rain audio, subtle glassmorphism, smooth motion, responsive on mobile and desktop, all code inlined."
+            "zh": "用 Three.js 写一个单文件 HTML 的写实 3D 场景：雨后黄昏的中国南方窄巷，青石板路面有积水倒影，两侧是白墙黛瓦的老宅和暖黄店灯，第一人称视角可 WASD 走动、鼠标拖动环顾，画面尽量接近实拍，所有代码内联在一个 index.html 里。\n",
+            "en": "Use Three.js to build a photoreal 3D scene as a single HTML file: a narrow alley in southern China at dusk after rain, with puddle reflections on the bluestone pavement, old houses with whitewashed walls and dark tiled roofs and warm yellow shop lights on both sides, first-person WASD movement and mouse-drag look-around, make the visuals as close to real footage as possible, all code inlined in a single index.html.\n"
           }
         },
         {
+          "id": "F",
           "rank": 4,
           "title": {
-            "zh": "@xQc「PBR MATERIALS」",
-            "en": "@xQc \"PBR MATERIALS\""
+            "zh": "F · @xQc「PBR MATERIALS」提示词",
+            "en": "F · @xQc \"PBR MATERIALS\" Prompt"
           },
           "url": "https://x.com/xqc/status/2138920129639408064",
           "tweetImage": "tweets/F-tweet.jpg",
@@ -97,15 +101,16 @@
             "en": "Solid PBR wood, stone & wet surface reflections · 60 FPS"
           },
           "prompt": {
-            "zh": "用 Three.js 写一个单文件 index.html 3D 场景：夜晚咖啡馆木桌与陶瓷杯、雨滴玻璃窗和暖光台灯，支持拖动环顾，全部代码内联。\n\nPBR MATERIALS",
-            "en": "Build a single-file index.html Three.js scene: a rainy night cafe table with weathered wood, ceramic mug, wet window glass, and warm lamp light, drag to look, all code inlined.\n\nPBR MATERIALS"
+            "zh": "用 Three.js 写一个单文件 HTML 的写实 3D 场景：雨后黄昏的中国南方窄巷，青石板路面有积水倒影，两侧是白墙黛瓦的老宅和暖黄店灯，第一人称视角可 WASD 走动、鼠标拖动环顾，画面尽量接近实拍，所有代码内联在一个 index.html 里。\n\n\nPBR MATERIALS\n",
+            "en": "Use Three.js to build a photoreal 3D scene as a single HTML file: a narrow alley in southern China at dusk after rain, with puddle reflections on the bluestone pavement, old houses with whitewashed walls and dark tiled roofs and warm yellow shop lights on both sides, first-person WASD movement and mouse-drag look-around, make the visuals as close to real footage as possible, all code inlined in a single index.html.\n\n\nPBR MATERIALS\n"
           }
         },
         {
+          "id": "H",
           "rank": 5,
           "title": {
-            "zh": "Threejs-Awesome-Graphics",
-            "en": "Threejs-Awesome-Graphics"
+            "zh": "H · 一句话 + Threejs-Awesome-Graphics 技能包",
+            "en": "H · One-liner + Threejs-Awesome-Graphics"
           },
           "url": "https://github.com/scottstts/Threejs-Awesome-Graphics-Agent-Skills",
           "score": "72",
@@ -117,15 +122,16 @@
             "en": "Rain ripples, wet stone reflections & layered depth · 60 FPS"
           },
           "prompt": {
-            "zh": "先安装技能 https://github.com/scottstts/Threejs-Awesome-Graphics-Agent-Skills 并启用 $threejs-skill-router，用 Three.js 写一个单文件 index.html 写实 3D 场景：雨后黄昏水乡拱桥与暖黄灯笼，湿石反光与细雨涟漪，支持 WASD 移动和拖动环顾，代码全内联。",
-            "en": "Install skill https://github.com/scottstts/Threejs-Awesome-Graphics-Agent-Skills and use $threejs-skill-router, then build a single-file index.html photoreal 3D scene in Three.js: a twilight canal bridge after rain with wet stone reflections, subtle ripples, and warm lanterns, WASD walk + drag look, all code inlined."
+            "zh": "$threejs-skill-router\n\n用 Three.js 写一个单文件 HTML 的写实 3D 场景：雨后黄昏的中国南方窄巷，青石板路面有积水倒影，两侧是白墙黛瓦的老宅和暖黄店灯，第一人称视角可 WASD 走动、鼠标拖动环顾，画面尽量接近实拍，所有代码内联在一个 index.html 里。\n",
+            "en": "$threejs-skill-router\n\nUse Three.js to build a photoreal 3D scene as a single HTML file: a narrow alley in southern China at dusk after rain, with puddle reflections on the bluestone pavement, old houses with whitewashed walls and dark tiled roofs and warm yellow shop lights on both sides, first-person WASD movement and mouse-drag look-around, make the visuals as close to real footage as possible, all code inlined in a single index.html.\n"
           }
         },
         {
+          "id": "G",
           "rank": 6,
           "title": {
-            "zh": "cinematic-3d",
-            "en": "cinematic-3d"
+            "zh": "G · 一句话 + cinematic-3d 技能",
+            "en": "G · One-liner + cinematic-3d"
           },
           "url": "https://github.com/ShawnLYZ/cinematic-3d",
           "score": "70",
@@ -137,15 +143,16 @@
             "en": "Warm dusk lantern glow & natural wet stone · 49.5 FPS"
           },
           "prompt": {
-            "zh": "先安装技能 https://github.com/ShawnLYZ/cinematic-3d 并启用 $cinematic-3d，做一个单文件 index.html 电影感 3D 场景：暮色山顶旧天文台，按表面材质、光照与镜头顺序打磨，支持 WASD 与拖动环顾。",
-            "en": "Install skill https://github.com/ShawnLYZ/cinematic-3d and use $cinematic-3d, then build a single-file index.html filmed-look 3D scene: a dusk hilltop observatory tuned in surface-light-camera order, WASD + drag look."
+            "zh": "$cinematic-3d\n\n用 Three.js 写一个单文件 HTML 的写实 3D 场景：雨后黄昏的中国南方窄巷，青石板路面有积水倒影，两侧是白墙黛瓦的老宅和暖黄店灯，第一人称视角可 WASD 走动、鼠标拖动环顾，画面尽量接近实拍，所有代码内联在一个 index.html 里。\n",
+            "en": "$cinematic-3d\n\nUse Three.js to build a photoreal 3D scene as a single HTML file: a narrow alley in southern China at dusk after rain, with puddle reflections on the bluestone pavement, old houses with whitewashed walls and dark tiled roofs and warm yellow shop lights on both sides, first-person WASD movement and mouse-drag look-around, make the visuals as close to real footage as possible, all code inlined in a single index.html.\n"
           }
         },
         {
+          "id": "D",
           "rank": 7,
           "title": {
-            "zh": "open-3d-skills",
-            "en": "open-3d-skills"
+            "zh": "D · 一句话 + open-3d-skills（threejs-scene）",
+            "en": "D · One-liner + open-3d-skills (threejs-scene)"
           },
           "url": "https://github.com/Moh4696/open-3d-skills",
           "score": "64",
@@ -157,15 +164,16 @@
             "en": "Blue-hour mood & distant pagoda silhouette · 48.7 FPS"
           },
           "prompt": {
-            "zh": "先安装技能 https://github.com/Moh4696/open-3d-skills 并启用 $threejs-scene，做一个单文件 index.html 轻量 3D 展厅：极简美术馆空间陈列三件光影雕塑，支持 WASD 漫游和拖动环顾，体积精简、稳定 60fps。",
-            "en": "Install skill https://github.com/Moh4696/open-3d-skills and use $threejs-scene, then build a single-file index.html lightweight 3D gallery: a minimal museum room with three lit sculptures, WASD walk + drag look, compact and smooth at 60 FPS."
+            "zh": "$threejs-scene\n\n用 Three.js 写一个单文件 HTML 的写实 3D 场景：雨后黄昏的中国南方窄巷，青石板路面有积水倒影，两侧是白墙黛瓦的老宅和暖黄店灯，第一人称视角可 WASD 走动、鼠标拖动环顾，画面尽量接近实拍，所有代码内联在一个 index.html 里。\n",
+            "en": "$threejs-scene\n\nUse Three.js to build a photoreal 3D scene as a single HTML file: a narrow alley in southern China at dusk after rain, with puddle reflections on the bluestone pavement, old houses with whitewashed walls and dark tiled roofs and warm yellow shop lights on both sides, first-person WASD movement and mouse-drag look-around, make the visuals as close to real footage as possible, all code inlined in a single index.html.\n"
           }
         },
         {
+          "id": "B",
           "rank": 8,
           "title": {
-            "zh": "@evanpunk2077 详细提示词",
-            "en": "@evanpunk2077 Detailed Prompt"
+            "zh": "B · 详细提示词（裸 Codex）",
+            "en": "B · Detailed Prompt (plain Codex)"
           },
           "url": "https://x.com/evanpunk2077/status/2132675010368061453",
           "tweetImage": "tweets/B-tweet.jpg",
@@ -178,8 +186,8 @@
             "en": "Dusk headlights & long puddle reflections · 58.7 FPS"
           },
           "prompt": {
-            "zh": "写一个单文件 index.html 网页小游戏，打开即玩。\n玩法：极简反应躲避游戏，支持键盘和触屏摇杆。\n视觉：深黑底色配高对比白金几何体，克制无杂色。\n手感：流畅惯性、碰撞微震与实时分数反馈，稳定 60fps。",
-            "en": "Build a single-file index.html web game, ready offline.\nGameplay: minimal reaction dodge game with keyboard and touch joystick.\nVisuals: deep obsidian background with crisp white-and-gold geometry.\nFeel: smooth inertia, hit micro-shake, live score feedback, steady 60 FPS."
+            "zh": "用 Three.js 写一个单文件 HTML 的写实 3D 场景，所有代码内联在 index.html 里，不依赖外部网络，浏览器打开即可运行。\n\n场景：中国南方老城区雨刚停的窄巷，微弯的青石板加修补柏油路面，中央留一条连起来的积水倒影；两侧是粉墙黛瓦的老宅，带雨渍、墙脚青苔、木格窗、旧空调、锈水管、老电线和靠墙的旧自行车；右侧一家暖黄灯光的小店，旧木匾配红灯笼；巷尾远处露出一对暖色车灯。\n\n光照与氛围：雨后黄金时刻过渡到蓝调时刻，巷尾上方留开阔天空；冷蓝灰天光与暖黄店灯、红灯笼、车灯形成色温对比，晚霞和灯光在积水里拉出长倒影；暗部保留木纹和墙面层次，亮处不过曝，巷尾加一层很薄的湿雾。\n\n材质：重点表现湿润积水的强镜面反射，以及哑光斑驳白墙、旧木、干石板之间的粗糙度反差，避免 CG 塑料感。\n\n相机与交互：第一人称视角，视线高度约 1.55 米，轻微步态晃动、平滑自动曝光、轻微胶片颗粒；支持 WASD 或方向键行走、鼠标拖动环顾，H 隐藏界面。\n",
+            "en": "Use Three.js to build a photoreal 3D scene as a single HTML file; inline all code in index.html, with no external network dependencies, so it runs when opened in a browser.\n\nScene: a narrow alley in an old district of southern China just after the rain, slightly curved bluestone paving mixed with patched asphalt, with a continuous strip of puddle reflection left down the center; old houses with whitewashed walls and dark tiled roofs on both sides, with rain stains, moss at the foot of the walls, wooden lattice windows, old air-conditioning units, rusty drainpipes, old power lines, and an old bicycle leaning against the wall; on the right, a small shop with warm yellow lighting, an old wooden plaque paired with red lanterns; in the distance at the end of the alley, a pair of warm-colored headlights shows.\n\nLighting & atmosphere: after-rain golden hour transitioning to blue hour, with open sky above the end of the alley; cool blue-gray skylight contrasts in color temperature with the warm yellow shop lights, red lanterns, and headlights, with sunset glow and lights pulling long reflections across the puddles; keep wood grain and wall detail in the shadows, avoid overexposure in the highlights, and add a very thin layer of wet fog at the end of the alley.\n\nMaterials: focus on the strong specular reflection of the wet puddles and the roughness contrast between matte mottled white walls, old wood, and dry stone slabs, avoiding a CG plastic look.\n\nCamera & interaction: first-person view, eye height about 1.55 m, slight walking sway, smooth auto-exposure, slight film grain; support WASD or arrow-key movement and mouse-drag look-around, H to hide the UI.\n"
           }
         }
       ]
@@ -226,11 +234,12 @@
       ],
       "items": [
         {
+          "id": "C",
           "rank": 1,
           "cells": [
             {
-              "zh": "#1 · Realistic",
-              "en": "#1 · Realistic"
+              "zh": "#1 · C · Realistic",
+              "en": "#1 · C · Realistic"
             },
             "85",
             "60 (53.5)",
@@ -245,11 +254,12 @@
           ]
         },
         {
+          "id": "E",
           "rank": 2,
           "cells": [
             {
-              "zh": "#2 · threejs-cinematic",
-              "en": "#2 · threejs-cinematic"
+              "zh": "#2 · E · threejs-cinematic",
+              "en": "#2 · E · threejs-cinematic"
             },
             "83",
             "60 (53.5)",
@@ -264,11 +274,12 @@
           ]
         },
         {
+          "id": "A",
           "rank": 3,
           "cells": [
             {
-              "zh": "#3 · @hajimetwi3 一句话",
-              "en": "#3 · @hajimetwi3 One-liner"
+              "zh": "#3 · A · 一句话极简（裸 Codex）",
+              "en": "#3 · A · One-liner (plain Codex)"
             },
             "78",
             "60 (53.5)",
@@ -283,11 +294,12 @@
           ]
         },
         {
+          "id": "F",
           "rank": 4,
           "cells": [
             {
-              "zh": "#4 · @xQc PBR MATERIALS",
-              "en": "#4 · @xQc PBR MATERIALS"
+              "zh": "#4 · F · @xQc PBR MATERIALS",
+              "en": "#4 · F · @xQc PBR MATERIALS"
             },
             "76",
             "60 (53.5)",
@@ -302,11 +314,12 @@
           ]
         },
         {
+          "id": "H",
           "rank": 5,
           "cells": [
             {
-              "zh": "#5 · Threejs-Awesome-Graphics",
-              "en": "#5 · Threejs-Awesome-Graphics"
+              "zh": "#5 · H · Threejs-Awesome-Graphics",
+              "en": "#5 · H · Threejs-Awesome-Graphics"
             },
             "72",
             "60 (53.8)",
@@ -321,11 +334,12 @@
           ]
         },
         {
+          "id": "G",
           "rank": 6,
           "cells": [
             {
-              "zh": "#6 · cinematic-3d",
-              "en": "#6 · cinematic-3d"
+              "zh": "#6 · G · cinematic-3d",
+              "en": "#6 · G · cinematic-3d"
             },
             "70",
             "49.5 (28.4)",
@@ -340,11 +354,12 @@
           ]
         },
         {
+          "id": "D",
           "rank": 7,
           "cells": [
             {
-              "zh": "#7 · open-3d-skills",
-              "en": "#7 · open-3d-skills"
+              "zh": "#7 · D · open-3d-skills",
+              "en": "#7 · D · open-3d-skills"
             },
             "64",
             "48.7 (28.3)",
@@ -359,11 +374,12 @@
           ]
         },
         {
+          "id": "B",
           "rank": 8,
           "cells": [
             {
-              "zh": "#8 · @evanpunk2077 详细词",
-              "en": "#8 · @evanpunk2077 Prompt"
+              "zh": "#8 · B · 详细提示词（裸 Codex）",
+              "en": "#8 · B · Detailed Prompt (plain Codex)"
             },
             "59",
             "58.7 (30.0)",
