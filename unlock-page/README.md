@@ -6,12 +6,12 @@ Zero-dependency static web page (`public/index.html` + `public/content.json`) de
 
 ## Features
 - **Automatic Language Detection**: Detects `navigator.language` on first load (`zh*` selects Simplified Chinese; all other locales fall back to English) and persists manual selection in `localStorage`.
-- **Fullscreen Live 3D Viewer**: Click any benchmark card preview to launch the corresponding self-contained Three.js scene (`public/live/{A..H}/index.html`) inside an in-page fullscreen modal with a smooth `0% -> 100%` loading progress bar and automatic WebGL memory teardown on close.
-- **Mobile Touch Controls**: Automatically shows a bottom-left virtual joystick (`W/A/S/D` bridge) and a right-side drag-to-look surface on touch devices while staying hidden on desktop mouse/keyboard.
-- **Three-Step Unlock Flow**: 1.5-second blurred preview -> post link verification -> follow countdown (3 seconds) -> unlock transition.
+- **Fullscreen Live 3D Viewer**: Click any scene preview to open its single-file Three.js scene (`public/live/{A..H}/index.html`) inside an in-page fullscreen modal with a smooth `0% -> 100%` loading bar and WebGL cleanup on close.
+- **Mobile Touch Controls**: Shows a bottom-left virtual joystick (`W/A/S/D` bridge) and a right-side drag-to-look area on touch devices while staying hidden on desktop mouse/keyboard.
+- **Three-Step Unlock Flow**: Blurred preview -> post link check -> follow countdown -> full content reveal.
 
 ## Sync Live Scenes & Deploy
-`public/live/` is gitignored to avoid duplicating the 40+ MB of single-file HTML scenes already tracked under `../runs/`. Run the sync script before local testing or deployment:
+Run the sync script before local preview or deployment to copy `../runs/{A..H}/index.html` into `public/live/`:
 
 ```bash
 bash scripts/sync-live.sh

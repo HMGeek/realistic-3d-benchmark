@@ -2,7 +2,7 @@
 
 **English** | [简体中文](README.zh-CN.md)
 
-Open-source benchmark comparing **8 community prompts & open-source 3D skills** powered by **GPT-6.3 Astra** on an entry-level Mac, complete with single-file Three.js scenes, runtime metrics, community research archives, and an interactive web showcase.
+Open-source benchmark comparing **8 community prompts & open-source 3D skills** powered by **GPT-6.3 Astra** on an entry-level Mac, complete with single-file Three.js scenes, runtime metrics, and an interactive web showcase.
 
 - **Device**: MacBook Air M1 · 8GB RAM · No dGPU (Apple M1 integrated GPU)
 - **Model**: GPT-6.3 Astra (Reasoning effort: `high`)
@@ -13,7 +13,7 @@ Open-source benchmark comparing **8 community prompts & open-source 3D skills** 
 
 ## Benchmark Leaderboard (100-Point Scale)
 
-All 8 runs (Round 1 `A–E` + Round 2 `F–H`) generated a self-contained single-file Three.js HTML scene of the same twilight rainy alley, then ran sequentially in Chrome on Apple M1 (1440×900) for FPS, load latency, and RSS memory measurements.
+All 8 runs (`A–H`) generated a self-contained single-file Three.js HTML scene of the same twilight rainy alley, then ran sequentially in Chrome on Apple M1 (`1440×900`) to measure FPS, load time, and RSS memory.
 
 | Rank | Approach & Source | Score (/100) | FPS (1% low) | RAM (RSS) | Time | Tokens | Load | File Size | Live HTML |
 |---:|---|---:|---:|---:|---:|---:|---:|---:|---|
@@ -26,7 +26,7 @@ All 8 runs (Round 1 `A–E` + Round 2 `F–H`) generated a self-contained single
 | **#7** | **B · @evanpunk2077 Detailed Prompt** ([@evanpunk2077 post](https://x.com/evanpunk2077/status/2132675010368061453)) | **84** | 58.7 (30.0) | 479 MB | 14.2 min | 2.08M | 2235 ms | 0.72 MB | [`runs/B/index.html`](runs/B/index.html) |
 | **#8** | **D · open-3d-skills** ([Moh4696/open-3d-skills](https://github.com/Moh4696/open-3d-skills)) | **80** | 48.7 (28.3) | 688 MB | 11.7 min | 1.89M | 795 ms | 0.54 MB | [`runs/D/index.html`](runs/D/index.html) |
 
-> **Credits & Scoring**: All third-party skills and community prompts belong to their respective authors (see links above and [report.md](report.md)). The 100-point score is scaled from the 40-point rubric (`Realism /30 + Low-Spec Performance /10`).
+> **Credits & Scoring**: All third-party skills and community prompts belong to their respective authors. The 100-point score scales the 40-point rubric (`Realism /30 + Low-Spec Performance /10`). See [report.md](report.md) for full details.
 
 ---
 
@@ -34,34 +34,32 @@ All 8 runs (Round 1 `A–E` + Round 2 `F–H`) generated a self-contained single
 
 ```text
 realistic-3d-benchmark/
-├── README.md                 # English documentation (default)
-├── README.zh-CN.md           # Simplified Chinese documentation
+├── README.md                 # English overview
+├── README.zh-CN.md           # Simplified Chinese overview
 ├── report.md                 # Full benchmark report (English)
 ├── report.zh-CN.md           # Full benchmark report (Simplified Chinese)
-├── runs/                     # Raw single-file 3D outputs & metrics for runs A–H
+├── runs/                     # Single-file 3D scenes & metrics (A–H)
 │   └── {A..H}/               # index.html, prompt.txt, metrics.json, meta.json
-├── research/                 # Raw community X posts & GitHub skill research
-├── web/                      # Structured benchmark data & reference screenshots
-├── bench/                    # Batch runner, dashboard & Playwright evaluation scripts
+├── research/                 # Community source links & prompt archives
+├── web/                      # Structured benchmark JSON & scene screenshots
+├── bench/                    # Batch runner & Playwright evaluation scripts
 └── unlock-page/              # Interactive web showcase (see unlock-page/README.md)
-    ├── README.md             # Deployment & customization guide (English)
-    ├── README.zh-CN.md       # Deployment & customization guide (Simplified Chinese)
+    ├── README.md
+    ├── README.zh-CN.md
     ├── public/               # Static HTML, content.json, shots/, tweets/
     ├── scripts/sync-live.sh  # Copies runs/{A..H}/index.html -> public/live/{A..H}/
     └── wrangler.toml         # Cloudflare Pages configuration
 ```
 
-> Full-session screen recordings (>200 MB) are excluded from Git to keep cloning fast and lightweight.
-
 ---
 
 ## Quick Start
 
-### 1. Try the 8 Interactive 3D Scenes Offline
+### 1. Run the 8 Interactive 3D Scenes Locally
 Clone the repository and open any `runs/{A..H}/index.html` directly in a desktop browser (`WASD` to move, drag to look).
 
-### 2. Deploy the Interactive Web Showcase
-The showcase supports automatic browser language detection (`zh` / `en`), fullscreen 3D preview with a smooth loading progress bar, and a mobile touch virtual joystick + right-side look pad. See [unlock-page/README.md](unlock-page/README.md) for details:
+### 2. Deploy the Interactive Showcase
+See [unlock-page/README.md](unlock-page/README.md) for details:
 
 ```bash
 cd unlock-page
@@ -70,10 +68,11 @@ npx wrangler@latest pages deploy --project-name orca-unlock-page --branch main
 ```
 
 ### 3. Reproduce the Benchmark
-See `bench/run_batch.py` (orchestrates parallel `gpt-6.3-astra` runs) and `bench/eval_group.cjs` (collects Chrome WebGL FPS, load time, and RSS memory via Playwright).
+- Generation runner: `bench/run_batch.py`
+- Chrome WebGL performance evaluation (FPS, load latency, RSS memory via Playwright): `bench/eval_group.cjs`
 
 ---
 
 ## License
 
-MIT — see [LICENSE](LICENSE). All referenced community skills and prompts remain the work of their respective authors.
+MIT — see [LICENSE](LICENSE). All referenced community skills and prompts belong to their respective authors.

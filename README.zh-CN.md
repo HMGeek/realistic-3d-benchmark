@@ -2,7 +2,7 @@
 
 [English](README.md) | **简体中文**
 
-本仓库整理并开源了在低配 Mac 上使用 **GPT-6.3 Astra** 结合社区开源 3D 技能与社区提示词生成写实 Three.js 单文件 3D 场景的完整横向实测（第一轮 `A–E` + 第二轮 `F–H`，共 8 组），包含原始单文件产物、实测性能数据、社区出处调研以及交互式展示解锁页源码。
+本仓库开源了在低配 Mac 上使用 **GPT-6.3 Astra** 结合 8 种社区提示词与开源 3D 技能生成单文件写实 Three.js 场景的横向实测结果，包含原始可交互 3D 产物、性能数据与交互式展示页源码。
 
 - **实测设备**：MacBook Air M1 · 8GB 内存 · 无独立显卡
 - **实测模型**：GPT-6.3 Astra（思考程度 `high`）
@@ -11,7 +11,9 @@
 
 ---
 
-## 实测排名（A–H 八组 · 百分制）
+## 实测排名（A–H · 百分制）
+
+全部 8 组方案（`A–H`）均针对同一「雨后黄昏中国南方窄巷」场景生成离线单文件 Three.js HTML，并在 Apple M1 核显 Chrome（`1440×900`）下串行采集帧率、加载耗时与内存占用。
 
 | 排名 | 方案与出处 | 评分 (/100) | 帧率 (1% low) | 内存 (RSS) | 耗时 | Token | 加载 | 单文件体积 | 实时场景 |
 |---:|---|---:|---:|---:|---:|---:|---:|---:|---|
@@ -24,7 +26,7 @@
 | **#7** | **B · @evanpunk2077 详细提示词**（[@evanpunk2077 原帖](https://x.com/evanpunk2077/status/2132675010368061453)） | **84** | 58.7 (30.0) | 479 MB | 14.2 分 | 2.08M | 2235 ms | 0.72 MB | [`runs/B/index.html`](runs/B/index.html) |
 | **#8** | **D · open-3d-skills**（[Moh4696/open-3d-skills](https://github.com/Moh4696/open-3d-skills)） | **80** | 48.7 (28.3) | 688 MB | 11.7 分 | 1.89M | 795 ms | 0.54 MB | [`runs/D/index.html`](runs/D/index.html) |
 
-> 说明：所有第三方技能与原帖提示词均归原作者所有，详见 [report.zh-CN.md](report.zh-CN.md) 与 [research/](research/)。百分制评分由原 40 分制（真实感 30 + 低配性能 10）按比例换算。
+> 说明：所有第三方技能与社区提示词均归原作者所有。百分制评分由 40 分制（真实感 30 + 低配性能 10）按比例换算，完整细节见 [report.zh-CN.md](report.zh-CN.md)。
 
 ---
 
@@ -32,34 +34,32 @@
 
 ```text
 realistic-3d-benchmark/
-├── README.md                 # 英文主文档（默认）
-├── README.zh-CN.md           # 简体中文文档
+├── README.md                 # 英文说明
+├── README.zh-CN.md           # 简体中文说明
 ├── report.md                 # 完整实测报告（英文）
 ├── report.zh-CN.md           # 完整实测报告（简体中文）
-├── runs/                     # A–H 八组原始单文件 3D 场景与评测数据
+├── runs/                     # A–H 八组单文件 3D 场景与评测数据
 │   └── {A..H}/               # index.html, prompt.txt, metrics.json, meta.json
-├── research/                 # 社区原帖与 GitHub 开源技能调研资料
-├── web/                      # 结构化对比数据与截图（含两轮结果）
+├── research/                 # 社区原帖与开源技能来源归档
+├── web/                      # 结构化数据与场景截图
 ├── bench/                    # 批量实测与性能采集脚本
-└── unlock-page/              # 交互展示与解锁页源码（见 unlock-page/README.zh-CN.md）
-    ├── README.md             # 部署与说明（英文）
-    ├── README.zh-CN.md       # 部署与说明（简体中文）
+└── unlock-page/              # 交互展示页源码（见 unlock-page/README.zh-CN.md）
+    ├── README.md
+    ├── README.zh-CN.md
     ├── public/               # 静态 HTML、content.json、shots/、tweets/
-    ├── scripts/sync-live.sh  # 从 runs/ 同步 A–H 场景到 public/live/
+    ├── scripts/sync-live.sh  # 同步 runs/{A..H}/index.html 到 public/live/
     └── wrangler.toml         # Cloudflare Pages 配置
 ```
-
-> 原始全过程桌面录屏文件体积超过 200 MB，未直接提交进 Git 仓库以保持轻便。
 
 ---
 
 ## 快速开始
 
-### 1. 本地直接体验 8 个 3D 场景
-克隆仓库后，在浏览器中直接打开 `runs/A/index.html` 至 `runs/H/index.html` 即可离线运行（桌面端支持 WASD 移动、鼠标拖动环顾）。
+### 1. 本地运行 8 个 3D 场景
+克隆仓库后，用桌面浏览器直接打开 `runs/A/index.html` 至 `runs/H/index.html` 即可离线漫游（`WASD` 移动，鼠标拖动环顾）。
 
-### 2. 部署交互展示 / 解锁页
-展示页支持按浏览器语言自动切换中英文、全屏 3D 场景进度条加载、手机触屏虚拟摇杆与右侧滑动转视角，详见 [unlock-page/README.zh-CN.md](unlock-page/README.zh-CN.md)：
+### 2. 部署交互展示页
+详见 [unlock-page/README.zh-CN.md](unlock-page/README.zh-CN.md)：
 
 ```bash
 cd unlock-page
@@ -67,11 +67,12 @@ bash scripts/sync-live.sh
 npx wrangler@latest pages deploy --project-name orca-unlock-page --branch main
 ```
 
-### 3. 复现实测脚本
-批量执行与性能采集脚本位于 `bench/run_batch.py` 和 `bench/eval_group.cjs`。
+### 3. 复现实测
+- 批量生成脚本：`bench/run_batch.py`
+- 性能采集脚本（Playwright Chrome WebGL 帧率、加载与 RSS 内存）：`bench/eval_group.cjs`
 
 ---
 
 ## 开源协议
 
-MIT License — 详见 [LICENSE](LICENSE)。所有引用的社区技能与提示词归原作者所有。
+MIT License — 详见 [LICENSE](LICENSE)。所有引用的社区技能与提示词均归原作者所有。
