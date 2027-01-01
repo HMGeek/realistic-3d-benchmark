@@ -51,8 +51,8 @@
             "en": "Ready prompt · adapted from repo"
           },
           "prompt": {
-            "zh": "先安装技能 https://github.com/scottstts/Threejs-Awesome-Graphics-Agent-Skills 并启用 $threejs-skill-router，再用 GPT-6.3 Astra 和 Three.js 写一个单文件 index.html 写实 3D 场景：雨后黄昏水乡拱桥与暖黄灯笼，湿石反光与细雨涟漪，支持 WASD 移动和拖动环顾，代码全内联。",
-            "en": "Install skill https://github.com/scottstts/Threejs-Awesome-Graphics-Agent-Skills and use $threejs-skill-router, then build a single-file index.html photoreal 3D scene in Three.js with GPT-6.3 Astra: a twilight canal bridge after rain with wet stone reflections, subtle ripples, and warm lanterns, WASD walk + drag look, all code inlined."
+            "zh": "先安装技能 https://github.com/scottstts/Threejs-Awesome-Graphics-Agent-Skills 并启用 $threejs-skill-router，用 Three.js 写一个单文件 index.html 写实 3D 场景：雨后黄昏水乡拱桥与暖黄灯笼，湿石反光与细雨涟漪，支持 WASD 移动和拖动环顾，代码全内联。",
+            "en": "Install skill https://github.com/scottstts/Threejs-Awesome-Graphics-Agent-Skills and use $threejs-skill-router, then build a single-file index.html photoreal 3D scene in Three.js: a twilight canal bridge after rain with wet stone reflections, subtle ripples, and warm lanterns, WASD walk + drag look, all code inlined."
           }
         },
         {
@@ -87,8 +87,8 @@
             "en": "Ready prompt · adapted from repo"
           },
           "prompt": {
-            "zh": "先安装技能 https://github.com/Haoming9527/realistic 并启用 $realistic，再用 GPT-6.3 Astra 和 Three.js 写一个单文件 index.html 写实 3D 场景：雨后黄昏老街茶馆，青石板积水倒影与暖黄灯笼，支持 WASD 移动和拖动环顾，代码全内联、尽量接近实拍。",
-            "en": "Install skill https://github.com/Haoming9527/realistic and use $realistic, then build a single-file index.html photoreal 3D scene in Three.js with GPT-6.3 Astra: a twilight teahouse alley after rain with wet stone reflections and warm lanterns, WASD walk + drag look, all code inlined."
+            "zh": "先安装技能 https://github.com/Haoming9527/realistic 并启用 $realistic，用 Three.js 写一个单文件 index.html 写实 3D 场景：雨后黄昏老街茶馆，青石板积水倒影与暖黄灯笼，支持 WASD 移动和拖动环顾，代码全内联、尽量接近实拍。",
+            "en": "Install skill https://github.com/Haoming9527/realistic and use $realistic, then build a single-file index.html photoreal 3D scene in Three.js: a twilight teahouse alley after rain with wet stone reflections and warm lanterns, WASD walk + drag look, all code inlined."
           }
         },
         {
@@ -119,15 +119,15 @@
             "en": "Ready prompt · adapted from repo"
           },
           "prompt": {
-            "zh": "先安装技能 https://github.com/michaelheina/threejs-cinematic-skill-for-agents 并启用 $threejs-cinematic-scenes，再用 GPT-6.3 Astra 做一个单文件 index.html 3D 漫游场景：黄昏海边灯塔与潮湿栈道，冷暖逆光、60fps 流畅、支持 WASD 移动与拖动环顾。",
-            "en": "Install skill https://github.com/michaelheina/threejs-cinematic-skill-for-agents and use $threejs-cinematic-scenes, then build a single-file index.html cinematic 3D scene with GPT-6.3 Astra: a dusk coastal lighthouse pier with warm-cool backlight, steady 60 FPS, WASD + drag look."
+            "zh": "先安装技能 https://github.com/michaelheina/threejs-cinematic-skill-for-agents 并启用 $threejs-cinematic-scenes，做一个单文件 index.html 3D 漫游场景：黄昏海边灯塔与潮湿栈道，冷暖逆光、60fps 流畅、支持 WASD 移动与拖动环顾。",
+            "en": "Install skill https://github.com/michaelheina/threejs-cinematic-skill-for-agents and use $threejs-cinematic-scenes, then build a single-file index.html cinematic 3D scene: a dusk coastal lighthouse pier with warm-cool backlight, steady 60 FPS, WASD + drag look."
           }
         },
         {
           "rank": 4,
           "title": {
-            "zh": "一句话直出对照（仅用 GPT-6.3 Astra，不加技能）",
-            "en": "One-liner Baseline (GPT-6.3 Astra Only, No Skill)"
+            "zh": "一句话极简提示词",
+            "en": "One-liner Prompt"
           },
           "score": "91",
           "scoreMax": "100",
@@ -136,23 +136,23 @@
           "sources": [
             {
               "label": {
-                "zh": "X 原帖思路 · @hajimetwi3（一句话直出）",
-                "en": "X Post · @hajimetwi3 (one-liner approach)"
+                "zh": "X 原帖 · @hajimetwi3",
+                "en": "X Post · @hajimetwi3"
               },
               "url": "https://x.com/hajimetwi3/status/2131660409761399138"
             }
           ],
           "note": {
-            "zh": "不加技能一句话基准 · 60fps · 2.99 MB",
-            "en": "No-skill one-liner baseline · 60 FPS · 2.99 MB"
+            "zh": "构图饱满 · 60fps · 2.99 MB",
+            "en": "Complete layout · 60 FPS · 2.99 MB"
           },
           "promptLabel": {
-            "zh": "即用提示词 · 改写自原帖一句思路",
+            "zh": "即用提示词 · 改写自原帖思路",
             "en": "Ready prompt · adapted from post"
           },
           "prompt": {
-            "zh": "仅用 GPT-6.3 Astra（不加技能）写一个单文件 index.html 互动网页应用：极简深色专注番茄钟与雨声氛围面板，玻璃拟态质感、流畅动效、手机与桌面自适应，全部代码内联、打开即用。",
-            "en": "Use GPT-6.3 Astra only (no skill) to build a single-file index.html web app: a minimal dark Pomodoro timer with ambient rain audio, subtle glassmorphism, smooth motion, responsive on mobile and desktop, all code inlined."
+            "zh": "写一个单文件 index.html 互动网页应用：极简深色专注番茄钟与雨声氛围面板，玻璃拟态质感、流畅动效、手机与桌面自适应，全部代码内联、打开即用。",
+            "en": "Build a single-file index.html web app: a minimal dark Pomodoro timer with ambient rain audio, subtle glassmorphism, smooth motion, responsive on mobile and desktop, all code inlined."
           }
         },
         {
@@ -162,8 +162,8 @@
             "en": "5th · Tied at 91"
           },
           "title": {
-            "zh": "@xQc「PBR MATERIALS」提示词加法（不加技能）",
-            "en": "@xQc \"PBR MATERIALS\" Prompt Trick (No Skill)"
+            "zh": "@xQc「PBR MATERIALS」提示词",
+            "en": "@xQc \"PBR MATERIALS\" Prompt"
           },
           "score": "91",
           "scoreMax": "100",
@@ -179,16 +179,16 @@
             }
           ],
           "note": {
-            "zh": "仅末尾加一句 PBR MATERIALS · 材质反光更扎实 · 60fps",
-            "en": "Just append PBR MATERIALS · stronger surface reflections · 60 FPS"
+            "zh": "末尾加 PBR MATERIALS · 材质反光更扎实 · 60fps",
+            "en": "Append PBR MATERIALS · stronger surface reflections · 60 FPS"
           },
           "promptLabel": {
             "zh": "即用提示词 · 保留 @xQc 原帖后缀",
             "en": "Ready prompt · with @xQc's exact suffix"
           },
           "prompt": {
-            "zh": "仅用 GPT-6.3 Astra（不加技能）用 Three.js 写一个单文件 index.html 3D 场景：夜晚咖啡馆木桌与陶瓷杯、雨滴玻璃窗和暖光台灯，支持拖动环顾，全部代码内联。\n\nPBR MATERIALS",
-            "en": "Use GPT-6.3 Astra only (no skill) to build a single-file index.html Three.js scene: a rainy night cafe table with weathered wood, ceramic mug, wet window glass, and warm lamp light, drag to look, all code inlined.\n\nPBR MATERIALS"
+            "zh": "用 Three.js 写一个单文件 index.html 3D 场景：夜晚咖啡馆木桌与陶瓷杯、雨滴玻璃窗和暖光台灯，支持拖动环顾，全部代码内联。\n\nPBR MATERIALS",
+            "en": "Build a single-file index.html Three.js scene: a rainy night cafe table with weathered wood, ceramic mug, wet window glass, and warm lamp light, drag to look, all code inlined.\n\nPBR MATERIALS"
           }
         },
         {
@@ -219,15 +219,15 @@
             "en": "Ready prompt · adapted from repo"
           },
           "prompt": {
-            "zh": "先安装技能 https://github.com/ShawnLYZ/cinematic-3d 并启用 $cinematic-3d，再用 GPT-6.3 Astra 做一个单文件 index.html 电影感 3D 场景：暮色山顶旧天文台，按表面材质、光照与镜头顺序打磨，支持 WASD 与拖动环顾。",
-            "en": "Install skill https://github.com/ShawnLYZ/cinematic-3d and use $cinematic-3d, then build a single-file index.html filmed-look 3D scene with GPT-6.3 Astra: a dusk hilltop observatory tuned in surface-light-camera order, WASD + drag look."
+            "zh": "先安装技能 https://github.com/ShawnLYZ/cinematic-3d 并启用 $cinematic-3d，做一个单文件 index.html 电影感 3D 场景：暮色山顶旧天文台，按表面材质、光照与镜头顺序打磨，支持 WASD 与拖动环顾。",
+            "en": "Install skill https://github.com/ShawnLYZ/cinematic-3d and use $cinematic-3d, then build a single-file index.html filmed-look 3D scene: a dusk hilltop observatory tuned in surface-light-camera order, WASD + drag look."
           }
         },
         {
           "rank": 7,
           "title": {
-            "zh": "@evanpunk2077 详细提示词（不加技能）",
-            "en": "@evanpunk2077 Detailed Prompt (No Skill)"
+            "zh": "@evanpunk2077 详细提示词",
+            "en": "@evanpunk2077 Detailed Prompt"
           },
           "score": "84",
           "scoreMax": "100",
@@ -243,7 +243,7 @@
             }
           ],
           "note": {
-            "zh": "车灯倒影突出 · 内存仅 479 MB · 1% low 30fps",
+            "zh": "车灯倒影突出 · 内存 479 MB · 1% low 30fps",
             "en": "Vivid reflections · 479 MB RAM · 1% low 30 FPS"
           },
           "promptLabel": {
@@ -251,8 +251,8 @@
             "en": "Ready prompt · adapted from @evanpunk2077"
           },
           "prompt": {
-            "zh": "仅用 GPT-6.3 Astra（不加技能）写一个单文件 index.html 网页小游戏，打开即玩。\n玩法：极简反应躲避游戏，支持键盘和触屏摇杆。\n视觉：深黑底色配高对比白金几何体，克制无杂色。\n手感：流畅惯性、碰撞微震与实时分数反馈，稳定 60fps。",
-            "en": "Use GPT-6.3 Astra only (no skill) to build a single-file index.html web game, ready offline.\nGameplay: minimal reaction dodge game with keyboard and touch joystick.\nVisuals: deep obsidian background with crisp white-and-gold geometry.\nFeel: smooth inertia, hit micro-shake, live score feedback, steady 60 FPS."
+            "zh": "写一个单文件 index.html 网页小游戏，打开即玩。\n玩法：极简反应躲避游戏，支持键盘和触屏摇杆。\n视觉：深黑底色配高对比白金几何体，克制无杂色。\n手感：流畅惯性、碰撞微震与实时分数反馈，稳定 60fps。",
+            "en": "Build a single-file index.html web game, ready offline.\nGameplay: minimal reaction dodge game with keyboard and touch joystick.\nVisuals: deep obsidian background with crisp white-and-gold geometry.\nFeel: smooth inertia, hit micro-shake, live score feedback, steady 60 FPS."
           }
         },
         {
@@ -283,8 +283,8 @@
             "en": "Ready prompt · adapted from repo"
           },
           "prompt": {
-            "zh": "先安装技能 https://github.com/Moh4696/open-3d-skills 并启用 $threejs-scene，再用 GPT-6.3 Astra 做一个单文件 index.html 轻量 3D 展厅：极简美术馆空间陈列三件光影雕塑，支持 WASD 漫游和拖动环顾，体积精简、稳定 60fps。",
-            "en": "Install skill https://github.com/Moh4696/open-3d-skills and use $threejs-scene, then build a single-file index.html lightweight 3D gallery with GPT-6.3 Astra: a minimal museum room with three lit sculptures, WASD walk + drag look, compact and smooth at 60 FPS."
+            "zh": "先安装技能 https://github.com/Moh4696/open-3d-skills 并启用 $threejs-scene，做一个单文件 index.html 轻量 3D 展厅：极简美术馆空间陈列三件光影雕塑，支持 WASD 漫游和拖动环顾，体积精简、稳定 60fps。",
+            "en": "Install skill https://github.com/Moh4696/open-3d-skills and use $threejs-scene, then build a single-file index.html lightweight 3D gallery: a minimal museum room with three lit sculptures, WASD walk + drag look, compact and smooth at 60 FPS."
           }
         }
       ]
@@ -296,54 +296,24 @@
         "en": "Detailed Data (8 Runs A–H)"
       },
       "columns": [
-        {
-          "zh": "排名与方案",
-          "en": "Rank & Run"
-        },
-        {
-          "zh": "评分",
-          "en": "Score"
-        },
-        {
-          "zh": "帧率 (1% low)",
-          "en": "FPS (1% low)"
-        },
-        {
-          "zh": "内存",
-          "en": "RAM"
-        },
-        {
-          "zh": "耗时",
-          "en": "Time"
-        },
-        {
-          "zh": "Token",
-          "en": "Tokens"
-        },
-        {
-          "zh": "加载",
-          "en": "Load"
-        },
-        {
-          "zh": "体积",
-          "en": "Size"
-        }
+        { "zh": "排名与方案", "en": "Rank & Run" },
+        { "zh": "评分", "en": "Score" },
+        { "zh": "帧率 (1% low)", "en": "FPS (1% low)" },
+        { "zh": "内存", "en": "RAM" },
+        { "zh": "耗时", "en": "Time" },
+        { "zh": "Token", "en": "Tokens" },
+        { "zh": "加载", "en": "Load" },
+        { "zh": "体积", "en": "Size" }
       ],
       "items": [
         {
           "rank": 1,
           "cells": [
-            {
-              "zh": "#1 · H · Threejs-Awesome-Graphics",
-              "en": "#1 · H · Threejs-Awesome-Graphics"
-            },
+            { "zh": "#1 · H · Threejs-Awesome-Graphics", "en": "#1 · H · Threejs-Awesome-Graphics" },
             "94",
             "60 (53.8)",
             "975 MB",
-            {
-              "zh": "17.7 分",
-              "en": "17.7 min"
-            },
+            { "zh": "17.7 分", "en": "17.7 min" },
             "4.16M",
             "1003 ms",
             "14.58 MB"
@@ -352,17 +322,11 @@
         {
           "rank": 2,
           "cells": [
-            {
-              "zh": "#2 · C · Realistic",
-              "en": "#2 · C · Realistic"
-            },
+            { "zh": "#2 · C · Realistic", "en": "#2 · C · Realistic" },
             "94",
             "60 (53.5)",
             "1.03 GB",
-            {
-              "zh": "25.6 分",
-              "en": "25.6 min"
-            },
+            { "zh": "25.6 分", "en": "25.6 min" },
             "10.69M",
             "932 ms",
             "11.39 MB"
@@ -371,17 +335,11 @@
         {
           "rank": 3,
           "cells": [
-            {
-              "zh": "#3 · E · threejs-cinematic",
-              "en": "#3 · E · threejs-cinematic"
-            },
+            { "zh": "#3 · E · threejs-cinematic", "en": "#3 · E · threejs-cinematic" },
             "93",
             "60 (53.5)",
             "684 MB",
-            {
-              "zh": "13.7 分",
-              "en": "13.7 min"
-            },
+            { "zh": "13.7 分", "en": "13.7 min" },
             "3.13M",
             "847 ms",
             "3.88 MB"
@@ -390,17 +348,11 @@
         {
           "rank": 4,
           "cells": [
-            {
-              "zh": "#4 · A · 一句话对照（无技能）",
-              "en": "#4 · A · One-liner (No Skill)"
-            },
+            { "zh": "#4 · A · 一句话提示词", "en": "#4 · A · One-liner Prompt" },
             "91",
             "60 (53.5)",
             "521 MB",
-            {
-              "zh": "12.7 分",
-              "en": "12.7 min"
-            },
+            { "zh": "12.7 分", "en": "12.7 min" },
             "2.46M",
             "1749 ms",
             "2.99 MB"
@@ -409,17 +361,11 @@
         {
           "rank": 5,
           "cells": [
-            {
-              "zh": "#5 · F · @xQc PBR MATERIALS",
-              "en": "#5 · F · @xQc PBR MATERIALS"
-            },
+            { "zh": "#5 · F · @xQc PBR MATERIALS", "en": "#5 · F · @xQc PBR MATERIALS" },
             "91",
             "60 (53.5)",
             "845 MB",
-            {
-              "zh": "13.0 分",
-              "en": "13.0 min"
-            },
+            { "zh": "13.0 分", "en": "13.0 min" },
             "2.59M",
             "588 ms",
             "7.04 MB"
@@ -428,17 +374,11 @@
         {
           "rank": 6,
           "cells": [
-            {
-              "zh": "#6 · G · cinematic-3d",
-              "en": "#6 · G · cinematic-3d"
-            },
+            { "zh": "#6 · G · cinematic-3d", "en": "#6 · G · cinematic-3d" },
             "85",
             "49.5 (28.4)",
             "519 MB",
-            {
-              "zh": "14.8 分",
-              "en": "14.8 min"
-            },
+            { "zh": "14.8 分", "en": "14.8 min" },
             "4.31M",
             "4392 ms",
             "0.91 MB"
@@ -447,17 +387,11 @@
         {
           "rank": 7,
           "cells": [
-            {
-              "zh": "#7 · B · @evanpunk2077 详细词",
-              "en": "#7 · B · @evanpunk2077 Prompt"
-            },
+            { "zh": "#7 · B · @evanpunk2077 详细词", "en": "#7 · B · @evanpunk2077 Prompt" },
             "84",
             "58.7 (30.0)",
             "479 MB",
-            {
-              "zh": "14.2 分",
-              "en": "14.2 min"
-            },
+            { "zh": "14.2 分", "en": "14.2 min" },
             "2.08M",
             "2235 ms",
             "0.72 MB"
@@ -466,17 +400,11 @@
         {
           "rank": 8,
           "cells": [
-            {
-              "zh": "#8 · D · open-3d-skills",
-              "en": "#8 · D · open-3d-skills"
-            },
+            { "zh": "#8 · D · open-3d-skills", "en": "#8 · D · open-3d-skills" },
             "80",
             "48.7 (28.3)",
             "688 MB",
-            {
-              "zh": "11.7 分",
-              "en": "11.7 min"
-            },
+            { "zh": "11.7 分", "en": "11.7 min" },
             "1.89M",
             "795 ms",
             "0.54 MB"
