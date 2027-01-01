@@ -10,7 +10,7 @@
 本仓库整理并开源了在低配笔记本上使用 **GPT-6.3 Astra** 结合社区开源 3D 技能与爆火提示词生成写实 Three.js 单文件 3D 场景的完整横向实测数据（第一轮 A–E + 第二轮 F–H，共 8 组）、原始产物与交互式展示页。
 
 - **实测设备**：MacBook Air M1 · 8GB 内存 · 无独立显卡
-- **实测模型**：GPT-6.3 Astra
+- **实测模型**：GPT-6.3 Astra（思考程度 `high`）
 - **在线体验**：https://orca-unlock-page.pages.dev/
 
 ### 实测排名（A–H 八组 · 百分制）
@@ -67,7 +67,7 @@ npx wrangler@latest pages deploy --project-name orca-unlock-page --branch main
 This repository open-sources the 8-run benchmark (Round 1 A–E + Round 2 F–H), raw Three.js single-file outputs, community research, and interactive showcase page comparing open-source 3D skills and community prompts powered by **GPT-6.3 Astra** on an entry-level Mac.
 
 - **Device**: MacBook Air M1 · 8GB RAM · No dGPU
-- **Model**: GPT-6.3 Astra
+- **Model**: GPT-6.3 Astra (Reasoning effort: `high`)
 - **Live Page**: https://orca-unlock-page.pages.dev/
 
 ### Benchmark Results (A–H · 100-Point Scale)

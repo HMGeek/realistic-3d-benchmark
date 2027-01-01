@@ -1,7 +1,7 @@
 {
   "deviceModel": {
-    "zh": "MacBook Air M1 · 8GB 无独显 ｜ GPT-6.3 Astra",
-    "en": "MacBook Air M1 · 8GB No dGPU ｜ GPT-6.3 Astra"
+    "zh": "MacBook Air M1 · 8GB 无独显 ｜ GPT-6.3 Astra · 思考程度 high",
+    "en": "MacBook Air M1 · 8GB No dGPU ｜ GPT-6.3 Astra · Reasoning effort high"
   },
   "title": {
     "zh": "GPT-6.3 Astra 写实 3D 实测",
