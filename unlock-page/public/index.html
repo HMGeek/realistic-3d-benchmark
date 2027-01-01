@@ -125,7 +125,7 @@ svg { display: block; flex: none; }
 }
 body.scene-open .page { visibility: hidden; }
 
-/* 极简无框顶栏：最顶部一行直出实测设备与实测模型 */
+/* 极简无框顶栏：最顶部一行呈现设备与模型 */
 header {
   display: flex;
   align-items: center;
@@ -160,25 +160,10 @@ header {
 .language [aria-pressed="true"] { color: var(--text); }
 .language .sep { opacity: 0.35; user-select: none; }
 
-/* 杂志刊头区 */
+/* 主内容区：顶部去掉多余大标题与说明，直接进入榜单 */
 main {
-  margin: 34px 0 auto;
+  margin: 22px 0 auto;
   overflow-wrap: anywhere;
-}
-.hero-head { margin-bottom: 36px; }
-h1 {
-  font-size: clamp(25px, 6.6vw, 40px);
-  line-height: 1.16;
-  font-weight: 680;
-  letter-spacing: -0.035em;
-  color: var(--text);
-  text-wrap: balance;
-}
-#tagline {
-  margin-top: 12px;
-  font-size: clamp(13.5px, 3.5vw, 15px);
-  color: var(--text-2);
-  letter-spacing: 0.005em;
 }
 
 /* 锁定预览与解锁过渡 */
@@ -368,6 +353,20 @@ h2 {
   letter-spacing: -0.02em;
   color: var(--text);
 }
+.title-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: inherit;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+  padding-bottom: 1px;
+}
+.title-link .icon {
+  width: 14px;
+  height: 14px;
+  color: var(--text-3);
+  transition: color 0.2s ease, transform 0.2s var(--ease);
+}
 .score-col {
   display: flex;
   flex-direction: column;
@@ -406,30 +405,6 @@ h2 {
   background: var(--gold);
 }
 
-/* 真实可点击的社区引用来源链接（无方框，克制文字链接） */
-.source-list {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px 14px;
-}
-.source-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  font-size: 13px;
-  font-weight: 540;
-  color: var(--gold);
-  border-bottom: 1px solid rgba(223, 192, 138, 0.28);
-  padding-bottom: 1px;
-  max-width: 100%;
-  overflow-wrap: anywhere;
-}
-.source-link .icon {
-  width: 12px;
-  height: 12px;
-  opacity: 0.85;
-}
 .note-line {
   font-size: 13.5px;
   line-height: 1.55;
@@ -442,22 +417,11 @@ h2 {
   border-left: 2px solid rgba(255, 255, 255, 0.22);
   display: flex;
   flex-direction: column;
-  gap: 9px;
+  align-items: flex-start;
+  gap: 10px;
 }
 .entry-row[data-rank="1"] .prompt-block {
   border-left-color: var(--gold-border);
-}
-.prompt-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-}
-.prompt-label {
-  font-size: 11.5px;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  color: var(--text-3);
 }
 .copy {
   display: inline-flex;
@@ -484,6 +448,20 @@ h2 {
   color: var(--text);
   white-space: pre-wrap;
   user-select: text;
+}
+/* X 原帖可点击推文截图（干净扁平，无多余外框嵌套） */
+.tweet-shot {
+  display: block;
+  width: min(100%, 420px);
+  border-radius: 12px;
+  overflow: hidden;
+  opacity: 0.94;
+  transition: opacity 0.2s ease, transform 0.25s var(--ease);
+}
+.tweet-shot img {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
 /* =========================================================
@@ -1047,7 +1025,9 @@ html:has(dialog[open]) { overflow: hidden; }
 @media (hover: hover) {
   .shot-wrap:hover img { transform: scale(1.03); }
   .shot-wrap:hover .play-pill { background: #ffffff; transform: translateY(-1px); }
-  .source-link:hover { color: #f0d7a8; border-bottom-color: rgba(240, 215, 168, 0.65); }
+  .tweet-shot:hover { opacity: 1; transform: translateY(-1px); }
+  .title-link:hover { color: var(--gold); border-bottom-color: var(--gold-border); }
+  .title-link:hover .icon { color: var(--gold); transform: translate(1px, -1px); }
   .copy:hover { background: var(--solid-btn-hover); }
   .language button:hover { color: var(--text); }
   .submit:hover, #close:hover, .viewer-close:hover {
@@ -1067,10 +1047,9 @@ html:has(dialog[open]) { overflow: hidden; }
 
 /* 桌面端杂志双栏平铺（零卡片嵌套） */
 @media (min-width: 820px) {
-  .page { padding-top: 30px; padding-bottom: 84px; }
-  main { margin-top: 48px; }
-  .hero-head { margin-bottom: 48px; }
-  section { margin-top: 72px; }
+  .page { padding-top: 26px; padding-bottom: 84px; }
+  main { margin-top: 30px; }
+  section { margin-top: 64px; }
   .entry-row {
     display: grid;
     grid-template-columns: 1fr 1.12fr;
@@ -1128,10 +1107,7 @@ html:has(dialog[open]) { overflow: hidden; }
   </header>
 
   <main>
-    <div class="hero-head">
-      <h1 tabindex="-1"></h1>
-      <p id="tagline"></p>
-    </div>
+    <h1 class="sr" tabindex="-1"></h1>
     <div class="preview">
       <div id="content" inert></div>
       <div class="veil" aria-hidden="true"></div>
@@ -1276,40 +1252,24 @@ const DEFAULT_CONTENT = {
     {
       "type": "compare",
       "title": {
-        "zh": "排名与提示词（A–H 八组）",
-        "en": "Ranking & Prompts (8 Runs A–H)"
+        "zh": "",
+        "en": ""
       },
       "items": [
         {
           "rank": 1,
-          "rankLabel": {
-            "zh": "第 1 名 · 最高分",
-            "en": "1st · Top Score"
-          },
           "title": {
-            "zh": "Threejs-Awesome-Graphics 技能包",
-            "en": "Threejs-Awesome-Graphics Skills"
+            "zh": "Threejs-Awesome-Graphics",
+            "en": "Threejs-Awesome-Graphics"
           },
+          "url": "https://github.com/scottstts/Threejs-Awesome-Graphics-Agent-Skills",
           "score": "94",
           "scoreMax": "100",
           "image": "shots/H-scene.jpg",
           "live": "live/H/index.html",
-          "sources": [
-            {
-              "label": {
-                "zh": "GitHub · scottstts/Threejs-Awesome-Graphics-Agent-Skills",
-                "en": "GitHub · scottstts/Threejs-Awesome-Graphics-Agent-Skills"
-              },
-              "url": "https://github.com/scottstts/Threejs-Awesome-Graphics-Agent-Skills"
-            }
-          ],
           "note": {
-            "zh": "雨面涟漪与层次最完整 · 60fps · 耗时比 C 少 30%",
-            "en": "Richest ripples & depth · 60 FPS · 30% faster than C"
-          },
-          "promptLabel": {
-            "zh": "即用提示词 · 按仓库用法改写",
-            "en": "Ready prompt · adapted from repo"
+            "zh": "雨面涟漪、湿石反光与远景层次完整 · 60fps",
+            "en": "Rain ripples, wet stone reflections & layered depth · 60 FPS"
           },
           "prompt": {
             "zh": "先安装技能 https://github.com/scottstts/Threejs-Awesome-Graphics-Agent-Skills 并启用 $threejs-skill-router，用 Three.js 写一个单文件 index.html 写实 3D 场景：雨后黄昏水乡拱桥与暖黄灯笼，湿石反光与细雨涟漪，支持 WASD 移动和拖动环顾，代码全内联。",
@@ -1318,34 +1278,18 @@ const DEFAULT_CONTENT = {
         },
         {
           "rank": 2,
-          "rankLabel": {
-            "zh": "第 2 名 · 并列 94 分",
-            "en": "2nd · Tied at 94"
-          },
           "title": {
-            "zh": "Realistic 开源技能",
-            "en": "Realistic Open-Source Skill"
+            "zh": "Realistic",
+            "en": "Realistic"
           },
+          "url": "https://github.com/Haoming9527/realistic",
           "score": "94",
           "scoreMax": "100",
           "image": "shots/C-scene.jpg",
           "live": "live/C/index.html",
-          "sources": [
-            {
-              "label": {
-                "zh": "GitHub · Haoming9527/realistic",
-                "en": "GitHub · Haoming9527/realistic"
-              },
-              "url": "https://github.com/Haoming9527/realistic"
-            }
-          ],
           "note": {
-            "zh": "石板与墙面光感最接近实拍 · 60fps · 耗时与内存最高",
-            "en": "Most photographic stone & wall light · 60 FPS · highest RAM & time"
-          },
-          "promptLabel": {
-            "zh": "即用提示词 · 按仓库用法改写",
-            "en": "Ready prompt · adapted from repo"
+            "zh": "石板缝、积水倒影与墙面受光自然 · 60fps",
+            "en": "Natural stone seams, puddle reflections & wall light · 60 FPS"
           },
           "prompt": {
             "zh": "先安装技能 https://github.com/Haoming9527/realistic 并启用 $realistic，用 Three.js 写一个单文件 index.html 写实 3D 场景：雨后黄昏老街茶馆，青石板积水倒影与暖黄灯笼，支持 WASD 移动和拖动环顾，代码全内联、尽量接近实拍。",
@@ -1355,29 +1299,17 @@ const DEFAULT_CONTENT = {
         {
           "rank": 3,
           "title": {
-            "zh": "threejs-cinematic 开源技能",
-            "en": "threejs-cinematic Open-Source Skill"
+            "zh": "threejs-cinematic",
+            "en": "threejs-cinematic"
           },
+          "url": "https://github.com/michaelheina/threejs-cinematic-skill-for-agents",
           "score": "93",
           "scoreMax": "100",
           "image": "shots/E-scene.jpg",
           "live": "live/E/index.html",
-          "sources": [
-            {
-              "label": {
-                "zh": "GitHub · michaelheina/threejs-cinematic-skill-for-agents",
-                "en": "GitHub · michaelheina/threejs-cinematic-skill-for-agents"
-              },
-              "url": "https://github.com/michaelheina/threejs-cinematic-skill-for-agents"
-            }
-          ],
           "note": {
-            "zh": "电影感最强 · 60fps · 仅 3.88 MB 最均衡",
-            "en": "Most cinematic · 60 FPS · balanced at 3.88 MB"
-          },
-          "promptLabel": {
-            "zh": "即用提示词 · 按仓库用法改写",
-            "en": "Ready prompt · adapted from repo"
+            "zh": "暖金逆光、竹影与湿石电影氛围 · 60fps",
+            "en": "Warm golden backlight, bamboo shadows & wet stone · 60 FPS"
           },
           "prompt": {
             "zh": "先安装技能 https://github.com/michaelheina/threejs-cinematic-skill-for-agents 并启用 $threejs-cinematic-scenes，做一个单文件 index.html 3D 漫游场景：黄昏海边灯塔与潮湿栈道，冷暖逆光、60fps 流畅、支持 WASD 移动与拖动环顾。",
@@ -1387,29 +1319,18 @@ const DEFAULT_CONTENT = {
         {
           "rank": 4,
           "title": {
-            "zh": "一句话极简提示词",
-            "en": "One-liner Prompt"
+            "zh": "@hajimetwi3 一句话提示词",
+            "en": "@hajimetwi3 One-liner Prompt"
           },
+          "url": "https://x.com/hajimetwi3/status/2131660409761399138",
+          "tweetImage": "tweets/A-tweet.jpg",
           "score": "91",
           "scoreMax": "100",
           "image": "shots/A-scene.jpg",
           "live": "live/A/index.html",
-          "sources": [
-            {
-              "label": {
-                "zh": "X 原帖 · @hajimetwi3",
-                "en": "X Post · @hajimetwi3"
-              },
-              "url": "https://x.com/hajimetwi3/status/2131660409761399138"
-            }
-          ],
           "note": {
-            "zh": "构图饱满 · 60fps · 2.99 MB",
-            "en": "Complete layout · 60 FPS · 2.99 MB"
-          },
-          "promptLabel": {
-            "zh": "即用提示词 · 改写自原帖思路",
-            "en": "Ready prompt · adapted from post"
+            "zh": "构图饱满、街景道具丰富 · 60fps",
+            "en": "Complete composition & rich street props · 60 FPS"
           },
           "prompt": {
             "zh": "写一个单文件 index.html 互动网页应用：极简深色专注番茄钟与雨声氛围面板，玻璃拟态质感、流畅动效、手机与桌面自适应，全部代码内联、打开即用。",
@@ -1418,34 +1339,19 @@ const DEFAULT_CONTENT = {
         },
         {
           "rank": 5,
-          "rankLabel": {
-            "zh": "第 5 名 · 并列 91 分",
-            "en": "5th · Tied at 91"
-          },
           "title": {
-            "zh": "@xQc「PBR MATERIALS」提示词",
-            "en": "@xQc \"PBR MATERIALS\" Prompt"
+            "zh": "@xQc「PBR MATERIALS」",
+            "en": "@xQc \"PBR MATERIALS\""
           },
+          "url": "https://x.com/xqc/status/2138920129639408064",
+          "tweetImage": "tweets/F-tweet.jpg",
           "score": "91",
           "scoreMax": "100",
           "image": "shots/F-scene.jpg",
           "live": "live/F/index.html",
-          "sources": [
-            {
-              "label": {
-                "zh": "X 原帖 · @xQc（末尾加 PBR MATERIALS）",
-                "en": "X Post · @xQc (append PBR MATERIALS)"
-              },
-              "url": "https://x.com/xqc/status/2138920129639408064"
-            }
-          ],
           "note": {
-            "zh": "末尾加 PBR MATERIALS · 材质反光更扎实 · 60fps",
-            "en": "Append PBR MATERIALS · stronger surface reflections · 60 FPS"
-          },
-          "promptLabel": {
-            "zh": "即用提示词 · 保留 @xQc 原帖后缀",
-            "en": "Ready prompt · with @xQc's exact suffix"
+            "zh": "木石与湿面 PBR 反光扎实 · 60fps",
+            "en": "Solid PBR wood, stone & wet surface reflections · 60 FPS"
           },
           "prompt": {
             "zh": "用 Three.js 写一个单文件 index.html 3D 场景：夜晚咖啡馆木桌与陶瓷杯、雨滴玻璃窗和暖光台灯，支持拖动环顾，全部代码内联。\n\nPBR MATERIALS",
@@ -1455,29 +1361,17 @@ const DEFAULT_CONTENT = {
         {
           "rank": 6,
           "title": {
-            "zh": "cinematic-3d 开源技能",
-            "en": "cinematic-3d Open-Source Skill"
+            "zh": "cinematic-3d",
+            "en": "cinematic-3d"
           },
+          "url": "https://github.com/ShawnLYZ/cinematic-3d",
           "score": "85",
           "scoreMax": "100",
           "image": "shots/G-scene.jpg",
           "live": "live/G/index.html",
-          "sources": [
-            {
-              "label": {
-                "zh": "GitHub · ShawnLYZ/cinematic-3d",
-                "en": "GitHub · ShawnLYZ/cinematic-3d"
-              },
-              "url": "https://github.com/ShawnLYZ/cinematic-3d"
-            }
-          ],
           "note": {
-            "zh": "灯笼光影自然 · 内存最低 519 MB · 49.5fps 偏卡",
-            "en": "Natural lantern glow · lowest 519 MB RAM · 49.5 FPS"
-          },
-          "promptLabel": {
-            "zh": "即用提示词 · 按仓库用法改写",
-            "en": "Ready prompt · adapted from repo"
+            "zh": "黄昏灯笼暖光与湿石质感自然 · 49.5fps",
+            "en": "Warm dusk lantern glow & natural wet stone · 49.5 FPS"
           },
           "prompt": {
             "zh": "先安装技能 https://github.com/ShawnLYZ/cinematic-3d 并启用 $cinematic-3d，做一个单文件 index.html 电影感 3D 场景：暮色山顶旧天文台，按表面材质、光照与镜头顺序打磨，支持 WASD 与拖动环顾。",
@@ -1490,26 +1384,15 @@ const DEFAULT_CONTENT = {
             "zh": "@evanpunk2077 详细提示词",
             "en": "@evanpunk2077 Detailed Prompt"
           },
+          "url": "https://x.com/evanpunk2077/status/2132675010368061453",
+          "tweetImage": "tweets/B-tweet.jpg",
           "score": "84",
           "scoreMax": "100",
           "image": "shots/B-scene.jpg",
           "live": "live/B/index.html",
-          "sources": [
-            {
-              "label": {
-                "zh": "X 原帖 · 黄小凡Evan2077（@evanpunk2077）雨后老街提示词",
-                "en": "X Post · @evanpunk2077 rainy-alley prompt"
-              },
-              "url": "https://x.com/evanpunk2077/status/2132675010368061453"
-            }
-          ],
           "note": {
-            "zh": "车灯倒影突出 · 内存 479 MB · 1% low 30fps",
-            "en": "Vivid reflections · 479 MB RAM · 1% low 30 FPS"
-          },
-          "promptLabel": {
-            "zh": "即用提示词 · 改写自 @evanpunk2077 原帖",
-            "en": "Ready prompt · adapted from @evanpunk2077"
+            "zh": "黄昏车灯与积水长倒影抓眼 · 58.7fps",
+            "en": "Dusk headlights & long puddle reflections · 58.7 FPS"
           },
           "prompt": {
             "zh": "写一个单文件 index.html 网页小游戏，打开即玩。\n玩法：极简反应躲避游戏，支持键盘和触屏摇杆。\n视觉：深黑底色配高对比白金几何体，克制无杂色。\n手感：流畅惯性、碰撞微震与实时分数反馈，稳定 60fps。",
@@ -1519,29 +1402,17 @@ const DEFAULT_CONTENT = {
         {
           "rank": 8,
           "title": {
-            "zh": "open-3d-skills 开源技能",
-            "en": "open-3d-skills Open-Source Skill"
+            "zh": "open-3d-skills",
+            "en": "open-3d-skills"
           },
+          "url": "https://github.com/Moh4696/open-3d-skills",
           "score": "80",
           "scoreMax": "100",
           "image": "shots/D-scene.jpg",
           "live": "live/D/index.html",
-          "sources": [
-            {
-              "label": {
-                "zh": "GitHub · Moh4696/open-3d-skills",
-                "en": "GitHub · Moh4696/open-3d-skills"
-              },
-              "url": "https://github.com/Moh4696/open-3d-skills"
-            }
-          ],
           "note": {
-            "zh": "体积最小 0.54 MB · 加载 795 ms · 48.7fps",
-            "en": "Smallest 0.54 MB · 795 ms load · 48.7 FPS"
-          },
-          "promptLabel": {
-            "zh": "即用提示词 · 按仓库用法改写",
-            "en": "Ready prompt · adapted from repo"
+            "zh": "蓝调氛围与远景宝塔轮廓 · 48.7fps",
+            "en": "Blue-hour mood & distant pagoda silhouette · 48.7 FPS"
           },
           "prompt": {
             "zh": "先安装技能 https://github.com/Moh4696/open-3d-skills 并启用 $threejs-scene，做一个单文件 index.html 轻量 3D 展厅：极简美术馆空间陈列三件光影雕塑，支持 WASD 漫游和拖动环顾，体积精简、稳定 60fps。",
@@ -1553,8 +1424,8 @@ const DEFAULT_CONTENT = {
     {
       "type": "table",
       "title": {
-        "zh": "详细数据（A–H 八组）",
-        "en": "Detailed Data (8 Runs A–H)"
+        "zh": "实测数据",
+        "en": "Benchmark Data"
       },
       "columns": [
         {
@@ -1595,8 +1466,8 @@ const DEFAULT_CONTENT = {
           "rank": 1,
           "cells": [
             {
-              "zh": "#1 · H · Threejs-Awesome-Graphics",
-              "en": "#1 · H · Threejs-Awesome-Graphics"
+              "zh": "#1 · Threejs-Awesome-Graphics",
+              "en": "#1 · Threejs-Awesome-Graphics"
             },
             "94",
             "60 (53.8)",
@@ -1614,8 +1485,8 @@ const DEFAULT_CONTENT = {
           "rank": 2,
           "cells": [
             {
-              "zh": "#2 · C · Realistic",
-              "en": "#2 · C · Realistic"
+              "zh": "#2 · Realistic",
+              "en": "#2 · Realistic"
             },
             "94",
             "60 (53.5)",
@@ -1633,8 +1504,8 @@ const DEFAULT_CONTENT = {
           "rank": 3,
           "cells": [
             {
-              "zh": "#3 · E · threejs-cinematic",
-              "en": "#3 · E · threejs-cinematic"
+              "zh": "#3 · threejs-cinematic",
+              "en": "#3 · threejs-cinematic"
             },
             "93",
             "60 (53.5)",
@@ -1652,8 +1523,8 @@ const DEFAULT_CONTENT = {
           "rank": 4,
           "cells": [
             {
-              "zh": "#4 · A · 一句话提示词",
-              "en": "#4 · A · One-liner Prompt"
+              "zh": "#4 · @hajimetwi3 一句话",
+              "en": "#4 · @hajimetwi3 One-liner"
             },
             "91",
             "60 (53.5)",
@@ -1671,8 +1542,8 @@ const DEFAULT_CONTENT = {
           "rank": 5,
           "cells": [
             {
-              "zh": "#5 · F · @xQc PBR MATERIALS",
-              "en": "#5 · F · @xQc PBR MATERIALS"
+              "zh": "#5 · @xQc PBR MATERIALS",
+              "en": "#5 · @xQc PBR MATERIALS"
             },
             "91",
             "60 (53.5)",
@@ -1690,8 +1561,8 @@ const DEFAULT_CONTENT = {
           "rank": 6,
           "cells": [
             {
-              "zh": "#6 · G · cinematic-3d",
-              "en": "#6 · G · cinematic-3d"
+              "zh": "#6 · cinematic-3d",
+              "en": "#6 · cinematic-3d"
             },
             "85",
             "49.5 (28.4)",
@@ -1709,8 +1580,8 @@ const DEFAULT_CONTENT = {
           "rank": 7,
           "cells": [
             {
-              "zh": "#7 · B · @evanpunk2077 详细词",
-              "en": "#7 · B · @evanpunk2077 Prompt"
+              "zh": "#7 · @evanpunk2077 详细词",
+              "en": "#7 · @evanpunk2077 Prompt"
             },
             "84",
             "58.7 (30.0)",
@@ -1728,8 +1599,8 @@ const DEFAULT_CONTENT = {
           "rank": 8,
           "cells": [
             {
-              "zh": "#8 · D · open-3d-skills",
-              "en": "#8 · D · open-3d-skills"
+              "zh": "#8 · open-3d-skills",
+              "en": "#8 · open-3d-skills"
             },
             "80",
             "48.7 (28.3)",
@@ -1750,25 +1621,23 @@ const DEFAULT_CONTENT = {
 
 const UI = {
   zh: {
-    rankLabel: n => n === 1 ? '第 1 名 · 最高分' : '第 ' + n + ' 名',
+    rankLabel: n => '第 ' + n + ' 名',
     close: '关闭', hint: '解锁查看全部', reopen: '解锁',
     language: '语言', progress: '解锁进度', steps: ['帖子', '关注', '解锁'],
     post: '打开帖子', guide: '复制帖子链接，粘贴到下方', placeholder: '粘贴 X 帖子链接',
     paste: '粘贴', next: '下一步', invalid: '链接不对', manual: '请在输入框中手动粘贴',
     follow: '前往关注', followTip: '点头像或按钮关注后解锁', countdown: n => n + ' 秒后自动解锁', unlocked: '已解锁',
     copy: '复制提示词', copied: '已复制', select: '请手动复制',
-    promptLabel: '直接复制使用',
     play: '点击试玩', loadingScene: '正在加载 3D 场景', lookHint: '右侧滑动转视角', joyLabel: '移动摇杆'
   },
   en: {
-    rankLabel: n => n === 1 ? '1st · Top Score' : n === 2 ? '2nd' : n === 3 ? '3rd' : n + 'th',
+    rankLabel: n => n === 1 ? '1st' : n === 2 ? '2nd' : n === 3 ? '3rd' : n + 'th',
     close: 'Close', hint: 'Unlock to view', reopen: 'Unlock',
     language: 'Language', progress: 'Unlock progress', steps: ['Post', 'Follow', 'Unlock'],
     post: 'Open post', guide: 'Copy the post link and paste it below', placeholder: 'Paste X post link',
     paste: 'Paste', next: 'Next step', invalid: 'Invalid link', manual: 'Paste into the field manually',
     follow: 'Follow', followTip: 'Tap avatar or button to unlock', countdown: n => 'Unlocking in ' + n + 's', unlocked: 'Unlocked',
     copy: 'Copy prompt', copied: 'Copied', select: 'Copy manually',
-    promptLabel: 'Copy & run',
     play: 'Play 3D', loadingScene: 'Loading 3D scene', lookHint: 'Drag right to look', joyLabel: 'Move joystick'
   }
 };
@@ -2159,7 +2028,19 @@ function buildCompareRow(item) {
     kicker.append(node('span', '', t(item.rankLabel) || UI[lang].rankLabel(item.rank)));
     titleWrap.append(kicker);
   }
-  titleWrap.append(node('h3', '', titleText));
+  const h3 = node('h3');
+  const titleUrl = item.url || item.sources?.[0]?.url;
+  if (titleUrl) {
+    const a = node('a', 'title-link');
+    a.href = titleUrl;
+    a.target = '_blank';
+    a.rel = 'noopener noreferrer';
+    a.append(node('span', '', titleText), icon('external'));
+    h3.append(a);
+  } else {
+    h3.textContent = titleText;
+  }
+  titleWrap.append(h3);
 
   const scoreCol = node('div', 'score-col');
   const score = node('strong', 'score', item.score);
@@ -2174,20 +2055,6 @@ function buildCompareRow(item) {
   head.append(titleWrap, scoreCol);
   info.append(head);
 
-  if (Array.isArray(item.sources) && item.sources.length) {
-    const sources = node('div', 'source-list');
-    for (const src of item.sources) {
-      if (!src?.url) continue;
-      const a = node('a', 'source-link');
-      a.href = src.url;
-      a.target = '_blank';
-      a.rel = 'noopener noreferrer';
-      a.append(node('span', '', t(src.label) || src.url), icon('external'));
-      sources.append(a);
-    }
-    info.append(sources);
-  }
-
   const noteText = t(item.note);
   if (noteText) info.append(node('p', 'note-line', noteText));
 
@@ -2195,10 +2062,23 @@ function buildCompareRow(item) {
   if (promptText) {
     const block = node('div', 'prompt-block');
     const p = node('p', 'prompt-text', promptText);
-    const bar = node('div', 'prompt-bar');
-    bar.append(node('span', 'prompt-label', t(item.promptLabel) || UI[lang].promptLabel), copyButton(promptText, p));
-    block.append(bar, p);
+    block.append(p, copyButton(promptText, p));
     info.append(block);
+  }
+
+  if (item.tweetImage && titleUrl) {
+    const a = node('a', 'tweet-shot');
+    a.href = titleUrl;
+    a.target = '_blank';
+    a.rel = 'noopener noreferrer';
+    a.setAttribute('aria-label', titleText);
+    const img = node('img');
+    img.src = item.tweetImage;
+    img.alt = titleText;
+    img.loading = 'lazy';
+    img.decoding = 'async';
+    a.append(img);
+    info.append(a);
   }
 
   row.append(info);
@@ -2231,15 +2111,13 @@ function buildTable(group) {
 function renderData() {
   document.title = $('h1').textContent = t(data.title);
   $('#specLine').textContent = t(data.deviceModel);
-  const tag = t(data.tagline);
-  $('#tagline').textContent = tag;
-  $('#tagline').hidden = !tag;
   $('#dialogTitle').textContent = t(data.title);
   const frag = document.createDocumentFragment();
   for (const group of data.sections) {
     if (!Array.isArray(group?.items) || !group.items.length) continue;
     const section = node('section');
-    section.append(node('h2', '', t(group.title)));
+    const heading = t(group.title);
+    if (heading) section.append(node('h2', '', heading));
     if (group.type === 'compare' || group.type === 'ranking') {
       const wrap = node('div', 'compare');
       for (const item of group.items) if (item) wrap.append(buildCompareRow(item));
