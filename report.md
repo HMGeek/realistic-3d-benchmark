@@ -1,7 +1,7 @@
-# 低配 Mac 上的写实 3D 场景实测：GPT-6.3 Astra 5 组并行对比（已实测完成）
+# 低配 Mac 上的写实 3D 场景实测：GPT-6.3 Astra 8 组并行对比（第一轮 A–E + 第二轮 F–H，已实测完成）
 
 - 编写时间：2027-01-01（上海）
-- 状态：**已完成实测**（2027-01-01 19:21:25–19:47:00，5 组并行，全部自然结束、exit 0）
+- 状态：**两轮均已完成实测**。第一轮 A–E：2027-01-01 19:21:25–19:47:00；第二轮 F–H：2027-01-01 21:01:39–21:19:50；全部 8 组自然结束、exit 0、0 页面报错。
 - 本机基准：MacBook Air (MacBookAir10,1)，Apple M1，8 GB 内存，8 核（4 性能 + 4 能效），无独立显卡，macOS 26.5.1；系统 Chrome + Playwright Chromium 可用；`ffmpeg -f avfoundation` 录屏 1 秒试录成功（`screencapture -x` 也正常）
 - 本机已装：Codex CLI 0.180.0（ChatGPT 登录，默认模型 `gpt-6.3-astra`）、Claude Code 2.1.358、Grok 1.0.116、OpenCode 1.18.30
 
@@ -182,7 +182,8 @@ AAA級のたき火が見たい！！
 - 报告：`/Users/xiaoming/orca/workspaces/agent-bench/agent-bench/report.md`
 - 解锁页完整版：`web/unlock-page.json`（结构化，含每组提示词原文、工具链接、耗时、token、FPS/低配、评分、排行、一句话结论、截图路径）与 `web/unlock-page.md`（人类可读）
 - 推文精简版（匿名 A–E，只有耗时/token/FPS/评分/排行/一句话，不含工具名与提示词）：`web/tweet-data.md`
-- 每组产物：`runs/A|B|C|D|E/index.html`、`prompt.txt`、`meta.json`、`codex-events.jsonl`、`codex-final.txt`、`metrics.json`、`shots/`（shot-1/2/interact.png）
+- 每组产物：`runs/A..H/index.html`、`prompt.txt`、`meta.json`、`codex-events.jsonl`、`codex-final.txt`、`metrics.json`、`shots/`（shot-1/2/interact.png）
+- 第二轮录屏：`recordings/session-round2-20270101-210252.mp4`（1116 秒，86.7MB）
 - 桌面录屏：`recordings/session-generation-20270101-192146.mp4`（1540.1 秒，约 215.6MB，2880×1800，H.264；全屏仪表盘 + 评测窗口，未拍私密窗口）
 - 仪表盘源码与状态：`bench/dashboard/`、`bench/status.py`
 - 调研原始材料：`research/`（`x-viral-prompts-grok.md`、`hot-tools-grok.md`、`prompts.json`、`twposts/`、`twverify/`）
@@ -198,6 +199,96 @@ AAA級のたき火が見たい！！
 6. **录屏**：ffmpeg 首次因像素格式失败，19:21:46 重新开始录制（比批次启动晚约 21 秒）；录制内容为全屏仪表盘与评测时打开的独立 Chrome 窗口，没有切换/录制已有 Chrome（X）或聊天窗口。未生成每组 WebM（Playwright 自带 ffmpeg 版本缺失），以桌面录屏 + 截图代替。
 7. **评分主观性**：真实感分为按 rubric 的人工打分，非客观测量；FPS/加载/内存/token/耗时为实测值。
 8. **未做的事**：未改系统设置、未发推、未发布任何内容、未操作主人已有 Chrome/X、未做网页版 ChatGPT。
+
+
+
+---
+
+# 第二轮：更写实方法实测（F–H，2027-01-01 21:01–21:20）
+
+## 八、第二轮调研（grok --no-memory + GitHub API + twitter tweet 核对）
+
+- **方案 F · @xQc 帖子（主人指定）**：https://x.com/xqc/status/2138920129639408064
+  - 作者 @xQc；时间 2027-01-01 08:47:52 UTC；可见数据：浏览 255,917 / 赞 4,808 / 转 58 / 回复 165 / 引用 36 / 收藏 1,943。
+  - 原文：`"PBR MATERIALS" is currently the most based prompt addition in my arsenal. By far the strongest spell in the book to make the games come alive. Try it in your next prompt and see the difference side by side 🪵🧱🧶`
+  - 思路：提示词末尾加 `PBR MATERIALS`，逼模型认真处理 PBR 材质（粗糙度/金属度/法线/贴图细节）。热评 @mmazzku（326 赞 / 23,249 浏览）建议再加 `hyperrealistic Parallax Occlusion Mapping`，本轮按 xQc 原帖只加 `PBR MATERIALS`。
+- **方案 G · cinematic-3d 技能**：https://github.com/ShawnLYZ/cinematic-3d （4★，创建 2026-12-22，推送 12-23）
+  - 「Make Three.js and React Three Fiber scenes look filmed instead of AI-generated」：先修表面材质、再修光、再修镜头，每步截图检查；自带单文件内联 `inline.mjs`、截图检查 `look.mjs`、表面贴图/灯光/反射/湿地面/色调映射/颗粒等 kit；示例含雨夜街道水洼倒影。支持 Codex（`.agents/skills/cinematic-3d`）。
+- **方案 H · Threejs-Awesome-Graphics-Agent-Skills**：https://github.com/scottstts/Threejs-Awesome-Graphics-Agent-Skills （1,248★，创建 2026-06-19，推送 2026-12-30）
+  - 31 个 Three.js 图形技能；本轮装 9 个相关技能到 `.agents/skills`：`threejs-skill-router`、`threejs-lighting-and-gi`、`threejs-precipitation-surfaces`（雨/湿沥青/涟漪法线）、`threejs-exposure-color-grading`（ACES/AgX/胶片颗粒）、`threejs-atmosphere-aerial-perspective`（瑞利/米氏大气、体积雾/丁达尔）、`threejs-camera-direction`、`threejs-procedural-materials`、`threejs-scene-composition`、`threejs-visual-validation`；提示词用 `$threejs-skill-router` 路由。支持 Codex。
+- **其他已核实来源（本轮不跑，作参考）**：
+  - @norio 原帖 https://x.com/norio/status/2132485780388073814 （2026-12-14 14:40 UTC，浏览 243,266 / 赞 1,978 / 转 202 / 收藏 1,779）：GPT-6.3 Astra (max) 约 38 分钟做镰仓高校前踏切，日文提示词要求 HDR 全局光照/间接光反弹、材质老化、黄金时刻、第一人称 bodycam、自动曝光/畸变/胶片颗粒、参考照片+多角度截图自查+子代理并行；这正是第一轮 B 所用「雨后小巷」提示词的源头（@evanpunk2077 改写版）。
+  - @diegocabezas01 https://x.com/diegocabezas01/status/2132823489136427135 （2026-12-15，浏览 62,766 / 赞 537 / 收藏 458）：「GPT-6.3 Astra Ultra. Same prompt. 5 rendering stacks. Build a photorealistic Mount Rushmore… Three.js, raw WebGPU, Blender + Cycles, C++, Swift + Metal」；完整提示词在回复 https://x.com/diegocabezas01/status/2132823490025636342 。
+  - GitHub：`img2threejs/img2threejs` 24,453★（参考照片→程序化 Three.js 单物体，质量门控）；`StarKnightt/world-taste` 523★（摄影美术方向+真实参考照片+测量曝光/太阳/雾+浏览器检查，含 old-japanese-street 示例）；`marginsystems/threejs-game-rendering` 100★（含 `threejs-photogrammetry`、`threejs-polyhaven-sky` 4K HDRI）；`wrong-nebula/hypbr` 155★（PBR 材质库）；`TonyFyled/weathered-shaders` 4★（湿石/水洼/剥落漆/胶片调色 GLSL）；`j0e1an/photo-to-3d-scene-skill` 2★（照片参考+Poly Haven/ambientCG 扫描材质+内置评审）；`cbevss/claude-photorealistic-materials` 17★（PBR 材质校验）。
+  - 检索备注：grok `twitter search` 与文章接口仍 404，X 帖子用 `twitter tweet` 逐条核对；GitHub 数据来自 GitHub API（2027-01-01 20:52–20:59 查询）。
+
+## 九、第二轮执行方案
+
+- 3 组并行，同一题目（雨后黄昏南方窄巷单文件 Three.js）、同一模型 `gpt-6.3-astra` / `--effort high`、隔离 `.codex-home`、独立目录、同一秒启动（21:01:39）、无硬超时：
+  - **F**：`runs/F/prompt.txt` = 一句话极简提示词 + 空行 + `PBR MATERIALS`（裸 Codex）。
+  - **G**：`runs/G/prompt.txt` = `$cinematic-3d` + 一句话极简提示词；技能装 `runs/G/.agents/skills/cinematic-3d`。
+  - **H**：`runs/H/prompt.txt` = `$threejs-skill-router` + 一句话极简提示词；9 个技能装 `runs/H/.agents/skills/`。
+- 评测口径与第一轮完全一致（系统 Chrome / Playwright 独立 profile / 1440×900 / Metal GPU / 12 秒 rAF 采样 / 同一 rubric 30 分制）。真实感百分制 = 真实感得分 ÷ 30 × 100。
+- 录屏：独立 Chrome kiosk 全屏仪表盘（`bench/dashboard-r2/`）+ 评测窗口；`recordings/session-round2-20270101-210252.mp4`（1116 秒，86.7MB；因设备序号变化从 21:02:52 开始，比启动晚约 73 秒；录制前已关闭系统本地网络权限弹窗/通知，未录到私密窗口）。
+
+## 十、第二轮实测明细（F–H）
+
+| 方案 | 耗时 | Tokens (in+out) | input / cached / output / reasoning | 产物 | 加载 / 首帧 | 平均 FPS / 1% low | p99 / 卡顿帧 | JS 堆 / RSS | 真实感 /30（%） | 低配 /10 | 总分 /40 |
+|---|---:|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| F xQc PBR MATERIALS | 13.04 分 (782.5s) | 2,585,549 | 2,557,189 / 2,477,786 / 28,360 / 2,244 | 7.39 MB / 4,709 行 | 588 / 4313 ms | 60.0 / 53.5 | 18.7 ms / 0% | 141.1 / 844.9 MB | 26.5（88.3%） | 10 | 36.5 |
+| G cinematic-3d | 14.80 分 (887.8s) | 4,312,964 | 4,287,145 / 4,191,899 / 25,819 / 2,363 | 0.95 MB / 7,570 行 | 4392 / 4940 ms | 49.5 / 28.4 | 35.2 ms / 6.8% | 104.0 / 519.3 MB | 26.0（86.7%） | 8 | 34.0 |
+| H Threejs-Awesome-Graphics | 17.71 分 (1062.5s) | 4,160,782 | 4,127,880 / 4,018,312 / 32,902 / 3,437 | 15.29 MB / 5,969 行 | 1003 / 1332 ms | 60.0 / 53.8 | 18.6 ms / 0% | 179.3 / 974.5 MB | 27.5（91.7%） | 10 | 37.5 |
+
+> 全部 exit 0、加载成功、交互有响应、0 页面报错、0 console error、WebGL = ANGLE Metal Apple M1；命令数 F 31 / G 38 / H 36，子代理均为 0；token 明细与 `web/unlock-page.json` 一致。
+
+**逐组点评**
+
+- **F（xQc PBR MATERIALS，第 5）**：只加一句 `PBR MATERIALS`，木/石/灯笼的材质与湿面反射明显更扎实，60fps 零卡顿、加载 0.59s；但首帧 4.3s（纹理解码）、文件 7.39MB / RSS 845MB 偏重，树叶与盆栽仍偏插画。截图 `web/shots/F-scene.png`。
+- **G（cinematic-3d，第 6）**：石板/湿面反光与灯笼暖光自然、文件仅 0.95MB、RSS 519MB 全场最低；但 cinematic-3d 的后期开销让加载 4.39s、首帧 4.94s，平均 49.5fps、1% low 28.4fps、6.8% 卡顿帧，低配流畅度吃亏。截图 `web/shots/G-scene.png`。
+- **H（Threejs-Awesome-Graphics 技能包，第 1）**：雨面涟漪、湿石反光、圆窗/远塔/藤蔓层次最完整，真实感 27.5/30（91.7%）并列第一，60fps 零卡顿、加载 1.0s；但文件 15.29MB、JS 堆 179MB、RSS 974.5MB 偏重，耗时 17.71 分钟、4.16M tokens。截图 `web/shots/H-scene.png`。
+
+## 十一、合并排名 A–H（同一 rubric 30 分制 + 百分制 + 低配 10 分）
+
+| 排名 | 轮次 | 方案 | 耗时 | Tokens (in+out) | 平均 FPS / 1% low | 加载 | RSS | 真实感 /30 | 真实感 % | 低配 /10 | 总分 /40 |
+|---:|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 1 | R2 | H 一句话 + Threejs-Awesome-Graphics | 17.71 分 | 4.16M | 60.0 / 53.8 | 1003 ms | 974.5 MB | 27.5 | 91.7% | 10 | 37.5 |
+| 2 | R1 | C 一句话 + Realistic | 25.58 分 | 10.69M（+子代理 0.42M） | 60.0 / 53.5 | 932 ms | 1032.5 MB | 27.5 | 91.7% | 10 | 37.5 |
+| 3 | R1 | E 一句话 + threejs-cinematic | 13.69 分 | 3.13M | 60.0 / 53.5 | 847 ms | 684.0 MB | 27.0 | 90.0% | 10 | 37.0 |
+| 4 | R1 | A 一句话极简（裸 Codex） | 12.74 分 | 2.46M | 60.0 / 53.5 | 1749 ms | 521.4 MB | 26.5 | 88.3% | 10 | 36.5 |
+| 5 | R2 | F xQc PBR MATERIALS | 13.04 分 | 2.59M | 60.0 / 53.5 | 588 ms | 844.9 MB | 26.5 | 88.3% | 10 | 36.5 |
+| 6 | R2 | G 一句话 + cinematic-3d | 14.80 分 | 4.31M | 49.5 / 28.4 | 4392 ms | 519.3 MB | 26.0 | 86.7% | 8 | 34.0 |
+| 7 | R1 | B 详细提示词（裸 Codex） | 14.23 分 | 2.08M | 58.7 / 30.0 | 2235 ms | 478.8 MB | 24.5 | 81.7% | 9 | 33.5 |
+| 8 | R1 | D 一句话 + open-3d-skills | 11.66 分 | 1.89M | 48.7 / 28.3 | 795 ms | 687.6 MB | 23.0 | 76.7% | 9 | 32.0 |
+
+> 同分排序：真实感同分时低配分高者靠前，再同分则 RSS 低者靠前（H vs C：H 974.5MB < C 1032.5MB；A vs F：A 521.4MB < F 844.9MB）。H 与 C 真实感并列 27.5/30；H 用 17.7 分钟/4.16M tokens，C 用 25.6 分钟/10.69M+0.42M 子代理。
+
+**第二轮结论（低配 M1 8GB 视角）**
+
+- **真实感上限**：H（Threejs-Awesome-Graphics 技能包）与 C（Realistic）并列 91.7%；H 更快（17.7 vs 25.6 分钟）、token 少一半多（4.16M vs 10.69M+0.42M），但文件 15.3MB / RSS 975MB 更重；C 内存 1.03GB 最高。
+- **性价比/均衡**：E（90.0%，13.7 分钟、3.13M、4.07MB、684MB、60fps）仍是综合最均衡；A（88.3%，2.46M、521MB、60fps）是 8GB 机器最稳的裸跑基线；F（xQc PBR MATERIALS，88.3%，2.59M、60fps、加载 0.59s）证明「只加一句 PBR MATERIALS」就能把材质/反光提升到 A 之上/同级，但首帧 4.3s 偏慢。
+- **技能不是越新越好用**：G（cinematic-3d）画面自然但后期拖累加载 4.4s / 49.5fps；H 的技能包收益最大，代价是文件/内存/耗时。
+- **对普通人的建议**：8GB 核显优先选 60fps、内存 ≤1GB、单文件 4–8MB 的方案（E/A/F）；追求极致真实感可上 H 或 C，但要接受 15–25 分钟、4–11M tokens 和 1GB 左右内存。
+
+## 十二、推文数据点与一句话结论（利他角度，匿名 A–H）
+
+推文素材已按「别人随手丢提示词/工具说好用，我真心帮大家实测、排好名省得踩坑」组织，完整版在 `web/tweet-data.md`（只含数据与结论，工具名/链接/提示词原文只进解锁页）：
+
+- **可直接用的数据点**：
+  1. 真实感并列第一：方案 C、方案 H（均 91.7%）；其中方案 H 更快更省 token（17.71 分钟 / 4.16M），方案 C 为 25.58 分钟 / 10.69M（另有 0.42M 子代理）。
+  2. 综合第一：方案 H（总分 37.5/40，真实感 91.7%，17.71 分钟 / 4.16M tokens / 60fps）。
+  3. 最快 + 最省 token：方案 D（11.66 分钟 / 1.89M），但真实感 76.7% 排第 8。
+  4. 60fps 的组：A、C、E、F、H；掉到 50fps 以下：D（48.7fps）、G（49.5fps）。
+  5. 低配最稳：方案 A（60fps / 1% low 53.5 / 内存 521.4MB / 2.46M tokens）；最轻文件：方案 G（0.95MB）但加载 4.4s。
+- **一句话结论（可直接放推文结尾）**：同一台 M1 8GB、同一个 GPT-6.3、同一个雨后小巷，8 种写法/工具全测了一遍：真实感并列第一是方案 C / H（91.7%），综合最省心是方案 H（17.71 分钟、4.16M tokens、60fps），最快最省 token 是方案 D——别人随手丢一句「好用」，我帮你把耗时、token、帧率、真实感都测完排好名，按自己的机器选。
+
+## 十三、第二轮偏差与说明
+
+1. **录屏**：第二轮 ffmpeg 因设备序号从 1 变为 3、帧率不支持 15fps，改 `-framerate 30 -i "3:none" -r 12` 后从 21:02:52 开始录制（比 21:01:39 启动晚约 73 秒），至 21:21:32 结束，共 1116 秒 / 86.7MB；录制前关闭了系统本地网络权限弹窗与通知，全屏为干净仪表盘 + 评测窗口。
+2. **xQc 帖只加 `PBR MATERIALS`**：未加入热评建议的 `hyperrealistic Parallax Occlusion Mapping`，保持原帖单一变量。
+3. **H 的技能子集**：技能包共 31 个，只装 9 个与写实画面相关的技能（router + lighting/GI + precipitation + exposure/grading + atmosphere + camera + materials + composition + validation），其余未装，以控制上下文与时间。
+4. **耗时口径**：F/G/H 均为 `meta.json` 实测墙钟（782.45s / 887.77s / 1062.48s），无硬超时；H 17.71 分钟，略超「20–30 分钟整体」中的单组但整体仍在窗口内（21:01:39–21:21:32 约 20 分钟）。
+5. **评分主观性**：F/G/H 真实感分同样为按同一 rubric 的 1440×900 截图人工打分，公开前建议主人复核；FPS/加载/内存/token/耗时为实测值。
+6. **未做的事**：未改系统设置、未发推、未发布任何内容、未做网页版 ChatGPT。
 
 ## 附录：A5 Tiny Rush 提示词全文（@vib3coded 回复原文，英文）
 

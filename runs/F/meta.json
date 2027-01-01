@@ -1,0 +1,14 @@
+{
+  "group": "runs/F",
+  "model": "gpt-6.3-astra",
+  "effort": "high",
+  "codex_home": "/Users/xiaoming/orca/workspaces/agent-bench/agent-bench/.codex-home",
+  "prompt_sha256": "ee88f7cf4039cf38bb95524d8b282eba59a04996e6bb71e7a3a81e04adccc456",
+  "prompt_chars": 144,
+  "start_iso": "2027-01-01T13:01:39.919289+00:00",
+  "start_epoch": 1798808499.919271,
+  "end_iso": "2027-01-01T13:14:42.371168+00:00",
+  "end_epoch": 1798809282.371043,
+  "duration_s": 782.45,
+  "exit_code": 0
+}

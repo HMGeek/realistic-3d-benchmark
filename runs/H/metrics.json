@@ -1,0 +1,35 @@
+{
+  "group": "H",
+  "file_exists": true,
+  "bytes": 15292423,
+  "lines": 5969,
+  "loaded": true,
+  "load_error": null,
+  "load_ms": 1003,
+  "first_frame_ms": 1332,
+  "fps_avg": 60,
+  "fps_1pct_low": 53.8,
+  "frame_p99_ms": 18.6,
+  "frame_max_ms": 18.7,
+  "jank_pct": 0,
+  "frames_sampled": 751,
+  "sample_s": 12.5,
+  "js_heap_peak_mb": 179.3,
+  "chrome_rss_peak_mb": 974.5,
+  "interaction_changed": true,
+  "pageerrors": [],
+  "console_errors": [],
+  "gl": {
+    "canvas": true,
+    "w": 1440,
+    "h": 900,
+    "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1, Unspecified Version)",
+    "vendor": "Google Inc. (Apple)"
+  },
+  "body_text": "",
+  "shot_bytes": [
+    2000581,
+    2000749,
+    2009756
+  ]
+}

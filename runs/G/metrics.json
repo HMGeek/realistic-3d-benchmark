@@ -1,0 +1,35 @@
+{
+  "group": "G",
+  "file_exists": true,
+  "bytes": 949823,
+  "lines": 7570,
+  "loaded": true,
+  "load_error": null,
+  "load_ms": 4392,
+  "first_frame_ms": 4940,
+  "fps_avg": 49.5,
+  "fps_1pct_low": 28.4,
+  "frame_p99_ms": 35.2,
+  "frame_max_ms": 35.4,
+  "jank_pct": 6.8,
+  "frames_sampled": 623,
+  "sample_s": 12.6,
+  "js_heap_peak_mb": 104,
+  "chrome_rss_peak_mb": 519.3,
+  "interaction_changed": true,
+  "pageerrors": [],
+  "console_errors": [],
+  "gl": {
+    "canvas": true,
+    "w": 1440,
+    "h": 900,
+    "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1, Unspecified Version)",
+    "vendor": "Google Inc. (Apple)"
+  },
+  "body_text": "WASD\n行走\n拖动环顾",
+  "shot_bytes": [
+    2088277,
+    2085482,
+    2074407
+  ]
+}
