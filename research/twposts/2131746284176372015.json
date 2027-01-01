@@ -1,0 +1,104 @@
+{
+  "ok": true,
+  "schema_version": "1",
+  "data": [
+    {
+      "id": "2131746284176372015",
+      "text": "Used GPT 6.3 Astra to build HBO’s Silicon Valley intro into an interactive 3D world in one prompt. You can tweak time of day, weather, etc. \n\nIt also added each company and its campus as 3d models using OpenStreeMap data.\n\nThat part I didn't ask for, but it shows just how insanely creative this model is. \n\nI have never had this much fun. Can hardly leave my desk. Someone please stop me from exploring.",
+      "author": {
+        "id": "16414674",
+        "name": "Max",
+        "screenName": "talkaboutdesign",
+        "profileImageUrl": "https://pbs.twimg.com/profile_images/1587748570177888257/TPGqbjxa_normal.jpg",
+        "verified": true
+      },
+      "metrics": {
+        "likes": 0,
+        "retweets": 0,
+        "replies": 1,
+        "quotes": 1,
+        "views": 355,
+        "bookmarks": 1
+      },
+      "createdAt": "Sat Dec 12 13:41:34 +0000 2026",
+      "createdAtLocal": "2026-12-12 21:41",
+      "createdAtISO": "2026-12-12T13:41:34+00:00",
+      "media": [
+        {
+          "type": "video",
+          "url": "https://video.twimg.com/amplify_video/2131744797920559104/vid/avc1/2934x1648/OscT6BIKbXMDsXte.mp4?tag=29",
+          "width": 2934,
+          "height": 1648
+        }
+      ],
+      "urls": [],
+      "isRetweet": false,
+      "retweetedBy": null,
+      "lang": "en",
+      "score": null
+    },
+    {
+      "id": "2133101046280925545",
+      "text": "@talkaboutdesign link?",
+      "author": {
+        "id": "1720839228089589760",
+        "name": "vibe-arcade",
+        "screenName": "online_dem51647",
+        "profileImageUrl": "https://pbs.twimg.com/profile_images/2132492958481965056/krMyFfow_normal.png",
+        "verified": false
+      },
+      "metrics": {
+        "likes": 0,
+        "retweets": 0,
+        "replies": 0,
+        "quotes": 0,
+        "views": 0,
+        "bookmarks": 0
+      },
+      "createdAt": "Wed Dec 16 07:24:55 +0000 2026",
+      "createdAtLocal": "2026-12-16 15:24",
+      "createdAtISO": "2026-12-16T07:24:55+00:00",
+      "media": [],
+      "urls": [],
+      "isRetweet": false,
+      "retweetedBy": null,
+      "lang": "en",
+      "score": null
+    },
+    {
+      "id": "2138816277606961439",
+      "text": "Rolled out some changes to Breakline Skirmish mode. \n\n🗺️ Fresh maps + replay codes\n🎯 6 objectives, 6 AI commanders\n🪖 Smarter formations, cover & flank, fixed retreats, squad relief & veterans\n🌧️ Storms, fog, night & thin ice\n💥 Convoys, air support, bridge demolition & repair, rubble clearing\n\nTestFlight going out in a bit.",
+      "author": {
+        "id": "16414674",
+        "name": "Max",
+        "screenName": "talkaboutdesign",
+        "profileImageUrl": "https://pbs.twimg.com/profile_images/1587748570177888257/TPGqbjxa_normal.jpg",
+        "verified": true
+      },
+      "metrics": {
+        "likes": 31,
+        "retweets": 0,
+        "replies": 3,
+        "quotes": 0,
+        "views": 1808,
+        "bookmarks": 24
+      },
+      "createdAt": "Fri Jan 01 01:55:12 +0000 2027",
+      "createdAtLocal": "2027-01-01 09:55",
+      "createdAtISO": "2027-01-01T01:55:12+00:00",
+      "media": [
+        {
+          "type": "video",
+          "url": "https://video.twimg.com/amplify_video/2138815636583194624/vid/avc1/3022x1898/VCz1KCy1SN_Rk3Na.mp4?tag=29",
+          "width": 3022,
+          "height": 1898
+        }
+      ],
+      "urls": [],
+      "isRetweet": false,
+      "retweetedBy": null,
+      "lang": "en",
+      "score": null
+    }
+  ]
+}

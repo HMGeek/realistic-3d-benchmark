@@ -1,0 +1,2478 @@
+<!doctype html>
+<!-- content.json 使用标准 JSON。title、tagline 及各标题用 {zh,en}（文案字段也可写纯字符串）。
+     sections 按顺序显示，items 为空时隐藏。以下 T 代表 {zh,en} 或纯字符串。
+     compare: {rank,title:T,score,scoreMax?,image?,live?,sources?:[{label:T,url}],note?:T,prompt?:T,detail?:{label?:T,zh,en}}
+     table: {columns:[T], items:[{rank?,cells:[T]}]}
+     图片与 live 场景都在 public/ 下，写相对路径（如 shots/C-scene.jpg、live/C/index.html）。 -->
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0a0b0d">
+<meta name="description" content="MacBook Air M1 8GB · GPT-6.3 Astra 写实 3D 实测排名、开源技能出处与实时 3D 试玩。">
+<meta property="og:title" content="GPT-6.3 Astra 写实 3D 实测">
+<meta property="og:description" content="MacBook Air M1 · 8GB 无独显 ｜ GPT-6.3 Astra">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="GPT-6.3 Astra 写实 3D 实测">
+<meta name="twitter:description" content="MacBook Air M1 · 8GB 无独显 ｜ GPT-6.3 Astra">
+<link rel="icon" href="data:,">
+<title>GPT-6.3 Astra 写实 3D 实测</title>
+<style>
+:root {
+  color-scheme: dark;
+  --bg: #0a0b0d;
+  --glass: rgba(18, 20, 24, 0.86);
+  --rule: rgba(255, 255, 255, 0.085);
+  --rule-soft: rgba(255, 255, 255, 0.055);
+  --text: #f3f4f6;
+  --text-2: #9ba1ac;
+  --text-3: #646b76;
+  --ink-btn: #0a0b0d;
+  --solid-btn: #f3f4f6;
+  --solid-btn-hover: #ffffff;
+  --gold: #dfc08a;
+  --gold-soft: rgba(223, 192, 138, 0.12);
+  --gold-border: rgba(223, 192, 138, 0.34);
+  --danger: #e97b84;
+  --danger-border: rgba(233, 123, 132, 0.45);
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --mono: "SF Mono", ui-monospace, "JetBrains Mono", Menlo, Consolas, monospace;
+  font: 15px/1.62 var(--sans);
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-text-size-adjust: 100%;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body, h1, h2, h3, p, ol { margin: 0; }
+body {
+  min-height: 100vh;
+  min-height: 100svh;
+  background: var(--bg);
+  color: var(--text);
+  isolation: isolate;
+  overflow-x: hidden;
+}
+[hidden] { display: none !important; }
+button, a, input {
+  color: inherit;
+  font: inherit;
+  -webkit-tap-highlight-color: transparent;
+}
+button, a {
+  touch-action: manipulation;
+  cursor: pointer;
+  border: 0;
+  padding: 0;
+  background: none;
+  text-decoration: none;
+  transition: transform 0.18s var(--ease), background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, opacity 0.2s ease;
+}
+button:active, a:active { transform: scale(0.98); }
+:focus-visible { outline: 2px solid rgba(255, 255, 255, 0.72); outline-offset: 3px; }
+dialog:focus { outline: none; }
+svg { display: block; flex: none; }
+.icon {
+  width: 1.12em;
+  height: 1.12em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* 顶部极克制单色柔光，无彩色渐变 */
+.ambient {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(62% 36% at 50% -6%, rgba(255, 255, 255, 0.038) 0%, transparent 72%);
+}
+#burst {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 30;
+}
+
+/* 扁平杂志画布：390px 移动优先，桌面舒展至 960px */
+.page {
+  width: min(100% - 40px, 960px);
+  margin: 0 auto;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  padding: max(20px, env(safe-area-inset-top)) 0 max(64px, env(safe-area-inset-bottom));
+}
+.locked .page {
+  padding-bottom: max(112px, calc(env(safe-area-inset-bottom) + 112px));
+}
+body.scene-open .page { visibility: hidden; }
+
+/* 极简无框顶栏：最顶部一行直出实测设备与实测模型 */
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--rule-soft);
+}
+.spec-line {
+  font-size: clamp(11px, 2.95vw, 13px);
+  line-height: 1.4;
+  color: var(--text-2);
+  letter-spacing: 0.005em;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.language {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--text-3);
+  flex: none;
+}
+.language button {
+  padding: 4px 5px;
+  font-weight: 550;
+  color: var(--text-3);
+}
+.language [aria-pressed="true"] { color: var(--text); }
+.language .sep { opacity: 0.35; user-select: none; }
+
+/* 杂志刊头区 */
+main {
+  margin: 34px 0 auto;
+  overflow-wrap: anywhere;
+}
+.hero-head { margin-bottom: 36px; }
+h1 {
+  font-size: clamp(25px, 6.6vw, 40px);
+  line-height: 1.16;
+  font-weight: 680;
+  letter-spacing: -0.035em;
+  color: var(--text);
+  text-wrap: balance;
+}
+#tagline {
+  margin-top: 12px;
+  font-size: clamp(13.5px, 3.5vw, 15px);
+  color: var(--text-2);
+  letter-spacing: 0.005em;
+}
+
+/* 锁定预览与解锁过渡 */
+.preview {
+  position: relative;
+  isolation: isolate;
+}
+#content {
+  transition: filter 0.65s var(--ease), transform 0.65s var(--ease), opacity 0.55s ease;
+  transform-origin: top center;
+}
+.locked #content {
+  filter: blur(8px) saturate(0.75);
+  transform: scale(0.992);
+  opacity: 0.58;
+  user-select: none;
+  pointer-events: none;
+}
+.veil {
+  position: absolute;
+  inset: -8px -8px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.55s ease;
+  background: linear-gradient(180deg, rgba(10, 11, 13, 0.04) 0%, rgba(10, 11, 13, 0.32) 56%, rgba(10, 11, 13, 0.78) 100%);
+}
+.locked .veil { opacity: 1; }
+
+@keyframes revealUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.just-unlocked section { animation: revealUp 0.58s var(--ease) both; }
+.just-unlocked section:nth-child(2) { animation-delay: 0.08s; }
+
+/* 底部悬浮解锁胶囊 */
+#reopen {
+  position: fixed;
+  z-index: 10;
+  left: 50%;
+  bottom: max(24px, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 24px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--text);
+  background: rgba(24, 27, 34, 0.86);
+  backdrop-filter: blur(22px) saturate(150%);
+  -webkit-backdrop-filter: blur(22px) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 14px 38px rgba(0, 0, 0, 0.55);
+}
+#reopen:active { transform: translateX(-50%) scale(0.97); }
+#reopen .icon { width: 15px; height: 15px; color: var(--gold); }
+#reopen.hint { bottom: 36%; }
+
+/* 区块标题 */
+section { margin-top: 56px; }
+section:first-child { margin-top: 0; }
+h2 {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-3);
+  margin-bottom: 20px;
+}
+
+/* =========================================================
+   区块一：扁平无嵌套编辑条目（零 Box 套 Box）
+   ========================================================= */
+.compare {
+  display: flex;
+  flex-direction: column;
+}
+.entry-row {
+  padding: 34px 0;
+  border-top: 1px solid var(--rule);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.entry-row:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+.entry-row[data-rank="1"] {
+  padding-top: 18px;
+  border-top: 2px solid var(--gold);
+}
+
+/* 场景大图（无外框，右下角醒目磨砂试玩胶囊） */
+.shot-wrap {
+  position: relative;
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 14px;
+  background: #060709;
+  aspect-ratio: 16 / 10;
+  text-align: left;
+}
+.shot-wrap img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s var(--ease);
+}
+.shot-wrap::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, transparent 58%, rgba(0, 0, 0, 0.42) 100%);
+}
+.play-pill {
+  position: absolute;
+  right: 13px;
+  bottom: 13px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 14px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 640;
+  letter-spacing: -0.01em;
+  color: var(--ink-btn);
+  background: rgba(245, 246, 248, 0.92);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.38);
+  transition: transform 0.22s var(--ease), background-color 0.2s ease;
+}
+.play-pill .icon { width: 10px; height: 10px; }
+
+/* 条目信息区（全扁平排版） */
+.entry-info {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.entry-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 14px;
+}
+.entry-title-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+  flex: 1;
+}
+.rank-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  font-weight: 650;
+  letter-spacing: 0.04em;
+  color: var(--text-3);
+}
+.entry-row[data-rank="1"] .rank-kicker {
+  color: var(--gold);
+}
+.rank-kicker .crown {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--gold);
+}
+.entry-title-wrap h3 {
+  font-size: 18px;
+  line-height: 1.3;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+.score-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+  flex: none;
+}
+.score {
+  font: 660 26px/1 var(--mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.04em;
+  color: var(--text);
+  white-space: nowrap;
+}
+.entry-row[data-rank="1"] .score { color: var(--gold); }
+.score small {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-3);
+  margin-left: 2px;
+  letter-spacing: 0;
+}
+.score-bar {
+  width: 68px;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.score-bar i {
+  display: block;
+  height: 100%;
+  background: rgba(243, 244, 246, 0.55);
+}
+.entry-row[data-rank="1"] .score-bar i {
+  background: var(--gold);
+}
+
+/* 真实可点击的社区引用来源链接（无方框，克制文字链接） */
+.source-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+}
+.source-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+  font-weight: 540;
+  color: var(--gold);
+  border-bottom: 1px solid rgba(223, 192, 138, 0.28);
+  padding-bottom: 1px;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.source-link .icon {
+  width: 12px;
+  height: 12px;
+  opacity: 0.85;
+}
+.note-line {
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--text-2);
+}
+
+/* 即用提示词：扁平左竖线引言块（无四周边框、无嵌套黑盒） */
+.prompt-block {
+  padding-left: 14px;
+  border-left: 2px solid rgba(255, 255, 255, 0.22);
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+.entry-row[data-rank="1"] .prompt-block {
+  border-left-color: var(--gold-border);
+}
+.prompt-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.prompt-label {
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--text-3);
+}
+.copy {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 620;
+  color: var(--ink-btn);
+  background: var(--solid-btn);
+  border-radius: 999px;
+  height: 28px;
+  padding: 0 12px;
+  flex-shrink: 0;
+}
+.copy.link-copy {
+  height: auto;
+  padding: 2px 0;
+  border-radius: 0;
+  background: none;
+  color: var(--text-2);
+  font-weight: 550;
+}
+.copy .icon { width: 12px; height: 12px; }
+.copied {
+  color: var(--ink-btn) !important;
+  background: var(--gold) !important;
+}
+.copy.link-copy.copied {
+  background: none !important;
+  color: var(--gold) !important;
+}
+.prompt-text {
+  font-size: 13.5px;
+  line-height: 1.68;
+  color: var(--text);
+  white-space: pre-wrap;
+  user-select: text;
+}
+
+/* 本次实测原词：极简折叠详情（无方框嵌套） */
+.prompt-detail summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  list-style: none;
+  cursor: pointer;
+  font-size: 12.5px;
+  font-weight: 540;
+  color: var(--text-3);
+  user-select: none;
+  padding: 2px 0;
+  transition: color 0.2s ease;
+}
+.prompt-detail summary::-webkit-details-marker { display: none; }
+.prompt-detail summary::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(-45deg);
+  transition: transform 0.22s var(--ease);
+  margin-left: 2px;
+}
+.prompt-detail[open] summary { color: var(--text-2); }
+.prompt-detail[open] summary::before { transform: rotate(45deg); }
+.detail-body {
+  margin-top: 10px;
+  padding-left: 14px;
+  border-left: 1px solid var(--rule);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.detail-text {
+  font-size: 12.5px;
+  line-height: 1.65;
+  color: var(--text-2);
+  white-space: pre-wrap;
+  user-select: text;
+}
+
+/* =========================================================
+   区块二：扁平无框详细实测数据表（页面收尾）
+   ========================================================= */
+.table-wrap {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border-top: 1px solid var(--rule);
+}
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.data-table th, .data-table td {
+  padding: 13px 14px;
+  text-align: right;
+  border-bottom: 1px solid var(--rule-soft);
+}
+.data-table th {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--text-3);
+  letter-spacing: 0.03em;
+  border-bottom-color: var(--rule);
+}
+.data-table td {
+  color: var(--text-2);
+  font-family: var(--mono);
+  font-size: 12.5px;
+}
+.data-table th:first-child, .data-table td:first-child {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  padding-left: 0;
+  text-align: left;
+  font-family: var(--sans);
+  font-size: 13.5px;
+  font-weight: 560;
+  color: var(--text);
+  background: var(--bg);
+}
+.data-table th:first-child {
+  font-size: 11.5px;
+  color: var(--text-3);
+}
+.data-table th:last-child, .data-table td:last-child { padding-right: 0; }
+.data-table tr[data-rank="1"] td:nth-child(2) {
+  color: var(--gold);
+  font-weight: 660;
+}
+
+/* 弹窗打开时锁定底层滚动 */
+html:has(dialog[open]) { overflow: hidden; }
+
+/* =========================================================
+   三步解锁弹窗（极简玻璃拟态，无任何 Orca 宣传）
+   ========================================================= */
+.gate {
+  width: min(calc(100% - 28px), 408px);
+  max-width: none;
+  max-height: calc(100dvh - 32px);
+  padding: 18px 24px 26px;
+  margin: auto;
+  color: var(--text);
+  border-radius: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  background: var(--glass);
+  backdrop-filter: blur(30px) saturate(150%);
+  -webkit-backdrop-filter: blur(30px) saturate(150%);
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.09);
+  text-align: center;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.gate::backdrop {
+  background: rgba(5, 6, 8, 0.68);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+.gate[open] { animation: arrive 0.44s var(--ease); }
+.gate[open]::backdrop { animation: fade 0.28s ease-out; }
+.gate.leaving { animation: depart 0.24s ease-in both; }
+.gate.leaving::backdrop { animation: fade 0.24s ease-in reverse both; }
+@keyframes arrive { from { opacity: 0; transform: translateY(24px) scale(0.96); } }
+@keyframes depart { to { opacity: 0; transform: translateY(16px) scale(0.97); } }
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes stageIn { from { opacity: 0; transform: translateY(10px); } }
+@keyframes shake {
+  20%, 60% { transform: translateX(-4px); }
+  40%, 80% { transform: translateX(4px); }
+}
+
+.tools {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+#close {
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--text-2);
+  background: rgba(255, 255, 255, 0.06);
+}
+.gate-mark {
+  display: inline-flex;
+  justify-content: center;
+  margin-bottom: 12px;
+  color: var(--gold);
+}
+.gate-mark .icon { width: 24px; height: 24px; }
+#dialogTitle {
+  display: block;
+  font-size: clamp(18px, 4.8vw, 21px);
+  line-height: 1.3;
+  font-weight: 660;
+  letter-spacing: -0.025em;
+  color: var(--text);
+  text-wrap: balance;
+  margin-bottom: 22px;
+}
+
+.steps {
+  display: flex;
+  align-items: center;
+  padding: 0;
+  list-style: none;
+  color: var(--text-3);
+  font-size: 12.5px;
+  font-weight: 550;
+}
+.steps li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+.steps li + li { flex: 1; }
+.steps li + li::before {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.1);
+  margin: 0 8px;
+  transition: background-color 0.25s ease;
+}
+.steps b {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.05);
+  font: 600 11px/1 var(--mono);
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+.steps b .icon { width: 12px; height: 12px; }
+.steps [aria-current] { color: var(--text); }
+.steps [aria-current] b {
+  background: var(--solid-btn);
+  color: var(--ink-btn);
+}
+.steps li.done { color: var(--text-2); }
+.steps li.done b {
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--text);
+}
+.steps li.done + li::before { background: rgba(255, 255, 255, 0.26); }
+.gate.success [aria-current] { color: var(--gold); }
+.gate.success [aria-current] b {
+  background: var(--gold);
+  color: var(--ink-btn);
+}
+
+.stage { margin-top: 22px; }
+.enter { animation: stageIn 0.36s var(--ease); }
+
+.primary {
+  position: relative;
+  width: 100%;
+  min-height: 48px;
+  padding: 0 18px;
+  border-radius: 13px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  background: var(--solid-btn);
+  color: var(--ink-btn);
+  font-size: 15px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+.primary .icon { width: 15px; height: 15px; }
+.primary .out {
+  position: absolute;
+  right: 16px;
+  width: 15px;
+  height: 15px;
+  opacity: 0.5;
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 18px 0 12px;
+  font-size: 12px;
+  color: var(--text-3);
+}
+.divider::before, .divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+#post { position: relative; padding-bottom: 4px; }
+.entry { display: flex; align-items: center; gap: 8px; }
+.field {
+  flex: 1;
+  min-width: 0;
+  height: 46px;
+  padding-left: 13px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: 13px;
+  background: rgba(0, 0, 0, 0.34);
+  border: 1px solid var(--rule);
+  color: var(--text-3);
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+.field:focus-within {
+  border-color: rgba(255, 255, 255, 0.32);
+  background: rgba(0, 0, 0, 0.48);
+}
+.field input {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  outline: none !important;
+  background: none;
+  padding: 0;
+  font-size: 14px;
+  color: var(--text);
+  caret-color: var(--text);
+}
+.field input::placeholder { color: var(--text-3); }
+.paste {
+  height: 100%;
+  padding: 0 12px 0 4px;
+  font-size: 12.5px;
+  font-weight: 560;
+  color: var(--text-2);
+  white-space: nowrap;
+}
+.submit {
+  width: 46px;
+  height: 46px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 13px;
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--text);
+}
+.submit .icon { width: 18px; height: 18px; }
+.invalid .field { border-color: var(--danger-border); }
+.shake { animation: shake 0.34s ease; }
+.error {
+  min-height: 18px;
+  margin-top: 7px;
+  font-size: 12px;
+  color: var(--danger);
+  text-align: left;
+}
+
+.profile {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 8px 6px;
+  margin-bottom: 14px;
+  border-radius: 14px;
+  text-align: left;
+}
+.avatar {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  flex: none;
+  display: grid;
+  place-items: center;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text);
+}
+.avatar .icon { width: 19px; height: 19px; }
+.profile-meta {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.profile-meta .handle {
+  font-size: 15px;
+  font-weight: 620;
+  letter-spacing: -0.01em;
+  color: var(--text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.profile-meta small { font-size: 12px; color: var(--text-3); }
+.profile .out-mini { width: 14px; height: 14px; color: var(--text-3); }
+
+#timer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 0 2px;
+}
+.ring-box {
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  color: var(--text);
+  font: 650 17px/1 var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+.ring-box > * { grid-area: 1 / 1; }
+#ring { stroke-dasharray: 100; stroke-dashoffset: 0; stroke-linecap: round; }
+#timerText { font-size: 12.5px; color: var(--text-2); }
+
+#success {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 12px;
+  height: 140px;
+  color: var(--gold);
+  font-size: 16px;
+  font-weight: 620;
+}
+.success-badge {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--gold-border);
+  background: var(--gold-soft);
+}
+.success-badge .icon { width: 25px; height: 25px; }
+
+/* =========================================================
+   页内全屏独占 3D 场景浮层 + 移动端虚拟摇杆与右侧转视角
+   ========================================================= */
+.viewer {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: #050608;
+  color: var(--text);
+  overflow: hidden;
+}
+.viewer::backdrop { background: #050608; }
+.viewer[open] { animation: fade 0.2s ease-out; }
+.viewer-bar {
+  position: fixed;
+  top: max(12px, env(safe-area-inset-top));
+  left: 12px;
+  right: 12px;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 6px 8px 6px 16px;
+  border-radius: 999px;
+  background: rgba(14, 16, 20, 0.72);
+  backdrop-filter: blur(22px) saturate(150%);
+  -webkit-backdrop-filter: blur(22px) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+.viewer-title {
+  font-size: 13px;
+  font-weight: 580;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+.viewer-close {
+  width: 30px;
+  height: 30px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.12);
+}
+.viewer-close .icon { width: 14px; height: 14px; }
+.viewer-stage { position: relative; width: 100%; height: 100%; }
+.viewer-frame {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+  background: #050608;
+}
+.viewer-loading {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  background: #050608;
+  color: var(--text-2);
+  font-size: 13px;
+  transition: opacity 0.28s ease, visibility 0.28s ease;
+  pointer-events: none;
+}
+.viewer-loading.ready { opacity: 0; visibility: hidden; }
+.load-pct {
+  font: 620 28px/1 var(--mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
+  color: var(--text);
+}
+.load-track {
+  width: min(220px, 60vw);
+  height: 2px;
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.load-fill {
+  width: 100%;
+  height: 100%;
+  background: var(--text);
+  transform-origin: left center;
+  transform: scaleX(0);
+  will-change: transform;
+}
+
+/* 移动端虚拟摇杆与右侧转视角触控层（桌面精确键鼠端自动隐藏） */
+.touch-controls {
+  display: none;
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+@media (hover: none), (pointer: coarse), (max-width: 759px) {
+  .touch-controls { display: block; }
+}
+.look-pad {
+  position: absolute;
+  inset: 0;
+  pointer-events: auto;
+  touch-action: none;
+}
+.joy-base {
+  position: absolute;
+  left: max(22px, env(safe-area-inset-left));
+  bottom: max(26px, env(safe-area-inset-bottom));
+  width: 116px;
+  height: 116px;
+  border-radius: 50%;
+  pointer-events: auto;
+  touch-action: none;
+  display: grid;
+  place-items: center;
+  background: rgba(12, 14, 18, 0.44);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.42);
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+.joy-base.active {
+  background: rgba(16, 18, 24, 0.56);
+  border-color: rgba(255, 255, 255, 0.3);
+}
+.joy-dir {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.24);
+  pointer-events: none;
+  transition: background-color 0.14s ease, transform 0.14s ease;
+}
+.joy-dir.on {
+  background: var(--gold);
+  transform: scale(1.5);
+}
+.joy-dir[data-dir="w"] { top: 10px; left: 50%; margin-left: -2px; }
+.joy-dir[data-dir="s"] { bottom: 10px; left: 50%; margin-left: -2px; }
+.joy-dir[data-dir="a"] { left: 10px; top: 50%; margin-top: -2px; }
+.joy-dir[data-dir="d"] { right: 10px; top: 50%; margin-top: -2px; }
+.joy-knob {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  pointer-events: none;
+  background: rgba(244, 245, 247, 0.9);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.42);
+  will-change: transform;
+  transition: transform 0.18s var(--ease);
+}
+.joy-base.active .joy-knob {
+  transition: none;
+  background: #ffffff;
+}
+.look-hint {
+  position: absolute;
+  right: max(20px, env(safe-area-inset-right));
+  bottom: max(36px, env(safe-area-inset-bottom));
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 520;
+  color: rgba(243, 244, 246, 0.74);
+  background: rgba(12, 14, 18, 0.52);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+.look-hint.gone { opacity: 0; }
+
+/* 桌面端悬停交互 */
+@media (hover: hover) {
+  .shot-wrap:hover img { transform: scale(1.03); }
+  .shot-wrap:hover .play-pill { background: #ffffff; transform: translateY(-1px); }
+  .source-link:hover { color: #f0d7a8; border-bottom-color: rgba(240, 215, 168, 0.65); }
+  .copy:hover { background: var(--solid-btn-hover); }
+  .copy.link-copy:hover { background: none; color: var(--text); }
+  .language button:hover, .prompt-detail summary:hover { color: var(--text); }
+  .submit:hover, #close:hover, .viewer-close:hover {
+    color: var(--text);
+    background: rgba(255, 255, 255, 0.16);
+  }
+  .profile:hover { background: rgba(255, 255, 255, 0.05); }
+  .primary:hover {
+    background: var(--solid-btn-hover);
+    transform: translateY(-1px);
+  }
+  #reopen:hover {
+    border-color: rgba(255, 255, 255, 0.28);
+    background: rgba(30, 34, 42, 0.92);
+  }
+}
+
+/* 桌面端杂志双栏平铺（零卡片嵌套） */
+@media (min-width: 820px) {
+  .page { padding-top: 30px; padding-bottom: 84px; }
+  main { margin-top: 48px; }
+  .hero-head { margin-bottom: 48px; }
+  section { margin-top: 72px; }
+  .entry-row {
+    display: grid;
+    grid-template-columns: 1fr 1.12fr;
+    gap: 36px;
+    align-items: start;
+    padding: 44px 0;
+  }
+  .entry-row:first-child { padding-top: 0; }
+  .entry-row[data-rank="1"] { padding-top: 24px; }
+  .entry-title-wrap h3 { font-size: 20px; }
+  .score { font-size: 30px; }
+}
+
+@media (max-width: 359px) {
+  .page { width: calc(100% - 28px); }
+  .steps li + li::before { margin: 0 4px; }
+  .gate { padding: 14px 16px 20px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after, .gate::backdrop {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute">
+  <defs>
+    <symbol id="x" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" fill-rule="evenodd" d="M1 2h6.8l5.55 7.4L19.9 2h2.65l-8 8.98L23 22h-6.8l-6-8.05L3.06 22H.4l8.6-9.63Zm3.56 1.8L17.1 20.2h2.34L6.9 3.8Z"/></symbol>
+    <symbol id="external" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path d="M7.5 5.2v13.6L19 12z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+    <symbol id="link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7 .25l3.3-3.3a5 5 0 0 0-7.1-7.05l-1.85 1.88M14 11a5 5 0 0 0-7-.25l-3.3 3.3a5 5 0 0 0 7.1 7.05l1.85-1.88"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m5 12.5 4.2 4.2L19 7" stroke-width="2.2"/></symbol>
+    <symbol id="lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V6.5a4 4 0 0 1 8 0V10M12 14.5v2"/></symbol>
+    <symbol id="unlock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V6.5a4 4 0 0 1 7.7-1.5M12 14.5v2"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  </defs>
+</svg>
+
+<div class="ambient" aria-hidden="true"></div>
+<canvas id="burst" aria-hidden="true" hidden></canvas>
+
+<div class="page">
+  <header>
+    <p id="specLine" class="spec-line"></p>
+    <div class="language" role="group" aria-label="语言">
+      <button type="button" lang="zh-CN" data-lang="zh" aria-label="中文" aria-pressed="true">中</button>
+      <span class="sep" aria-hidden="true">/</span>
+      <button type="button" lang="en" data-lang="en" aria-label="English" aria-pressed="false">EN</button>
+    </div>
+  </header>
+
+  <main>
+    <div class="hero-head">
+      <h1 tabindex="-1"></h1>
+      <p id="tagline"></p>
+    </div>
+    <div class="preview">
+      <div id="content" inert></div>
+      <div class="veil" aria-hidden="true"></div>
+    </div>
+  </main>
+</div>
+
+<button type="button" id="reopen" aria-haspopup="dialog" aria-controls="gate" hidden>
+  <svg class="icon" aria-hidden="true"><use href="#lock"/></svg>
+  <span></span>
+</button>
+
+<dialog id="gate" class="gate" tabindex="-1" aria-modal="true" aria-labelledby="dialogTitle">
+  <div class="tools">
+    <button type="button" id="close">
+      <svg class="icon" aria-hidden="true"><use href="#close"/></svg>
+    </button>
+  </div>
+
+  <div class="gate-mark" aria-hidden="true">
+    <svg class="icon"><use href="#lock"/></svg>
+  </div>
+  <h2 id="dialogTitle"></h2>
+
+  <div class="task">
+    <ol class="steps">
+      <li><b aria-hidden="true">1</b><span></span></li>
+      <li><b aria-hidden="true">2</b><span></span></li>
+      <li><b aria-hidden="true">3</b><span></span></li>
+    </ol>
+
+    <div id="post" class="stage" hidden>
+      <a class="primary" id="postLink" target="_blank" rel="noopener noreferrer">
+        <svg class="icon" aria-hidden="true"><use href="#x"/></svg>
+        <span data-text="post"></span>
+        <svg class="icon out" aria-hidden="true"><use href="#external"/></svg>
+      </a>
+      <label for="url" class="divider" data-text="guide"></label>
+      <div class="entry">
+        <div class="field">
+          <svg class="icon" aria-hidden="true"><use href="#link"/></svg>
+          <input id="url" type="url" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="go" aria-describedby="error">
+          <button type="button" class="paste" data-text="paste"></button>
+        </div>
+        <button type="button" class="submit">
+          <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>
+        </button>
+      </div>
+      <p class="error" id="error" role="alert"></p>
+    </div>
+
+    <div id="follow" class="stage" hidden>
+      <a class="profile" id="profileCard" target="_blank" rel="noopener noreferrer">
+        <span class="avatar" aria-hidden="true">
+          <svg class="icon"><use href="#x"/></svg>
+        </span>
+        <span class="profile-meta">
+          <span class="handle"></span>
+          <small data-text="followTip"></small>
+        </span>
+        <svg class="icon out-mini" aria-hidden="true"><use href="#external"/></svg>
+      </a>
+      <a class="primary" id="profileLink" target="_blank" rel="noopener noreferrer">
+        <svg class="icon" aria-hidden="true"><use href="#x"/></svg>
+        <span data-text="follow"></span>
+        <svg class="icon out" aria-hidden="true"><use href="#external"/></svg>
+      </a>
+      <div id="timer" hidden>
+        <div class="ring-box" aria-hidden="true">
+          <svg width="54" height="54" viewBox="0 0 56 56" fill="none" stroke-width="2.5">
+            <circle cx="28" cy="28" r="24" stroke="rgba(255,255,255,0.12)"/>
+            <circle id="ring" cx="28" cy="28" r="24" stroke="currentColor" pathLength="100" transform="rotate(-90 28 28)"/>
+          </svg>
+          <span></span>
+        </div>
+        <span id="timerText"></span>
+      </div>
+    </div>
+
+    <div id="success" class="stage enter" hidden>
+      <span class="success-badge" aria-hidden="true">
+        <svg class="icon"><use href="#unlock"/></svg>
+      </span>
+      <span data-text="unlocked"></span>
+    </div>
+  </div>
+  <div id="dialogStatus" class="sr" role="status" aria-live="polite"></div>
+</dialog>
+
+<dialog id="viewer" class="viewer" aria-modal="true" aria-labelledby="viewerTitle">
+  <div class="viewer-bar">
+    <span id="viewerTitle" class="viewer-title"></span>
+    <button type="button" id="viewerClose" class="viewer-close">
+      <svg class="icon" aria-hidden="true"><use href="#close"/></svg>
+    </button>
+  </div>
+  <div class="viewer-stage">
+    <div id="viewerLoading" class="viewer-loading">
+      <span id="loadPct" class="load-pct">0%</span>
+      <div class="load-track" aria-hidden="true"><div id="loadFill" class="load-fill"></div></div>
+      <span data-text="loadingScene"></span>
+    </div>
+    <iframe id="viewerFrame" class="viewer-frame" title="Interactive 3D Scene" allow="fullscreen; autoplay" allowfullscreen></iframe>
+    <div id="touchControls" class="touch-controls">
+      <div id="lookPad" class="look-pad" aria-hidden="true"></div>
+      <div id="joyBase" class="joy-base" role="application" aria-label="移动摇杆">
+        <span class="joy-dir" data-dir="w" aria-hidden="true"></span>
+        <span class="joy-dir" data-dir="s" aria-hidden="true"></span>
+        <span class="joy-dir" data-dir="a" aria-hidden="true"></span>
+        <span class="joy-dir" data-dir="d" aria-hidden="true"></span>
+        <div id="joyKnob" class="joy-knob" aria-hidden="true"></div>
+      </div>
+      <div id="lookHint" class="look-hint" data-text="lookHint" aria-hidden="true"></div>
+    </div>
+  </div>
+</dialog>
+
+<div id="status" class="sr" role="status" aria-live="polite" aria-atomic="true"></div>
+
+<script>
+const CONFIG = {
+  POST_URL: 'https://x.com/2h3PPH12VFtmet5/status/2138947889141530997',
+  PROFILE_URL: 'https://x.com/2h3PPH12VFtmet5',
+  HANDLE: '@2h3PPH12VFtmet5',
+  COUNTDOWN_SECONDS: 3
+};
+
+const DEFAULT_CONTENT = {
+  "deviceModel": {
+    "zh": "MacBook Air M1 · 8GB 无独显 ｜ GPT-6.3 Astra",
+    "en": "MacBook Air M1 · 8GB No dGPU ｜ GPT-6.3 Astra"
+  },
+  "title": {
+    "zh": "GPT-6.3 Astra 写实 3D 实测",
+    "en": "GPT-6.3 Astra 3D Benchmark"
+  },
+  "tagline": {
+    "zh": "",
+    "en": ""
+  },
+  "sections": [
+    {
+      "type": "compare",
+      "title": {
+        "zh": "排名与提示词",
+        "en": "Ranking & Prompts"
+      },
+      "items": [
+        {
+          "rank": 1,
+          "title": {
+            "zh": "Realistic 开源技能",
+            "en": "Realistic Open-Source Skill"
+          },
+          "score": "94",
+          "scoreMax": "100",
+          "image": "shots/C-scene.jpg",
+          "live": "live/C/index.html",
+          "sources": [
+            {
+              "label": {
+                "zh": "GitHub · Haoming9527/realistic",
+                "en": "GitHub · Haoming9527/realistic"
+              },
+              "url": "https://github.com/Haoming9527/realistic"
+            }
+          ],
+          "note": {
+            "zh": "最接近实拍 · 60fps · 内存与耗时最高",
+            "en": "Closest to real · 60 FPS · highest RAM & time"
+          },
+          "promptLabel": {
+            "zh": "即用提示词 · 按仓库用法改写",
+            "en": "Ready prompt · adapted from repo"
+          },
+          "prompt": {
+            "zh": "先安装技能 https://github.com/Haoming9527/realistic 并启用 $realistic，再用 GPT-6.3 Astra 和 Three.js 写一个单文件 index.html 写实 3D 场景：雨后黄昏老街茶馆，青石板积水倒影与暖黄灯笼，支持 WASD 移动和拖动环顾，代码全内联、尽量接近实拍。",
+            "en": "Install skill https://github.com/Haoming9527/realistic and use $realistic, then build a single-file index.html photoreal 3D scene in Three.js with GPT-6.3 Astra: a twilight teahouse alley after rain with wet stone reflections and warm lanterns, WASD walk + drag look, all code inlined."
+          },
+          "detail": {
+            "label": {
+              "zh": "本次实测原词",
+              "en": "Rainy-alley test prompt"
+            },
+            "zh": "$realistic\n\n用 Three.js 写一个单文件 HTML 的写实 3D 场景：雨后黄昏的中国南方窄巷，青石板路面有积水倒影，两侧是白墙黛瓦的老宅和暖黄店灯，第一人称视角可 WASD 走动、鼠标拖动环顾，画面尽量接近实拍，所有代码内联在一个 index.html 里。",
+            "en": "$realistic\n\n用 Three.js 写一个单文件 HTML 的写实 3D 场景：雨后黄昏的中国南方窄巷，青石板路面有积水倒影，两侧是白墙黛瓦的老宅和暖黄店灯，第一人称视角可 WASD 走动、鼠标拖动环顾，画面尽量接近实拍，所有代码内联在一个 index.html 里。"
+          }
+        },
+        {
+          "rank": 2,
+          "title": {
+            "zh": "threejs-cinematic 开源技能",
+            "en": "threejs-cinematic Open-Source Skill"
+          },
+          "score": "92",
+          "scoreMax": "100",
+          "image": "shots/E-scene.jpg",
+          "live": "live/E/index.html",
+          "sources": [
+            {
+              "label": {
+                "zh": "GitHub · michaelheina/threejs-cinematic-skill-for-agents",
+                "en": "GitHub · michaelheina/threejs-cinematic-skill-for-agents"
+              },
+              "url": "https://github.com/michaelheina/threejs-cinematic-skill-for-agents"
+            }
+          ],
+          "note": {
+            "zh": "电影感最强 · 60fps · 3.88 MB",
+            "en": "Most cinematic · 60 FPS · 3.88 MB"
+          },
+          "promptLabel": {
+            "zh": "即用提示词 · 按仓库用法改写",
+            "en": "Ready prompt · adapted from repo"
+          },
+          "prompt": {
+            "zh": "先安装技能 https://github.com/michaelheina/threejs-cinematic-skill-for-agents 并启用 $threejs-cinematic-scenes，再用 GPT-6.3 Astra 做一个单文件 index.html 3D 漫游场景：黄昏海边灯塔与潮湿栈道，冷暖逆光、60fps 流畅、支持 WASD 移动与拖动环顾。",
+            "en": "Install skill https://github.com/michaelheina/threejs-cinematic-skill-for-agents and use $threejs-cinematic-scenes, then build a single-file index.html cinematic 3D scene with GPT-6.3 Astra: a dusk coastal lighthouse pier with warm-cool backlight, steady 60 FPS, WASD + drag look."
+          },
+          "detail": {
+            "label": {
+              "zh": "本次实测原词",
+              "en": "Rainy-alley test prompt"
+            },
+            "zh": "$threejs-cinematic-scenes\n\n用 Three.js 写一个单文件 HTML 的写实 3D 场景：雨后黄昏的中国南方窄巷，青石板路面有积水倒影，两侧是白墙黛瓦的老宅和暖黄店灯，第一人称视角可 WASD 走动、鼠标拖动环顾，画面尽量接近实拍，所有代码内联在一个 index.html 里。",
+            "en": "$threejs-cinematic-scenes\n\n用 Three.js 写一个单文件 HTML 的写实 3D 场景：雨后黄昏的中国南方窄巷，青石板路面有积水倒影，两侧是白墙黛瓦的老宅和暖黄店灯，第一人称视角可 WASD 走动、鼠标拖动环顾，画面尽量接近实拍，所有代码内联在一个 index.html 里。"
+          }
+        },
+        {
+          "rank": 3,
+          "title": {
+            "zh": "一句话直出对照（仅用 GPT-6.3 Astra，不加技能）",
+            "en": "One-liner Baseline (GPT-6.3 Astra Only, No Skill)"
+          },
+          "score": "91",
+          "scoreMax": "100",
+          "image": "shots/A-scene.jpg",
+          "live": "live/A/index.html",
+          "sources": [
+            {
+              "label": {
+                "zh": "X 原帖思路 · @hajimetwi3（一句话直出）",
+                "en": "X Post · @hajimetwi3 (one-liner approach)"
+              },
+              "url": "https://x.com/hajimetwi3/status/2131660409761399138"
+            }
+          ],
+          "note": {
+            "zh": "不加技能一句话基准 · 60fps",
+            "en": "No-skill one-liner baseline · 60 FPS"
+          },
+          "promptLabel": {
+            "zh": "即用提示词 · 改写自原帖一句思路",
+            "en": "Ready prompt · adapted from post"
+          },
+          "prompt": {
+            "zh": "仅用 GPT-6.3 Astra（不加技能）写一个单文件 index.html 互动网页应用：极简深色专注番茄钟与雨声氛围面板，玻璃拟态质感、流畅动效、手机与桌面自适应，全部代码内联、打开即用。",
+            "en": "Use GPT-6.3 Astra only (no skill) to build a single-file index.html web app: a minimal dark Pomodoro timer with ambient rain audio, subtle glassmorphism, smooth motion, responsive on mobile and desktop, all code inlined."
+          },
+          "detail": {
+            "label": {
+              "zh": "本次实测原词",
+              "en": "Rainy-alley test prompt"
+            },
+            "zh": "用 Three.js 写一个单文件 HTML 的写实 3D 场景：雨后黄昏的中国南方窄巷，青石板路面有积水倒影，两侧是白墙黛瓦的老宅和暖黄店灯，第一人称视角可 WASD 走动、鼠标拖动环顾，画面尽量接近实拍，所有代码内联在一个 index.html 里。",
+            "en": "用 Three.js 写一个单文件 HTML 的写实 3D 场景：雨后黄昏的中国南方窄巷，青石板路面有积水倒影，两侧是白墙黛瓦的老宅和暖黄店灯，第一人称视角可 WASD 走动、鼠标拖动环顾，画面尽量接近实拍，所有代码内联在一个 index.html 里。"
+          }
+        },
+        {
+          "rank": 4,
+          "title": {
+            "zh": "@evanpunk2077 详细提示词（不加技能）",
+            "en": "@evanpunk2077 Detailed Prompt (No Skill)"
+          },
+          "score": "84",
+          "scoreMax": "100",
+          "image": "shots/B-scene.jpg",
+          "live": "live/B/index.html",
+          "sources": [
+            {
+              "label": {
+                "zh": "X 原帖 · 黄小凡Evan2077（@evanpunk2077）雨后老街提示词",
+                "en": "X Post · @evanpunk2077 rainy-alley prompt"
+              },
+              "url": "https://x.com/evanpunk2077/status/2132675010368061453"
+            }
+          ],
+          "note": {
+            "zh": "车灯倒影突出 · 1% low 30fps",
+            "en": "Vivid reflections · 1% low 30 FPS"
+          },
+          "promptLabel": {
+            "zh": "即用提示词 · 改写自 @evanpunk2077 原帖",
+            "en": "Ready prompt · adapted from @evanpunk2077"
+          },
+          "prompt": {
+            "zh": "仅用 GPT-6.3 Astra（不加技能）写一个单文件 index.html 网页小游戏，打开即玩。\n玩法：极简反应躲避游戏，支持键盘和触屏摇杆。\n视觉：深黑底色配高对比白金几何体，克制无杂色。\n手感：流畅惯性、碰撞微震与实时分数反馈，稳定 60fps。",
+            "en": "Use GPT-6.3 Astra only (no skill) to build a single-file index.html web game, ready offline.\nGameplay: minimal reaction dodge game with keyboard and touch joystick.\nVisuals: deep obsidian background with crisp white-and-gold geometry.\nFeel: smooth inertia, hit micro-shake, live score feedback, steady 60 FPS."
+          },
+          "detail": {
+            "label": {
+              "zh": "@evanpunk2077 原帖原文",
+              "en": "@evanpunk2077 original prompt"
+            },
+            "zh": "请使用 Three.js，采用线性 HDR 光照和间接光反弹，在浏览器里用完整代码实现一个可实时行走、尽量接近实拍质感的 3D 场景，所有资源放本地、断网也能运行。\n\n1、场景与材质：设定为中国南方老城区雨刚停的窄巷，微弯的青石板加修补柏油路面，中央留一条连起来的积水倒影。两侧是粉墙黛瓦的老宅，带雨渍、墙脚青苔、老绿窗、木格窗、竹竿、旧空调、锈水管、老电线和靠墙的旧二八自行车，巷尾远处露出一对暖色车灯。重点拉开湿润积水的强镜面反射和哑光斑驳白墙、旧木、干石板之间的粗糙度反差。右边加一家暖黄灯光的小店（如大肥鱼米店，旧木匾配红灯笼和雨棚），左边青苔矮墙角贴一张受潮微卷的旧纸告示（无自发光），也可以按需放一个自己的 3D 角色模型在墙头看雨。\n\n2、光照与大气：雨后黄金时刻过渡到蓝调时刻，巷尾上方留开阔天空，云层从橙金、藕粉过渡到冷紫蓝。拉开冷清蓝灰天光与暖黄店灯、红灯笼、远车灯的色温对比，让晚霞和灯光在路面水洼里拉出长倒影。暗部保留木纹和树叶层次，招牌和亮处不过曝死白，巷尾加一层很薄的湿雾。\n\n3、相机与体验：第一人称运动相机漫步，视线高度约 1.55 米，广角镜头配轻微步态晃动、平滑自动曝光、弱镜头畸变和轻微胶片颗粒，保留粗粝未修饰的实拍感。支持 WASD 或方向键行走、鼠标拖动环顾、空格自动缓行、H 隐藏界面。\n\n4、开发流程与质量标准：不要写完代码就停，自己起本地服务在真实 Chrome 里打开场景走一遍，从主机位、贴近路面反光、招牌、墙角和回望等多个角度截图做视觉自查。重点排查尺度失真、过曝欠曝、物体悬空、文字错误和 CG 塑料感，盯着截图连续改至少 3 轮直到接近实拍。",
+            "en": "请使用 Three.js，采用线性 HDR 光照和间接光反弹，在浏览器里用完整代码实现一个可实时行走、尽量接近实拍质感的 3D 场景，所有资源放本地、断网也能运行。\n\n1、场景与材质：设定为中国南方老城区雨刚停的窄巷，微弯的青石板加修补柏油路面，中央留一条连起来的积水倒影。两侧是粉墙黛瓦的老宅，带雨渍、墙脚青苔、老绿窗、木格窗、竹竿、旧空调、锈水管、老电线和靠墙的旧二八自行车，巷尾远处露出一对暖色车灯。重点拉开湿润积水的强镜面反射和哑光斑驳白墙、旧木、干石板之间的粗糙度反差。右边加一家暖黄灯光的小店（如大肥鱼米店，旧木匾配红灯笼和雨棚），左边青苔矮墙角贴一张受潮微卷的旧纸告示（无自发光），也可以按需放一个自己的 3D 角色模型在墙头看雨。\n\n2、光照与大气：雨后黄金时刻过渡到蓝调时刻，巷尾上方留开阔天空，云层从橙金、藕粉过渡到冷紫蓝。拉开冷清蓝灰天光与暖黄店灯、红灯笼、远车灯的色温对比，让晚霞和灯光在路面水洼里拉出长倒影。暗部保留木纹和树叶层次，招牌和亮处不过曝死白，巷尾加一层很薄的湿雾。\n\n3、相机与体验：第一人称运动相机漫步，视线高度约 1.55 米，广角镜头配轻微步态晃动、平滑自动曝光、弱镜头畸变和轻微胶片颗粒，保留粗粝未修饰的实拍感。支持 WASD 或方向键行走、鼠标拖动环顾、空格自动缓行、H 隐藏界面。\n\n4、开发流程与质量标准：不要写完代码就停，自己起本地服务在真实 Chrome 里打开场景走一遍，从主机位、贴近路面反光、招牌、墙角和回望等多个角度截图做视觉自查。重点排查尺度失真、过曝欠曝、物体悬空、文字错误和 CG 塑料感，盯着截图连续改至少 3 轮直到接近实拍。"
+          }
+        },
+        {
+          "rank": 5,
+          "title": {
+            "zh": "open-3d-skills 开源技能",
+            "en": "open-3d-skills Open-Source Skill"
+          },
+          "score": "80",
+          "scoreMax": "100",
+          "image": "shots/D-scene.jpg",
+          "live": "live/D/index.html",
+          "sources": [
+            {
+              "label": {
+                "zh": "GitHub · Moh4696/open-3d-skills",
+                "en": "GitHub · Moh4696/open-3d-skills"
+              },
+              "url": "https://github.com/Moh4696/open-3d-skills"
+            }
+          ],
+          "note": {
+            "zh": "体积最小 0.54 MB · 48.7fps",
+            "en": "Smallest 0.54 MB · 48.7 FPS"
+          },
+          "promptLabel": {
+            "zh": "即用提示词 · 按仓库用法改写",
+            "en": "Ready prompt · adapted from repo"
+          },
+          "prompt": {
+            "zh": "先安装技能 https://github.com/Moh4696/open-3d-skills 并启用 $threejs-scene，再用 GPT-6.3 Astra 做一个单文件 index.html 轻量 3D 展厅：极简美术馆空间陈列三件光影雕塑，支持 WASD 漫游和拖动环顾，体积精简、稳定 60fps。",
+            "en": "Install skill https://github.com/Moh4696/open-3d-skills and use $threejs-scene, then build a single-file index.html lightweight 3D gallery with GPT-6.3 Astra: a minimal museum room with three lit sculptures, WASD walk + drag look, compact and smooth at 60 FPS."
+          },
+          "detail": {
+            "label": {
+              "zh": "本次实测原词",
+              "en": "Rainy-alley test prompt"
+            },
+            "zh": "$threejs-scene\n\n用 Three.js 写一个单文件 HTML 的写实 3D 场景：雨后黄昏的中国南方窄巷，青石板路面有积水倒影，两侧是白墙黛瓦的老宅和暖黄店灯，第一人称视角可 WASD 走动、鼠标拖动环顾，画面尽量接近实拍，所有代码内联在一个 index.html 里。",
+            "en": "$threejs-scene\n\n用 Three.js 写一个单文件 HTML 的写实 3D 场景：雨后黄昏的中国南方窄巷，青石板路面有积水倒影，两侧是白墙黛瓦的老宅和暖黄店灯，第一人称视角可 WASD 走动、鼠标拖动环顾，画面尽量接近实拍，所有代码内联在一个 index.html 里。"
+          }
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "title": {
+        "zh": "详细数据",
+        "en": "Detailed Data"
+      },
+      "columns": [
+        {
+          "zh": "排名与方案",
+          "en": "Rank & Run"
+        },
+        {
+          "zh": "评分",
+          "en": "Score"
+        },
+        {
+          "zh": "帧率 (1% low)",
+          "en": "FPS (1% low)"
+        },
+        {
+          "zh": "内存",
+          "en": "RAM"
+        },
+        {
+          "zh": "耗时",
+          "en": "Time"
+        },
+        {
+          "zh": "Token",
+          "en": "Tokens"
+        },
+        {
+          "zh": "加载",
+          "en": "Load"
+        },
+        {
+          "zh": "体积",
+          "en": "Size"
+        }
+      ],
+      "items": [
+        {
+          "rank": 1,
+          "cells": [
+            {
+              "zh": "#1 · Realistic",
+              "en": "#1 · Realistic"
+            },
+            "94",
+            "60 (53.5)",
+            "1.03 GB",
+            {
+              "zh": "25.6 分",
+              "en": "25.6 min"
+            },
+            "10.69M",
+            "932 ms",
+            "11.39 MB"
+          ]
+        },
+        {
+          "rank": 2,
+          "cells": [
+            {
+              "zh": "#2 · threejs-cinematic",
+              "en": "#2 · threejs-cinematic"
+            },
+            "92",
+            "60 (53.5)",
+            "684 MB",
+            {
+              "zh": "13.7 分",
+              "en": "13.7 min"
+            },
+            "3.13M",
+            "847 ms",
+            "3.88 MB"
+          ]
+        },
+        {
+          "rank": 3,
+          "cells": [
+            {
+              "zh": "#3 · 一句话对照（无技能）",
+              "en": "#3 · One-liner (No Skill)"
+            },
+            "91",
+            "60 (53.5)",
+            "521 MB",
+            {
+              "zh": "12.7 分",
+              "en": "12.7 min"
+            },
+            "2.46M",
+            "1749 ms",
+            "2.99 MB"
+          ]
+        },
+        {
+          "rank": 4,
+          "cells": [
+            {
+              "zh": "#4 · @evanpunk2077 详细词",
+              "en": "#4 · @evanpunk2077 Prompt"
+            },
+            "84",
+            "58.7 (30.0)",
+            "479 MB",
+            {
+              "zh": "14.2 分",
+              "en": "14.2 min"
+            },
+            "2.08M",
+            "2235 ms",
+            "0.72 MB"
+          ]
+        },
+        {
+          "rank": 5,
+          "cells": [
+            {
+              "zh": "#5 · open-3d-skills",
+              "en": "#5 · open-3d-skills"
+            },
+            "80",
+            "48.7 (28.3)",
+            "688 MB",
+            {
+              "zh": "11.7 分",
+              "en": "11.7 min"
+            },
+            "1.89M",
+            "795 ms",
+            "0.54 MB"
+          ]
+        }
+      ]
+    }
+  ]
+};
+
+const UI = {
+  zh: {
+    rankLabel: n => n === 1 ? '第 1 名 · 最高分' : '第 ' + n + ' 名',
+    close: '关闭', hint: '解锁查看全部', reopen: '解锁',
+    language: '语言', progress: '解锁进度', steps: ['帖子', '关注', '解锁'],
+    post: '打开帖子', guide: '复制帖子链接，粘贴到下方', placeholder: '粘贴 X 帖子链接',
+    paste: '粘贴', next: '下一步', invalid: '链接不对', manual: '请在输入框中手动粘贴',
+    follow: '前往关注', followTip: '点头像或按钮关注后解锁', countdown: n => n + ' 秒后自动解锁', unlocked: '已解锁',
+    copy: '复制提示词', copyShort: '复制原词', copied: '已复制', select: '请手动复制',
+    promptLabel: '直接复制使用', detail: '本次实测原词',
+    play: '点击试玩', loadingScene: '正在加载 3D 场景', lookHint: '右侧滑动转视角', joyLabel: '移动摇杆'
+  },
+  en: {
+    rankLabel: n => n === 1 ? '1st · Top Score' : n === 2 ? '2nd' : n === 3 ? '3rd' : n + 'th',
+    close: 'Close', hint: 'Unlock to view', reopen: 'Unlock',
+    language: 'Language', progress: 'Unlock progress', steps: ['Post', 'Follow', 'Unlock'],
+    post: 'Open post', guide: 'Copy the post link and paste it below', placeholder: 'Paste X post link',
+    paste: 'Paste', next: 'Next step', invalid: 'Invalid link', manual: 'Paste into the field manually',
+    follow: 'Follow', followTip: 'Tap avatar or button to unlock', countdown: n => 'Unlocking in ' + n + 's', unlocked: 'Unlocked',
+    copy: 'Copy prompt', copyShort: 'Copy original', copied: 'Copied', select: 'Copy manually',
+    promptLabel: 'Copy & run', detail: 'Rainy-alley test prompt',
+    play: 'Play 3D', loadingScene: 'Loading 3D scene', lookHint: 'Drag right to look', joyLabel: 'Move joystick'
+  }
+};
+
+const $ = selector => document.querySelector(selector);
+const $$ = selector => document.querySelectorAll(selector);
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+const read = key => { try { return localStorage.getItem(key); } catch { return null; } };
+const save = (key, val) => { try { localStorage.setItem(key, val); } catch {} };
+
+let lang = read('bench_lang') === 'en' ? 'en' : 'zh';
+let step = read('orca_unlocked') === '1' ? 3 : 1;
+let data = DEFAULT_CONTENT;
+let errorKey = '';
+let deadline = 0;
+let timerFrame;
+let previewTimeout, successTimeout;
+
+const t = field => typeof field === 'string' ? field : field?.[lang] ?? '';
+const statusLine = $('#status');
+const input = $('#url');
+const content = $('#content');
+const post = $('#post');
+const follow = $('#follow');
+const timer = $('#timer');
+const timerText = $('#timerText');
+const dialog = $('#gate');
+const reopen = $('#reopen');
+const dialogStatus = $('#dialogStatus');
+const closeButton = $('#close');
+const viewer = $('#viewer');
+const viewerTitle = $('#viewerTitle');
+const viewerFrame = $('#viewerFrame');
+const viewerLoading = $('#viewerLoading');
+const loadPct = $('#loadPct');
+const loadFill = $('#loadFill');
+const viewerClose = $('#viewerClose');
+const touchControls = $('#touchControls');
+const lookPad = $('#lookPad');
+const joyBase = $('#joyBase');
+const joyKnob = $('#joyKnob');
+const lookHint = $('#lookHint');
+const joyDirs = {
+  KeyW: joyBase.querySelector('[data-dir="w"]'),
+  KeyS: joyBase.querySelector('[data-dir="s"]'),
+  KeyA: joyBase.querySelector('[data-dir="a"]'),
+  KeyD: joyBase.querySelector('[data-dir="d"]')
+};
+
+$('.tools').prepend($('.language').cloneNode(true));
+
+function node(tag, css, text) {
+  const el = document.createElement(tag);
+  if (css) el.className = css;
+  if (text != null) el.textContent = text;
+  return el;
+}
+
+function icon(id) {
+  const ns = $('svg').namespaceURI;
+  const svg = document.createElementNS(ns, 'svg');
+  svg.setAttribute('class', 'icon');
+  svg.setAttribute('aria-hidden', 'true');
+  const use = document.createElementNS(ns, 'use');
+  use.setAttribute('href', '#' + id);
+  svg.append(use);
+  return svg;
+}
+
+function copyButton(value, source, inlineText) {
+  const button = node('button', inlineText ? 'copy link-copy' : 'copy');
+  button.type = 'button';
+  const defaultLabel = inlineText ? UI[lang].copyShort : UI[lang].copy;
+  const label = node('span', '', defaultLabel);
+  button.append(icon('copy'), label);
+  let reset;
+  button.addEventListener('click', async () => {
+    let copied = false;
+    try {
+      await navigator.clipboard.writeText(value);
+      copied = true;
+    } catch {
+      const range = document.createRange();
+      range.selectNodeContents(source);
+      const selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      try { copied = document.execCommand('copy'); } catch {}
+      if (copied) selection.removeAllRanges();
+    }
+    const result = copied ? UI[lang].copied : UI[lang].select;
+    statusLine.textContent = label.textContent = result;
+    button.classList.toggle('copied', copied);
+    if (copied) button.firstChild.replaceWith(icon('check'));
+    clearTimeout(reset);
+    reset = setTimeout(() => {
+      label.textContent = defaultLabel;
+      button.classList.remove('copied');
+      button.firstChild.replaceWith(icon('copy'));
+    }, 1600);
+  });
+  return button;
+}
+
+/* 移动端虚拟摇杆 + 右侧转视角事件桥接（驱动同源 iframe 内 Three.js 场景） */
+const KEY_MAP = { KeyW: 'w', KeyS: 's', KeyA: 'a', KeyD: 'd' };
+const SYNTH_LOOK_ID = 9001;
+const activeKeys = new Set();
+let joyPointerId = null;
+let joyOrigin = null;
+let lookPointerId = null;
+let hintTimer;
+
+function getSceneContext() {
+  try {
+    const win = viewerFrame.contentWindow;
+    const doc = viewerFrame.contentDocument;
+    if (!win || !doc || viewerFrame.src === 'about:blank') return null;
+    const canvas = doc.querySelector('canvas');
+    if (canvas && !canvas.__benchCapturePatched) {
+      const origSet = canvas.setPointerCapture?.bind(canvas);
+      const origRel = canvas.releasePointerCapture?.bind(canvas);
+      if (origSet) canvas.setPointerCapture = id => { try { origSet(id); } catch {} };
+      if (origRel) canvas.releasePointerCapture = id => { try { origRel(id); } catch {} };
+      canvas.__benchCapturePatched = true;
+    }
+    return { win, doc, canvas };
+  } catch {
+    return null;
+  }
+}
+
+function hideBuiltinMobileStick() {
+  if (!touchControls || getComputedStyle(touchControls).display === 'none') return;
+  const ctx = getSceneContext();
+  if (!ctx) return;
+  const builtinStick = ctx.doc.getElementById('stick');
+  if (builtinStick) builtinStick.style.setProperty('display', 'none', 'important');
+}
+
+function sendSceneKey(code, down) {
+  const ctx = getSceneContext();
+  if (!ctx) return;
+  ctx.win.dispatchEvent(new ctx.win.KeyboardEvent(down ? 'keydown' : 'keyup', {
+    code,
+    key: KEY_MAP[code] || '',
+    bubbles: true,
+    cancelable: true
+  }));
+}
+
+function setKeyState(code, pressed) {
+  const was = activeKeys.has(code);
+  if (pressed === was) return;
+  if (pressed) {
+    activeKeys.add(code);
+    sendSceneKey(code, true);
+  } else {
+    activeKeys.delete(code);
+    sendSceneKey(code, false);
+  }
+  joyDirs[code]?.classList.toggle('on', pressed);
+}
+
+function releaseAllKeys() {
+  for (const code of [...activeKeys]) setKeyState(code, false);
+}
+
+function sendScenePointer(type, clientX, clientY) {
+  const ctx = getSceneContext();
+  if (!ctx?.canvas) return;
+  const rect = viewerFrame.getBoundingClientRect();
+  ctx.canvas.dispatchEvent(new ctx.win.PointerEvent(type, {
+    pointerId: SYNTH_LOOK_ID,
+    pointerType: 'mouse',
+    isPrimary: true,
+    button: 0,
+    buttons: type === 'pointerdown' || type === 'pointermove' ? 1 : 0,
+    clientX: clientX - rect.left,
+    clientY: clientY - rect.top,
+    bubbles: true,
+    cancelable: true
+  }));
+}
+
+function endLookDrag(clientX, clientY) {
+  if (lookPointerId === null) return;
+  lookPointerId = null;
+  sendScenePointer('pointerup', clientX, clientY);
+  sendScenePointer('lostpointercapture', clientX, clientY);
+}
+
+function resetJoystick() {
+  joyPointerId = null;
+  joyOrigin = null;
+  joyBase.classList.remove('active');
+  joyKnob.style.transform = 'translate3d(0,0,0)';
+  releaseAllKeys();
+}
+
+function updateJoystick(clientX, clientY) {
+  if (!joyOrigin) return;
+  const maxR = 34;
+  let dx = clientX - joyOrigin.x;
+  let dy = clientY - joyOrigin.y;
+  const dist = Math.hypot(dx, dy);
+  if (dist > maxR) {
+    dx = (dx / dist) * maxR;
+    dy = (dy / dist) * maxR;
+  }
+  joyKnob.style.transform = `translate3d(${dx.toFixed(1)}px,${dy.toFixed(1)}px,0)`;
+  const nx = dx / maxR;
+  const ny = dy / maxR;
+  const th = 0.26;
+  setKeyState('KeyW', ny < -th);
+  setKeyState('KeyS', ny > th);
+  setKeyState('KeyA', nx < -th);
+  setKeyState('KeyD', nx > th);
+}
+
+function hideLookHint() {
+  clearTimeout(hintTimer);
+  lookHint.classList.add('gone');
+}
+
+joyBase.addEventListener('pointerdown', e => {
+  if (joyPointerId !== null) return;
+  e.preventDefault();
+  e.stopPropagation();
+  hideLookHint();
+  joyPointerId = e.pointerId;
+  try { joyBase.setPointerCapture(e.pointerId); } catch {}
+  const rect = joyBase.getBoundingClientRect();
+  joyOrigin = { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 };
+  joyBase.classList.add('active');
+  updateJoystick(e.clientX, e.clientY);
+});
+joyBase.addEventListener('pointermove', e => {
+  if (e.pointerId !== joyPointerId) return;
+  e.preventDefault();
+  updateJoystick(e.clientX, e.clientY);
+});
+joyBase.addEventListener('pointerup', e => { if (e.pointerId === joyPointerId) resetJoystick(); });
+joyBase.addEventListener('pointercancel', e => { if (e.pointerId === joyPointerId) resetJoystick(); });
+joyBase.addEventListener('lostpointercapture', e => { if (e.pointerId === joyPointerId) resetJoystick(); });
+
+lookPad.addEventListener('pointerdown', e => {
+  if (lookPointerId !== null) return;
+  e.preventDefault();
+  hideLookHint();
+  lookPointerId = e.pointerId;
+  try { lookPad.setPointerCapture(e.pointerId); } catch {}
+  sendScenePointer('pointerdown', e.clientX, e.clientY);
+});
+lookPad.addEventListener('pointermove', e => {
+  if (e.pointerId !== lookPointerId) return;
+  e.preventDefault();
+  sendScenePointer('pointermove', e.clientX, e.clientY);
+});
+lookPad.addEventListener('pointerup', e => { if (e.pointerId === lookPointerId) endLookDrag(e.clientX, e.clientY); });
+lookPad.addEventListener('pointercancel', e => { if (e.pointerId === lookPointerId) endLookDrag(e.clientX, e.clientY); });
+lookPad.addEventListener('lostpointercapture', e => { if (e.pointerId === lookPointerId) endLookDrag(e.clientX, e.clientY); });
+
+let loadProgress = 0;
+let loadDone = false;
+let loadRaf = 0;
+let loadHideTimer = 0;
+
+function paintLoad(pct) {
+  const clamped = Math.max(0, Math.min(100, pct));
+  loadPct.textContent = Math.round(clamped) + '%';
+  loadFill.style.transform = `scaleX(${(clamped / 100).toFixed(4)})`;
+}
+
+function stopLoadProgress() {
+  cancelAnimationFrame(loadRaf);
+  clearTimeout(loadHideTimer);
+  loadRaf = 0;
+  loadHideTimer = 0;
+}
+
+function startLoadProgress() {
+  stopLoadProgress();
+  loadProgress = 0;
+  loadDone = false;
+  paintLoad(0);
+  let last = performance.now();
+  function stepLoad(now) {
+    const dt = Math.min(0.05, (now - last) / 1000);
+    last = now;
+    if (loadDone) {
+      loadProgress += (100 - loadProgress) * Math.min(1, dt * 16) + dt * 45;
+      if (loadProgress >= 99.6) {
+        paintLoad(100);
+        loadRaf = 0;
+        loadHideTimer = setTimeout(() => viewerLoading.classList.add('ready'), 160);
+        return;
+      }
+    } else {
+      const target = loadProgress < 42 ? 60 : 92;
+      const speed = loadProgress < 42 ? 2.4 : 0.65;
+      loadProgress += (target - loadProgress) * Math.min(1, dt * speed);
+    }
+    paintLoad(loadProgress);
+    loadRaf = requestAnimationFrame(stepLoad);
+  }
+  loadRaf = requestAnimationFrame(stepLoad);
+}
+
+function openLiveScene(url, titleText) {
+  if (!url) return;
+  resetJoystick();
+  endLookDrag(0, 0);
+  viewerTitle.textContent = titleText || '';
+  viewerLoading.classList.remove('ready');
+  startLoadProgress();
+  lookHint.classList.remove('gone');
+  clearTimeout(hintTimer);
+  hintTimer = setTimeout(() => lookHint.classList.add('gone'), 3800);
+  document.body.classList.add('scene-open');
+  viewerFrame.src = url;
+  if (!viewer.open) viewer.showModal();
+  viewerClose.focus({ preventScroll: true });
+}
+
+function closeLiveScene() {
+  stopLoadProgress();
+  resetJoystick();
+  endLookDrag(0, 0);
+  clearTimeout(hintTimer);
+  if (viewer.open) viewer.close();
+  viewerFrame.src = 'about:blank';
+  viewerLoading.classList.remove('ready');
+  paintLoad(0);
+  document.body.classList.remove('scene-open');
+}
+
+viewerFrame.addEventListener('load', () => {
+  if (viewerFrame.src && viewerFrame.src !== 'about:blank') {
+    getSceneContext();
+    hideBuiltinMobileStick();
+    loadDone = true;
+    if (!loadRaf) {
+      paintLoad(100);
+      loadHideTimer = setTimeout(() => viewerLoading.classList.add('ready'), 160);
+    }
+  }
+});
+viewerClose.addEventListener('click', closeLiveScene);
+viewer.addEventListener('cancel', e => {
+  e.preventDefault();
+  closeLiveScene();
+});
+
+function buildCompareRow(item) {
+  const row = node('article', 'entry-row');
+  if (item.rank != null) row.dataset.rank = item.rank;
+  const titleText = t(item.title);
+
+  if (item.image) {
+    const shot = node(item.live ? 'button' : 'div', 'shot-wrap');
+    if (item.live) {
+      shot.type = 'button';
+      shot.setAttribute('aria-label', titleText + ' · ' + UI[lang].play);
+      shot.addEventListener('click', () => openLiveScene(item.live, titleText));
+    }
+    const img = node('img');
+    img.src = item.image;
+    img.alt = titleText;
+    img.loading = item.rank <= 2 ? 'eager' : 'lazy';
+    img.decoding = 'async';
+    shot.append(img);
+
+    if (item.live) {
+      const pill = node('span', 'play-pill');
+      pill.append(icon('play'), node('span', '', UI[lang].play));
+      shot.append(pill);
+    }
+    row.append(shot);
+  }
+
+  const info = node('div', 'entry-info');
+  const head = node('div', 'entry-head');
+  const titleWrap = node('div', 'entry-title-wrap');
+  if (item.rank != null) {
+    const kicker = node('span', 'rank-kicker');
+    if (item.rank === 1) kicker.append(node('i', 'crown'));
+    kicker.append(node('span', '', UI[lang].rankLabel(item.rank)));
+    titleWrap.append(kicker);
+  }
+  titleWrap.append(node('h3', '', titleText));
+
+  const scoreCol = node('div', 'score-col');
+  const score = node('strong', 'score', item.score);
+  if (item.scoreMax) score.append(node('small', '', '/' + item.scoreMax));
+  const bar = node('div', 'score-bar');
+  const fill = node('i');
+  const pct = Math.max(0, Math.min(100, (parseFloat(item.score) / (parseFloat(item.scoreMax) || 100)) * 100));
+  fill.style.width = pct.toFixed(1) + '%';
+  bar.append(fill);
+  scoreCol.append(score, bar);
+
+  head.append(titleWrap, scoreCol);
+  info.append(head);
+
+  if (Array.isArray(item.sources) && item.sources.length) {
+    const sources = node('div', 'source-list');
+    for (const src of item.sources) {
+      if (!src?.url) continue;
+      const a = node('a', 'source-link');
+      a.href = src.url;
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      a.append(node('span', '', t(src.label) || src.url), icon('external'));
+      sources.append(a);
+    }
+    info.append(sources);
+  }
+
+  const noteText = t(item.note);
+  if (noteText) info.append(node('p', 'note-line', noteText));
+
+  const promptText = t(item.prompt);
+  if (promptText) {
+    const block = node('div', 'prompt-block');
+    const p = node('p', 'prompt-text', promptText);
+    const bar = node('div', 'prompt-bar');
+    bar.append(node('span', 'prompt-label', t(item.promptLabel) || UI[lang].promptLabel), copyButton(promptText, p, false));
+    block.append(bar, p);
+    info.append(block);
+  }
+
+  const detailText = t(item.detail);
+  if (detailText) {
+    const details = node('details', 'prompt-detail');
+    const label = t(item.detail?.label) || UI[lang].detail;
+    details.append(node('summary', '', label));
+    const body = node('div', 'detail-body');
+    const p = node('p', 'detail-text', detailText);
+    const bar = node('div', 'prompt-bar');
+    bar.append(node('span', 'prompt-label', label), copyButton(detailText, p, true));
+    body.append(bar, p);
+    details.append(body);
+    info.append(details);
+  }
+
+  row.append(info);
+  return row;
+}
+
+function buildTable(group) {
+  const wrap = node('div', 'table-wrap');
+  const table = node('table', 'data-table');
+  if (Array.isArray(group.columns) && group.columns.length) {
+    const thead = node('thead');
+    const tr = node('tr');
+    for (const col of group.columns) tr.append(node('th', '', t(col)));
+    thead.append(tr);
+    table.append(thead);
+  }
+  const tbody = node('tbody');
+  for (const row of group.items) {
+    if (!Array.isArray(row?.cells)) continue;
+    const tr = node('tr');
+    if (row.rank != null) tr.dataset.rank = row.rank;
+    for (const cell of row.cells) tr.append(node('td', '', t(cell)));
+    tbody.append(tr);
+  }
+  table.append(tbody);
+  wrap.append(table);
+  return wrap;
+}
+
+function renderData() {
+  document.title = $('h1').textContent = t(data.title);
+  $('#specLine').textContent = t(data.deviceModel);
+  const tag = t(data.tagline);
+  $('#tagline').textContent = tag;
+  $('#tagline').hidden = !tag;
+  $('#dialogTitle').textContent = t(data.title);
+  const frag = document.createDocumentFragment();
+  for (const group of data.sections) {
+    if (!Array.isArray(group?.items) || !group.items.length) continue;
+    const section = node('section');
+    section.append(node('h2', '', t(group.title)));
+    if (group.type === 'compare' || group.type === 'ranking') {
+      const wrap = node('div', 'compare');
+      for (const item of group.items) if (item) wrap.append(buildCompareRow(item));
+      section.append(wrap);
+    } else if (group.type === 'table') {
+      section.append(buildTable(group));
+    } else {
+      continue;
+    }
+    frag.append(section);
+  }
+  content.replaceChildren(frag);
+}
+
+function render() {
+  const ui = UI[lang];
+  document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+  $$('.language').forEach(el => el.setAttribute('aria-label', ui.language));
+  closeButton.setAttribute('aria-label', ui.close);
+  viewerClose.setAttribute('aria-label', ui.close);
+  joyBase.setAttribute('aria-label', ui.joyLabel);
+  reopen.querySelector('span').textContent = previewTimeout ? ui.hint : ui.reopen;
+  $$('[data-lang]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
+  $$('[data-text]').forEach(el => el.textContent = ui[el.dataset.text]);
+  input.placeholder = ui.placeholder;
+  $('.submit').setAttribute('aria-label', ui.next);
+  $('#error').textContent = ui[errorKey] || '';
+  $('.steps').setAttribute('aria-label', ui.progress);
+  $$('.steps li').forEach((el, index) => {
+    const n = index + 1;
+    const active = step === n;
+    if (active) el.setAttribute('aria-current', 'step');
+    else el.removeAttribute('aria-current');
+    el.classList.toggle('done', n < step);
+    el.querySelector('b').replaceChildren(
+      n < step ? icon('check') : n === 3 && active ? icon('unlock') : String(n)
+    );
+    el.querySelector('span').textContent = n === 3 && active ? ui.unlocked : ui.steps[index];
+  });
+  post.hidden = step !== 1;
+  follow.hidden = step !== 2;
+  $('#success').hidden = step !== 3;
+  dialog.classList.toggle('success', step === 3);
+  if (deadline) {
+    const sec = Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
+    timerText.textContent = ui.countdown(sec);
+    dialogStatus.textContent = ui.countdown(sec);
+  } else {
+    dialogStatus.textContent = step === 3 ? ui.unlocked : '';
+  }
+}
+
+function validPost(value) {
+  return /^https?:\/\/(?:(?:www|mobile)\.)?(?:x\.com|twitter\.com)\/[a-zA-Z0-9_]+\/status\/[0-9]+\/?(?:[?#][^\s]*)?$/.test(
+    value.trim().replace(/^https?:\/\/[^/]+/i, origin => origin.toLowerCase())
+  );
+}
+
+function showError(key) {
+  errorKey = key;
+  input.setAttribute('aria-invalid', String(key === 'invalid'));
+  $('.entry').classList.toggle('invalid', key === 'invalid');
+  $('#error').textContent = UI[lang][key] || '';
+}
+
+function submitLink() {
+  if (step !== 1) return;
+  if (!validPost(input.value)) {
+    showError('invalid');
+    $('.entry').classList.add('shake');
+    input.focus();
+    return;
+  }
+  input.blur();
+  step = 2;
+  render();
+  follow.classList.add('enter');
+  dialog.focus({ preventScroll: true });
+  dialogStatus.textContent = UI[lang].follow;
+}
+
+function setLocked(locked) {
+  document.body.classList.toggle('locked', locked);
+  content.inert = locked;
+  content.setAttribute('aria-hidden', String(locked));
+  reopen.hidden = !locked;
+}
+
+function openDialog() {
+  if (step === 3 || dialog.open) return;
+  clearTimeout(previewTimeout);
+  previewTimeout = null;
+  reopen.hidden = true;
+  reopen.classList.remove('hint');
+  reopen.querySelector('span').textContent = UI[lang].reopen;
+  dialog.showModal();
+  dialog.scrollTop = 0;
+  dialog.focus({ preventScroll: true });
+}
+
+async function dismiss() {
+  if (dialog.classList.contains('leaving')) return;
+  clearTimeout(successTimeout);
+  if (dialog.open) {
+    dialog.classList.add('leaving');
+    if (!reduced.matches) {
+      const exit = dialog.getAnimations().find(a => a.animationName === 'depart');
+      if (exit) await Promise.race([exit.finished.catch(() => {}), new Promise(r => setTimeout(r, 320))]);
+    }
+    dialog.close();
+    dialog.classList.remove('leaving');
+  }
+  if (step < 3) {
+    reopen.hidden = false;
+    reopen.focus({ preventScroll: true });
+  } else {
+    setLocked(false);
+    document.body.classList.add('just-unlocked');
+    setTimeout(() => document.body.classList.remove('just-unlocked'), 900);
+    statusLine.textContent = UI[lang].unlocked;
+    $('h1').focus({ preventScroll: true });
+    if (!reduced.matches && !document.hidden) celebrate();
+  }
+}
+
+reopen.addEventListener('click', openDialog);
+closeButton.addEventListener('click', dismiss);
+dialog.addEventListener('cancel', e => {
+  e.preventDefault();
+  dismiss();
+});
+
+function unlock() {
+  if (step !== 2) return;
+  deadline = 0;
+  step = 3;
+  save('orca_unlocked', '1');
+  if (document.hidden) document.addEventListener('visibilitychange', showSuccess, { once: true });
+  else showSuccess();
+}
+
+function showSuccess() {
+  if (dialog.classList.contains('leaving')) return;
+  if (!dialog.open) return dismiss();
+  render();
+  successTimeout = setTimeout(dismiss, reduced.matches ? 480 : 880);
+}
+
+function tick() {
+  if (!deadline || document.hidden) return;
+  const remaining = Math.max(0, deadline - Date.now());
+  if (!remaining) return unlock();
+  const sec = Math.ceil(remaining / 1000);
+  const label = String(sec);
+  if ($('.ring-box span').textContent !== label) {
+    $('.ring-box span').textContent = label;
+    timerText.textContent = UI[lang].countdown(sec);
+  }
+  const ratio = (reduced.matches ? sec : remaining / 1000) / CONFIG.COUNTDOWN_SECONDS;
+  $('#ring').style.strokeDashoffset = 100 * (1 - ratio);
+  timerFrame = requestAnimationFrame(tick);
+}
+
+function startFollowCountdown() {
+  if (deadline || step !== 2) return;
+  deadline = Date.now() + CONFIG.COUNTDOWN_SECONDS * 1000;
+  dialogStatus.textContent = UI[lang].countdown(CONFIG.COUNTDOWN_SECONDS);
+  timerText.textContent = UI[lang].countdown(CONFIG.COUNTDOWN_SECONDS);
+  $('.ring-box span').textContent = String(CONFIG.COUNTDOWN_SECONDS);
+  timer.hidden = false;
+  $('#profileLink').hidden = true;
+  closeButton.focus({ preventScroll: true });
+  setTimeout(unlock, CONFIG.COUNTDOWN_SECONDS * 1000);
+  tick();
+}
+
+$('#postLink').href = CONFIG.POST_URL;
+$('#profileLink').href = $('#profileCard').href = CONFIG.PROFILE_URL;
+$$('.handle').forEach(el => el.textContent = CONFIG.HANDLE);
+
+$$('[data-lang]').forEach(button => button.addEventListener('click', () => {
+  lang = button.dataset.lang;
+  save('bench_lang', lang);
+  render();
+  renderData();
+}));
+
+$('.entry').addEventListener('animationend', () => $('.entry').classList.remove('shake'));
+$('.submit').addEventListener('click', submitLink);
+input.addEventListener('input', () => showError(''));
+input.addEventListener('keydown', e => {
+  if (e.key === 'Enter' && !e.isComposing) submitLink();
+});
+$('.paste').addEventListener('click', async () => {
+  try {
+    const value = await navigator.clipboard.readText();
+    if (!value) throw new Error();
+    input.value = value.trim();
+    showError('');
+    input.focus();
+  } catch {
+    input.focus();
+    showError('manual');
+  }
+});
+
+$('#profileLink').addEventListener('click', startFollowCountdown);
+$('#profileCard').addEventListener('click', startFollowCountdown);
+
+setLocked(step !== 3);
+if (step !== 3) {
+  reopen.classList.add('hint');
+  previewTimeout = setTimeout(openDialog, 1500);
+}
+render();
+renderData();
+
+fetch('./content.json')
+  .then(res => res.ok ? res.json() : null)
+  .then(result => {
+    if (!result?.title || !Array.isArray(result.sections)) return;
+    data = result;
+    renderData();
+  })
+  .catch(() => {
+    data = DEFAULT_CONTENT;
+    renderData();
+  });
+
+/* 克制精致的解锁庆祝粒子（珍珠白 + 香槟金 + 银灰） */
+const burst = $('#burst');
+let burstFrame;
+function stopBurst() {
+  cancelAnimationFrame(burstFrame);
+  burst.hidden = true;
+  burst.width = burst.height = 1;
+}
+function celebrate() {
+  burst.hidden = false;
+  const scale = Math.min(2, window.devicePixelRatio || 1);
+  const w = innerWidth, h = innerHeight;
+  burst.width = Math.round(w * scale);
+  burst.height = Math.round(h * scale);
+  const ctx = burst.getContext('2d');
+  ctx.setTransform(scale, 0, 0, scale, 0, 0);
+  const palette = ['#f4f5f7', '#dfc08a', '#b9c0cc', '#efe0c2'];
+  const start = performance.now();
+  const originY = h * 0.36;
+  const pieces = Array.from({ length: 56 }, (_, i) => {
+    const angle = Math.random() * Math.PI * 2;
+    const speed = 75 + Math.random() * 260;
+    return {
+      vx: Math.cos(angle) * speed,
+      vy: Math.sin(angle) * speed - 95,
+      size: 2.2 + Math.random() * 2.4,
+      spin: (Math.random() - 0.5) * 10,
+      color: palette[i % palette.length]
+    };
+  });
+  function frame(now) {
+    const s = (now - start) / 1000;
+    if (s >= 1.25) return stopBurst();
+    ctx.clearRect(0, 0, w, h);
+    ctx.globalAlpha = Math.max(0, Math.min(1, (1.25 - s) * 1.4));
+    for (const p of pieces) {
+      ctx.save();
+      ctx.translate(w / 2 + p.vx * s * 0.88, originY + p.vy * s + 280 * s * s);
+      ctx.rotate(s * p.spin);
+      ctx.fillStyle = p.color;
+      ctx.fillRect(-p.size * 0.5, -p.size, p.size, p.size * 1.8);
+      ctx.restore();
+    }
+    burstFrame = requestAnimationFrame(frame);
+  }
+  burstFrame = requestAnimationFrame(frame);
+}
+
+document.addEventListener('visibilitychange', () => {
+  cancelAnimationFrame(timerFrame);
+  if (document.hidden) {
+    stopBurst();
+    resetJoystick();
+    endLookDrag(0, 0);
+  } else tick();
+});
+reduced.addEventListener('change', () => {
+  if (reduced.matches) stopBurst();
+});
+</script>
+</body>
+</html>

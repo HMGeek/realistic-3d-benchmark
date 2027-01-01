@@ -1,0 +1,230 @@
+{
+  "ok": true,
+  "schema_version": "1",
+  "data": [
+    {
+      "id": "2132675010368061453",
+      "text": "GPT-6.3 Astra (max) 二十来分钟纯代码跑出来的实时 3D 老街。\n\n照着一套雨后小巷的 3D 提示词改写成中国南方老街了，实测下来真的二三十分钟就能做到这个程度（檐滴涟漪和雨后环境音是后面单独补上的，墙头还放了我们自己的哈基米模型）。我把改写后的完整中文提示词直接放下面了，大家可以直接拿去试一试，换一下地点和招牌就能跑出自己的街景……\n\n提示词：\n请使用 Three.js，采用线性 HDR 光照和间接光反弹，在浏览器里用完整代码实现一个可实时行走、尽量接近实拍质感的 3D 场景，所有资源放本地、断网也能运行。\n\n1、场景与材质：设定为中国南方老城区雨刚停的窄巷，微弯的青石板加修补柏油路面，中央留一条连起来的积水倒影。两侧是粉墙黛瓦的老宅，带雨渍、墙脚青苔、老绿窗、木格窗、竹竿、旧空调、锈水管、老电线和靠墙的旧二八自行车，巷尾远处露出一对暖色车灯。重点拉开湿润积水的强镜面反射和哑光斑驳白墙、旧木、干石板之间的粗糙度反差。右边加一家暖黄灯光的小店（如大肥鱼米店，旧木匾配红灯笼和雨棚），左边青苔矮墙角贴一张受潮微卷的旧纸告示（无自发光），也可以按需放一个自己的 3D 角色模型在墙头看雨。\n\n2、光照与大气：雨后黄金时刻过渡到蓝调时刻，巷尾上方留开阔天空，云层从橙金、藕粉过渡到冷紫蓝。拉开冷清蓝灰天光与暖黄店灯、红灯笼、远车灯的色温对比，让晚霞和灯光在路面水洼里拉出长倒影。暗部保留木纹和树叶层次，招牌和亮处不过曝死白，巷尾加一层很薄的湿雾。\n\n3、相机与体验：第一人称运动相机漫步，视线高度约 1.55 米，广角镜头配轻微步态晃动、平滑自动曝光、弱镜头畸变和轻微胶片颗粒，保留粗粝未修饰的实拍感。支持 WASD 或方向键行走、鼠标拖动环顾、空格自动缓行、H 隐藏界面。\n\n4、开发流程与质量标准：不要写完代码就停，自己起本地服务在真实 Chrome 里打开场景走一遍，从主机位、贴近路面反光、招牌、墙角和回望等多个角度截图做视觉自查。重点排查尺度失真、过曝欠曝、物体悬空、文字错误和 CG 塑料感，盯着截图连续改至少 3 轮直到接近实拍。支持子代理的话，可以拆成渲染光照天空、建筑路面水洼、街边道具细节、风化与湿滑材质贴图四路并行来做。",
+      "author": {
+        "id": "1922165315246686209",
+        "name": "黄小凡Evan2077",
+        "screenName": "evanpunk2077",
+        "profileImageUrl": "https://pbs.twimg.com/profile_images/2138574416632238080/om7ur6n5_normal.jpg",
+        "verified": true
+      },
+      "metrics": {
+        "likes": 2,
+        "retweets": 0,
+        "replies": 3,
+        "quotes": 0,
+        "views": 830,
+        "bookmarks": 0
+      },
+      "createdAt": "Tue Dec 15 03:12:00 +0000 2026",
+      "createdAtLocal": "2026-12-15 11:12",
+      "createdAtISO": "2026-12-15T03:12:00+00:00",
+      "media": [
+        {
+          "type": "video",
+          "url": "https://video.twimg.com/amplify_video/2132660520717373441/vid/avc1/1920x1080/7Wuozkbpio92eBAe.mp4?tag=29",
+          "width": 1920,
+          "height": 1080
+        }
+      ],
+      "urls": [],
+      "isRetweet": false,
+      "retweetedBy": null,
+      "lang": "zh",
+      "score": null
+    },
+    {
+      "id": "2132675011093627340",
+      "text": "原方法论和提示词灵感参考 @norio：https://t.co/idSzEjMuxX\n\n网页版和完整代码也放出来给大家玩（WASD 走动 / 鼠标拖动环顾 / 空格自动漫步 / 点右下角开雨声）：\n在线试玩：https://t.co/APZLzrklnh\nMIT 开源仓库（含完整工程代码与提示词）：https://t.co/nwEsAwMcBT",
+      "author": {
+        "id": "1922165315246686209",
+        "name": "黄小凡Evan2077",
+        "screenName": "evanpunk2077",
+        "profileImageUrl": "https://pbs.twimg.com/profile_images/2138574416632238080/om7ur6n5_normal.jpg",
+        "verified": true
+      },
+      "metrics": {
+        "likes": 1,
+        "retweets": 0,
+        "replies": 0,
+        "quotes": 0,
+        "views": 93,
+        "bookmarks": 0
+      },
+      "createdAt": "Tue Dec 15 03:12:00 +0000 2026",
+      "createdAtLocal": "2026-12-15 11:12",
+      "createdAtISO": "2026-12-15T03:12:00+00:00",
+      "media": [],
+      "urls": [
+        "https://x.com/norio/status/2132064425373016086",
+        "https://fanhhh1103.github.io/rainy-chinese-alley-3d/",
+        "https://github.com/fanhhh1103/rainy-chinese-alley-3d"
+      ],
+      "isRetweet": false,
+      "retweetedBy": null,
+      "lang": "zh",
+      "score": null,
+      "quotedTweet": {
+        "id": "2132064425373016086",
+        "text": "はい、これも GPT-6.3 Astra (max) が33分で出してきたものです。今回は使用したプロンプトも下に載せてるので、実際に試してみてください。まじで30～40分でこのレベルができちゃいます（飛行機とカラスだけは後から足しました）\n#threejs\n\nプロンプト：\nThree.js を使用し、HDR対応のグローバルイルミネーション（間接光・バウンスライト）を用いて、ブラウザ上でリアルタイムに動作する可能な限りフォトリアリスティックで印象的な3Dシーンを完全なコードで実装してください。\n\n【舞台・モチーフ】\n舞台は雨上がりの日本の住宅街の細い路地（生活道路）にしてください。両側には瓦屋根やモルタル壁・板張りの古い2階建て日本家屋が密集して並び、ブロック塀や木製の塀、門柱と番地プレート、玄関先の植木鉢や植え込み、エアコンの室外機、雨樋、側溝（U字溝）など、日常の生活感が漂うディテールを徹底的に作り込んでください。\n頭上にはコンクリートの電柱と複雑に交差する電線・引き込み線を張り巡らせ、家々の間からは大きな庭木（松や広葉樹）が路地へ張り出すように配置してください。緩やかにカーブする路地の奥には、ヘッドライトを点灯させた車が1台見える構成にしてください。\n空間は均一にせず、アスファルトのひび割れや摩耗、外壁の雨だれ・汚れ、塀の苔や風化といったリアルな使用感を表現してください。特に、雨上がりの濡れたアスファルト路面と随所にできた水たまりによる強い鏡面反射と、乾きかけた舗装面・モルタル・木材などのマットな質感とのラフネス差によるコントラストを強調し、実写的な説得力を持たせてください。\n\n【ライティングと大気表現】\n時間帯は雨上がりの夕暮れ時（ゴールデンアワーからブルーアワーへ移り変わるマジックアワー）としてください。空には夕日に照らされてオレンジ・ピンク・紫から深い青へとグラデーションする立体的な積雲（入道雲）を配置し、大きな庭木や電線・屋根のシルエットを際立たせてください。\n冷たく澄んだ夕暮れの空の環境光（アンビエント・スカイライト）と、路地沿いのレトロな街灯、民家の窓や玄関から漏れる暖色の室内光、奥の車のヘッドライトといった人工照明との鮮やかな色温度コントラストを作り出してください。それらの空の色と街灯・窓の明かりが、濡れた路面と水たまりに長く伸びて映り込む美しいリフレクションとバウンスライトを表現してください。\n\n【カメラと体験設計】\nリアルな一人称視点の歩行体験としてプレイできるようにしてください。ボディカメラを装着して雨上がりの路地を歩き回っているような感覚を目指し、適切なアイレベル（目線の高さ）、歩行時の微細な揺れ（ヘッドボブ）、広角レンズ特有のパース感、露出の自動調整（Auto Exposure）、わずかなレンズ歪みやフィルムグレインなど、生々しく（グリッティで）実写映像に近いカメラワークとポストプロセスを実装してください。\n\n【開発ワークフローと品質基準】\n- 必要な参考画像を積極的に取得し、視覚理解ツールを活用してください。\n- コードを書くだけで終わらせず、実際にブラウザ上でシーンを起動・歩行し、複数の視点からスクリーンショットを撮影して視覚的に評価してください。スケール感の破綻、ライティングの白飛び・黒つぶれ、オブジェクトの浮き、CG特有の不自然さを検知し、リファレンスに近づくまで反復的に改善（ルックデブ）を行ってください。\n- サブエージェントは好きなだけ活用し、「レンダリング基盤・HDR/GI・空と雲のシェーダー」「住宅街の建築シェル・路面と側溝」「電柱・電線・街灯・室外機・植木鉢・車両などの細部プロップ」「濡れたアスファルトや風化した壁のオリジナルテクスチャ・ラフネスマップ生成」などを適切に分業・並列化して、圧倒的な情報密度を実現してください。",
+        "author": {
+          "screenName": "norio",
+          "name": "norio"
+        }
+      }
+    },
+    {
+      "id": "2137652921487524061",
+      "text": "Try Bot for free for 2 weeks",
+      "author": {
+        "id": "1720665183188922368",
+        "name": "Grok",
+        "screenName": "grok",
+        "profileImageUrl": "https://pbs.twimg.com/profile_images/2057885623374290944/lmj0pawP_normal.jpg",
+        "verified": true
+      },
+      "metrics": {
+        "likes": 1129,
+        "retweets": 77,
+        "replies": 112,
+        "quotes": 18,
+        "views": 16656831,
+        "bookmarks": 534
+      },
+      "createdAt": "Mon Dec 28 20:52:26 +0000 2026",
+      "createdAtLocal": "2026-12-29 04:52",
+      "createdAtISO": "2026-12-28T20:52:26+00:00",
+      "media": [],
+      "urls": [],
+      "isRetweet": false,
+      "retweetedBy": null,
+      "lang": "en",
+      "score": null
+    },
+    {
+      "id": "2132678088857432389",
+      "text": "@evanpunk2077 二十分钟一條老街？建模师慌了🏮",
+      "author": {
+        "id": "2094700808625602560",
+        "name": "JEX_kcaj",
+        "screenName": "JackAIClub",
+        "profileImageUrl": "https://pbs.twimg.com/profile_images/2115782427880906752/K1eNBHgq_normal.jpg",
+        "verified": true
+      },
+      "metrics": {
+        "likes": 0,
+        "retweets": 0,
+        "replies": 1,
+        "quotes": 0,
+        "views": 14,
+        "bookmarks": 0
+      },
+      "createdAt": "Tue Dec 15 03:24:14 +0000 2026",
+      "createdAtLocal": "2026-12-15 11:24",
+      "createdAtISO": "2026-12-15T03:24:14+00:00",
+      "media": [],
+      "urls": [],
+      "isRetweet": false,
+      "retweetedBy": null,
+      "lang": "zh",
+      "score": null
+    },
+    {
+      "id": "2132682006119297428",
+      "text": "@JackAIClub 对啊，而且就是一条提示词的事",
+      "author": {
+        "id": "1922165315246686209",
+        "name": "黄小凡Evan2077",
+        "screenName": "evanpunk2077",
+        "profileImageUrl": "https://pbs.twimg.com/profile_images/2138574416632238080/om7ur6n5_normal.jpg",
+        "verified": true
+      },
+      "metrics": {
+        "likes": 1,
+        "retweets": 0,
+        "replies": 1,
+        "quotes": 0,
+        "views": 13,
+        "bookmarks": 0
+      },
+      "createdAt": "Tue Dec 15 03:39:48 +0000 2026",
+      "createdAtLocal": "2026-12-15 11:39",
+      "createdAtISO": "2026-12-15T03:39:48+00:00",
+      "media": [],
+      "urls": [],
+      "isRetweet": false,
+      "retweetedBy": null,
+      "lang": "zh",
+      "score": null
+    },
+    {
+      "id": "2133128942592700455",
+      "text": "@evanpunk2077 我在做 TokPop，一个让大家发现和试玩 AI 游戏的网站 🎮\n\n我把「南巷 · 雨歇　｜　B82」收录进了你的作品集，和「海风球场 · 3D × 16-bit」🎾 放在一起，玩家从一条雨后老街 🌧️ 也能看到你的网球场。\n\n欢迎注册认领作品，在游戏页写写这条老街是怎么用代码搭出来的 ✨\nhttps://t.co/inwbu4LabE",
+      "author": {
+        "id": "2127958562739490816",
+        "name": "TokPop-LLiLL",
+        "screenName": "LLiLLDev",
+        "profileImageUrl": "https://pbs.twimg.com/profile_images/2134133567084990465/z37Z0IDG_normal.png",
+        "verified": true
+      },
+      "metrics": {
+        "likes": 0,
+        "retweets": 0,
+        "replies": 0,
+        "quotes": 0,
+        "views": 1,
+        "bookmarks": 0
+      },
+      "createdAt": "Wed Dec 16 09:15:46 +0000 2026",
+      "createdAtLocal": "2026-12-16 17:15",
+      "createdAtISO": "2026-12-16T09:15:46+00:00",
+      "media": [],
+      "urls": [
+        "https://tokpop.fun/creator/x-evanpunk2077?lang=zh"
+      ],
+      "isRetweet": false,
+      "retweetedBy": null,
+      "lang": "zh",
+      "score": null
+    },
+    {
+      "id": "2138921167553482880",
+      "text": "The blocky room at the start already worked. I threw it out and redid every world from scratch.\n\nTelling AI to \"make it look better\" never works. Locking one art style per portal did.\n\nPlayable demo + MIT code in the replies. https://t.co/YO7rCealF3",
+      "author": {
+        "id": "1922165315246686209",
+        "name": "黄小凡Evan2077",
+        "screenName": "evanpunk2077",
+        "profileImageUrl": "https://pbs.twimg.com/profile_images/2138574416632238080/om7ur6n5_normal.jpg",
+        "verified": true
+      },
+      "metrics": {
+        "likes": 1,
+        "retweets": 0,
+        "replies": 1,
+        "quotes": 0,
+        "views": 140,
+        "bookmarks": 1
+      },
+      "createdAt": "Fri Jan 01 08:52:00 +0000 2027",
+      "createdAtLocal": "2027-01-01 16:52",
+      "createdAtISO": "2027-01-01T08:52:00+00:00",
+      "media": [
+        {
+          "type": "video",
+          "url": "https://video.twimg.com/amplify_video/2138571967355887616/vid/avc1/1920x1080/MogKjlg_Hzr53BYO.mp4?tag=29",
+          "width": 1920,
+          "height": 1080
+        }
+      ],
+      "urls": [],
+      "isRetweet": false,
+      "retweetedBy": null,
+      "lang": "en",
+      "score": null
+    }
+  ]
+}

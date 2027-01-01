@@ -1,0 +1,25 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>AI 写实 3D 场景实测 · GPT-6.3 Astra</title>
+<style>
+body{margin:0;background:#0d1117;color:#e6edf3;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;}
+.wrap{padding:28px 36px;} h1{font-size:26px;margin:0 0 6px;} .sub{color:#8b949e;font-size:14px;margin-bottom:20px;}
+table{width:100%;border-collapse:collapse;font-size:15px;} th,td{padding:10px 12px;border-bottom:1px solid #21262d;text-align:left;}
+th{color:#8b949e;font-weight:500;font-size:13px;} .name{font-weight:600;} .pill{padding:2px 8px;border-radius:10px;font-size:12px;}
+.run{background:#1f6feb33;color:#79c0ff;} .done{background:#23863633;color:#3fb950;} .wait{background:#30363d;color:#8b949e;}
+.num{font-variant-numeric:tabular-nums;} .big{font-size:34px;font-weight:700;margin:18px 0 4px;} .foot{color:#484f58;font-size:12px;margin-top:18px;}
+</style></head><body><div class="wrap">
+<h1>AI 写实 3D 场景实测 · GPT-6.3 Astra</h1>
+<div class="sub">统一题目：雨后黄昏的南方窄巷 · 单文件 Three.js HTML · MacBook Air M1 / 8GB / 无独显 · 5 组并行</div>
+<table><thead><tr><th>方案</th><th>状态</th><th>耗时</th><th>Tokens</th><th>index.html</th><th>进度</th></tr></thead><tbody id="rows"></tbody></table>
+<div class="big" id="clock">--</div><div class="sub" id="note">等待启动…</div>
+<div class="foot" id="foot"></div>
+</div><script>
+const names={A:'方案 A · 一句话极简提示词',B:'方案 B · 详细提示词',C:'方案 C · 一句话 + Realistic',D:'方案 D · 一句话 + open-3d-skills',E:'方案 E · 一句话 + threejs-cinematic'};
+async function tick(){try{const r=await fetch('status.json?t='+Date.now());const s=await r.json();
+ let h='';for(const g of s.groups){const st=g.status;const cls=st==='running'?'run':st==='done'?'done':'wait';
+ h+=`<tr><td class="name">${names[g.id]||g.id}</td><td><span class="pill ${cls}">${st==='running'?'运行中':st==='done'?'完成':'等待'}</span></td><td class="num">${g.elapsed_s??'-'}s</td><td class="num">${g.tokens??'-'}</td><td class="num">${g.size_kb??'-'} KB</td><td>${g.progress||''}</td></tr>`;}
+ document.getElementById('rows').innerHTML=h;
+ document.getElementById('clock').textContent=(s.elapsed_s??0)+'s';
+ document.getElementById('note').textContent=s.note||'';
+ document.getElementById('foot').textContent='更新于 '+new Date().toLocaleTimeString('zh-CN',{hour12:false});}catch(e){}}
+setInterval(tick,1000);tick();
+</script></body></html>

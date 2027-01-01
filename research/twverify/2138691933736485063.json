@@ -1,0 +1,42 @@
+{
+  "ok": true,
+  "schema_version": "1",
+  "data": [
+    {
+      "id": "2138691933736485063",
+      "text": "为什么别人用 Codex 做出来的3D游戏已经接近实拍画质，你还在让 AI 用代码画石头、画树、画草？🤯\n\nEpic 已经把旗下 Quixel Megascans 的整个3D素材库免费开放了。\n\n大量岩石、植物、建筑、地形和材质，都是通过扫描现实世界中的物体制作出来的。\n\n✅ 支持商业项目\n\n✅ 允许修改素材\n\n✅ 允许用于 AI 模型训练\n\n✅ 支持 Blender、Unity、Godot、Three.js 等兼容工具\n\n免费素材库：\n\nhttps://t.co/FTWtCWJhxD\n\n官方公告：\n\nhttps://t.co/RZdVN0KBPJ\n\n经常用 Claude Code 或 Codex 做3D游戏、动画的人，可以先从下面这13个免费素材入手。\n\n我按使用场景分成了4组。\n\n🌿 一、苔藓山谷\n\n❶ 18米宽的大型悬崖\n\nhttps://t.co/z0Na2fCCIt\n\n❷ 长满苔藓的岩石堆\n\nhttps://t.co/JamJrBgWD2\n\n❸ 泥土与碎石地面材质\n\nhttps://t.co/eb8Jci5xNE\n\n❹ 蕨类植物 Lady Fern\n\nhttps://t.co/qnh2h2iTl9\n\n🏛️ 二、中世纪教堂遗迹\n\n❺ 3.5米高的石拱门\n\nhttps://t.co/u5j79237M2\n\n❻ 2米高的古老石柱\n\nhttps://t.co/afjayXHfkk\n\n❼ 破损的石板地面\n\nhttps://t.co/NVZRG2Wi0p\n\n🌲 三、日式森林山路\n\n❽ 长满苔藓的巨型岩石台阶\n\nhttps://t.co/Hy36QyNVEU\n\n❾ 树根与落叶地面\n\nhttps://t.co/11wtQaFr7m\n\n❿ 与岩石缠绕的粗大树根\n\nhttps://t.co/ovPhEoCVGJ\n\n🌊 四、海岸场景\n\n⓫ 9米高的海蚀岩柱\n\nhttps://t.co/WVIEBVI2QF\n\n⓬ 海岸巨石\n\nhttps://t.co/Ne4sEgPESy\n\n⓭ 黑色火山碎石海滩材质\n\nhttps://t.co/oxCI1FoGNj\n\n下载的时候注意几个坑：\n\n• 不要上来就下载最高精度的模型，优先使用 Mid，近景再根据需要切换 High。\n\n• Open Mesh 是开放式网格，背面可能是空的，适合贴墙或埋入地面；需要360度观察的物体优先选择 Closed Mesh。\n\n• 材质不是3D模型，下载时一定要看清类型和实际尺寸。\n\n想亲自试试效果的，先下载第一组的4个素材，放进项目的 assets/megascans 目录。\n\n然后把下面这段提示词直接交给 Claude Code 或 Codex：\n\n「\n\n使用 Three.js 和现有 Megascans 素材，制作一个具有写实视觉效果的苔藓山谷，支持第一人称探索。\n\n具体要求：\n\n严格按照真实物理尺寸导入素材，禁止自行生成粗糙模型替代扫描素材。\n搭建宽约4米的山谷，用悬崖模型构建两侧岩壁，通过旋转、缩放和遮挡消除重复感。\n使用 PBR 碎石材质铺设地面，用苔藓岩石遮挡地形与悬崖之间的接缝。\n将蕨类植物聚集在岩石根部，避免均匀排列，正确处理叶片透明度。\n摄像机高度设为1.6米，配置自然光照、环境光遮蔽、柔和阴影及适量体积雾。\n优先使用中等精度模型，通过 LOD、实例化渲染、视锥剔除和纹理压缩优化性能。\n每个阶段自动渲染截图，通过视觉检查发现模型悬空、接缝、重复纹理和光影异常，并主动修复。\n完成后实际运行项目，测试帧率和内存占用，确保场景能够流畅探索。\n\n」\n\n做出来之后，再让 AI 用同样的思路搭建森林、海岸、古代遗迹。\n\n这么多现成的专业级素材，真没必要再浪费 Token 让 AI 从零建模了。 https://t.co/CcxMsjMfuN",
+      "author": {
+        "id": "2050976395795255296",
+        "name": "Jack",
+        "screenName": "Jackmudr",
+        "profileImageUrl": "https://pbs.twimg.com/profile_images/2108025910482145280/MWJvRPIY_normal.jpg",
+        "verified": true
+      },
+      "metrics": {
+        "likes": 417,
+        "retweets": 29,
+        "replies": 13,
+        "quotes": 0,
+        "views": 38257,
+        "bookmarks": 774
+      },
+      "createdAt": "Thu Dec 31 17:41:06 +0000 2026",
+      "createdAtLocal": "2027-01-01 01:41",
+      "createdAtISO": "2026-12-31T17:41:06+00:00",
+      "media": [],
+      "urls": [],
+      "isRetweet": false,
+      "retweetedBy": null,
+      "lang": "zh",
+      "score": null,
+      "quotedTweet": {
+        "id": "2040097327764087117",
+        "text": "Leaf it to us to make the most detailed forest floor you've ever rendered. \n\nEuropean Broadleaf Forest is now on @fab 🍃 \nhttps://t.co/cmCBVD5BjX https://t.co/ZUGGdXdXMX",
+        "author": {
+          "screenName": "quixeltools",
+          "name": "Quixel"
+        }
+      }
+    }
+  ]
+}

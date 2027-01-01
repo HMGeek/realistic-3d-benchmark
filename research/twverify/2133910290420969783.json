@@ -1,0 +1,51 @@
+{
+  "ok": true,
+  "schema_version": "1",
+  "data": [
+    {
+      "id": "2133910290420969783",
+      "text": "This is f*cking insane, GPT 6.3 Astra now builds real games from one prompt\n\n19 repos, no Unity, no paid assets, no engine fees\n\nOpen source, every single one ↓\n\n01 Codex CLI → Astra writes your game right in the terminal\nhttps://t.co/Zg2VOUEi1i\n\n02 Godot → the free engine real studios ship with, zero royalties\nhttps://t.co/c874Iz8plr\n\n03 Bevy → Rust engine, your game runs in the browser\nhttps://t.co/4p1KlltVEE\n\n04 Phaser → arcade games with physics out of the box\nhttps://t.co/QqFlcDynIK\n\n05 PixiJS → buttery 2D on any device\nhttps://t.co/njskGK0BET\n\n06 three.js → full 3D worlds in a browser tab\nhttps://t.co/gYxL39Q5f2\n\n07 React Three Fiber → 3D scenes written as React components\nhttps://t.co/1HKsXNpstf\n\n08 Drei → glass, clouds and shadows in one line\nhttps://t.co/7fgsiHFIXS\n\n09 Babylon.js → a real 3D engine with PBR light\nhttps://t.co/ab4MJMV0Ey\n\n10 Blender MCP → Astra models your props in Blender\nhttps://t.co/2P93fczk8P\n\n11 Rapier → physics that stacks, smashes and topples\nhttps://t.co/AxWlPOBXA6\n\n12 Matter.js → 2D stuff that falls, bounces and crashes\nhttps://t.co/rPoMKzJ2Eu\n\n13 Godot MCP → Astra drives Godot for you\nhttps://t.co/HIhfvuIjaI\n\n14 Colyseus → multiplayer rooms your friends can join\nhttps://t.co/Qz0CcYZbTw\n\n15 Zustand → score, lives and items in one tiny store\nhttps://t.co/pA5TRuaoRo\n\n16 Pixelorama → free pixel art and sprite animation\nhttps://t.co/wWm4vqU3u5\n\n17 Tiled → draw whole levels tile by tile\nhttps://t.co/FDsPaOYteI\n\n18 Howler.js → game audio that just works\nhttps://t.co/svJsuww0BB\n\n19 ZzFX → jump, coin and boom sounds in one line\nhttps://t.co/H42RWutqJO\n\nA full game studio in 19 links, total $0\n\nBookmark it, paste the list into Codex and tell Astra what game to build ↓",
+      "author": {
+        "id": "1149688734146686976",
+        "name": "seeco",
+        "screenName": "seeconvm",
+        "profileImageUrl": "https://pbs.twimg.com/profile_images/1970163836767305732/7m5LsQRP_normal.jpg",
+        "verified": true
+      },
+      "metrics": {
+        "likes": 518,
+        "retweets": 41,
+        "replies": 12,
+        "quotes": 2,
+        "views": 32899,
+        "bookmarks": 560
+      },
+      "createdAt": "Fri Dec 18 13:00:34 +0000 2026",
+      "createdAtLocal": "2026-12-18 21:00",
+      "createdAtISO": "2026-12-18T13:00:34+00:00",
+      "media": [
+        {
+          "type": "video",
+          "url": "https://video.twimg.com/amplify_video/2133909066531356672/vid/avc1/1440x1800/NYCzhC9k7cu-bFV2.mp4?tag=29",
+          "width": 1440,
+          "height": 1800
+        }
+      ],
+      "urls": [
+        "https://github.com/openai/codex"
+      ],
+      "isRetweet": false,
+      "retweetedBy": null,
+      "lang": "en",
+      "score": null,
+      "quotedTweet": {
+        "id": "2131728137415282913",
+        "text": "GPT-6.3 Astra punishes you for prompting it like 6.2\n\nyour old AGENTS.md rules pin it to a worse default\n\none request over 272K tokens doubles your input price\n\ni broke down everything: prompting, Persistent mode, real costs and the system card ↓ https://t.co/kIpzCfZSzr",
+        "author": {
+          "screenName": "seeconvm",
+          "name": "seeco"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+.DS_Store
+node_modules/
+__pycache__/
+*.pyc
+*.err
+*.log
+*.mp4
+recordings/
+.wrangler/
+unlock-page/public/live/

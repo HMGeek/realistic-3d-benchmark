@@ -1,0 +1,155 @@
+{
+  "ok": true,
+  "schema_version": "1",
+  "data": [
+    {
+      "id": "2135878116207907011",
+      "text": "把这段提示词放到你 Codex 系统提示词里面，这样它一次生成就能做出质量高得多的 3D 电子游戏/视频。\n\n提示词：\n我希望最终成果达到足以让专业从业者都为之惊叹的质量水准。你可以使用完成任务所需的全部时间，不必急于求成。我不会一直在线回答你的问题，因此，请自主判断并做出必要的创意决策。\n\n首先，深入研究真实事物的参考资料，建立对目标效果的充分理解，然后制作一个能够从头到尾完整运行的初步版本。接下来，将大部分时间投入到对已有成果的审视、分析和持续优化中。\n\n进行渲染，放大检查画面细节，并与参考资料逐一对比。检查连续帧之间是否存在闪烁、异常运动或不自然的动态变化。如果作品具有交互功能，就站在我的角度亲自体验和操作。优先修复表现最差、最影响整体质量的部分，完成修复后重新检查，并持续迭代。\n\n我会留意那些容易被忽略的细节，即使只是背景中某一棵树显得不够真实，或者水面的表现缺乏真实感，我也能够察觉。如果某个部分经过多次调整后仍然不尽如人意，完全可以将其舍弃并重新构建。\n\n当你认为作品已经完成时，请将此时的成果视为第一版初稿。安排一个尚未参与前期制作的独立子智能体，以专业且挑剔的专家视角审查画面，逐帧评估作品质量，并根据审查反馈再进行一轮全面的优化。\n\n在制作过程中，使用快速预览提高迭代效率，同时为最终的高质量、高清晰度渲染预留充足的时间。\n\n最终渲染完成后，仍然需要对成品进行全面检查，并如实告诉我哪些部分仍然存在不足，以及哪些内容由于客观条件限制而未能得到充分验证。",
+      "author": {
+        "id": "1856647171",
+        "name": "zhouluobo",
+        "screenName": "zhouluobo",
+        "profileImageUrl": "https://pbs.twimg.com/profile_images/2056732269428277248/fl76lox-_normal.jpg",
+        "verified": true
+      },
+      "metrics": {
+        "likes": 7,
+        "retweets": 0,
+        "replies": 2,
+        "quotes": 0,
+        "views": 1256,
+        "bookmarks": 5
+      },
+      "createdAt": "Wed Dec 23 23:20:00 +0000 2026",
+      "createdAtLocal": "2026-12-24 07:20",
+      "createdAtISO": "2026-12-23T23:20:00+00:00",
+      "media": [],
+      "urls": [],
+      "isRetweet": false,
+      "retweetedBy": null,
+      "lang": "zh",
+      "score": null
+    },
+    {
+      "id": "2135955997579731368",
+      "text": "@zhouluobo 我最近写界面也这么干，同一个对话改到后面模型自己都麻了，必须开个新会话把截图丢进去挑毛病才老实",
+      "author": {
+        "id": "2035030371423985664",
+        "name": "予成",
+        "screenName": "yucheng_ai",
+        "profileImageUrl": "https://pbs.twimg.com/profile_images/2059934093102747648/O_-brA1F_normal.jpg",
+        "verified": true
+      },
+      "metrics": {
+        "likes": 1,
+        "retweets": 0,
+        "replies": 1,
+        "quotes": 0,
+        "views": 41,
+        "bookmarks": 0
+      },
+      "createdAt": "Thu Dec 24 04:29:28 +0000 2026",
+      "createdAtLocal": "2026-12-24 12:29",
+      "createdAtISO": "2026-12-24T04:29:28+00:00",
+      "media": [],
+      "urls": [],
+      "isRetweet": false,
+      "retweetedBy": null,
+      "lang": "zh",
+      "score": null
+    },
+    {
+      "id": "2136046267444695440",
+      "text": "@yucheng_ai 有时候确实，它会陷入自己的世界🤣",
+      "author": {
+        "id": "1856647171",
+        "name": "zhouluobo",
+        "screenName": "zhouluobo",
+        "profileImageUrl": "https://pbs.twimg.com/profile_images/2056732269428277248/fl76lox-_normal.jpg",
+        "verified": true
+      },
+      "metrics": {
+        "likes": 0,
+        "retweets": 0,
+        "replies": 1,
+        "quotes": 0,
+        "views": 54,
+        "bookmarks": 0
+      },
+      "createdAt": "Thu Dec 24 10:28:10 +0000 2026",
+      "createdAtLocal": "2026-12-24 18:28",
+      "createdAtISO": "2026-12-24T10:28:10+00:00",
+      "media": [],
+      "urls": [],
+      "isRetweet": false,
+      "retweetedBy": null,
+      "lang": "zh",
+      "score": null
+    },
+    {
+      "id": "2136024594368864540",
+      "text": "@zhouluobo 这段提示词放开自主决策挺管用，能把代理那种交差式的敷衍劲儿治掉不少。我一般还会顺手补一句验收底线，比如必须能编译跑通、不准删原有功能，不然它太放飞了容易把你改出个看着很炫但跑不起来的半成品。",
+      "author": {
+        "id": "1978651916117880832",
+        "name": "方知微",
+        "screenName": "superfang119",
+        "profileImageUrl": "https://pbs.twimg.com/profile_images/2128680495131295744/2FbWm7qE_normal.jpg",
+        "verified": true
+      },
+      "metrics": {
+        "likes": 0,
+        "retweets": 0,
+        "replies": 0,
+        "quotes": 0,
+        "views": 28,
+        "bookmarks": 0
+      },
+      "createdAt": "Thu Dec 24 09:02:03 +0000 2026",
+      "createdAtLocal": "2026-12-24 17:02",
+      "createdAtISO": "2026-12-24T09:02:03+00:00",
+      "media": [],
+      "urls": [],
+      "isRetweet": false,
+      "retweetedBy": null,
+      "lang": "zh",
+      "score": null
+    },
+    {
+      "id": "2138915631286325320",
+      "text": "现在做 PPT 基本很少自己手调排版了， 9 个目前 GitHub 上比较好用的开源 PPT Skill，完全够用。\n\n01 zhouwei713/luobo-ppt (568★)\n我自己维护的中文社区 Agent Skill，主打生成和美化可编辑原生 PPT，直接放在视频左侧主视觉位。\nhttps://t.co/9k7G4S4gG7\n\n02 hugohe3/ppt-master (86,833★)\n专门做 PPT Skill 里体量最大的仓库，支持原生形状可编辑 PPTX 和已有模板填充，内置 48 种原生翻页切换（含平滑 Morph）和 203 种对象动画预设。\nhttps://t.co/l6p0T4MG1f\n\n03 zarazhangrui/frontend-slides (35,102★)\n很火的网页 HTML 幻灯片方案，零依赖单文件，也能把现有 PPTX 转成网页演示，先出 3 张风格预览再生成整套，内置 12 套主题。\nhttps://t.co/djNWsHuWQE\n\n04 anthropics/skills · pptx (212,126★)\nAnthropic 官方参考实现，覆盖提取文本和备注、用 PptxGenJS 从零生成可编辑演示稿、解压 Office XML 修改模板。\nhttps://t.co/eE6I7tWhkk\n\n05 sunbigfly/ppt-agent-skills (937★)\n偏工程化路线，用写软件的思路通过代码驱动生成整套演示文稿。\nhttps://t.co/kbUF8H5MyP\n\n06 addsumtech/slides_maker (758★)\n适合技术人，能把论文、代码仓库和文档直接转成原生可编辑 PPTX。\nhttps://t.co/uYXNtagNK3\n\n07 mucsbr/ppt-agent-workflow-san (663★)\n渐进交互式中文 PPT 生成 Skill，一边沟通一边确认大纲和页面细节。\nhttps://t.co/3DMfkljACg\n\n08 sunchaokun/PPT-Design-Skill (559★)\n面向 OpenCode、Claude Code 和 Codex 的高精度设计 Skill，仓库标注覆盖 40,000+ 风格参考。\nhttps://t.co/AD66Gg0714\n\n09 likaku/Mck-ppt-design-skill (381★)\n偏麦肯锡风格的商业咨询 PPT 设计系统，自带 70 种版式。\nhttps://t.co/BtiqMSaYFd",
+      "author": {
+        "id": "1856647171",
+        "name": "zhouluobo",
+        "screenName": "zhouluobo",
+        "profileImageUrl": "https://pbs.twimg.com/profile_images/2056732269428277248/fl76lox-_normal.jpg",
+        "verified": true
+      },
+      "metrics": {
+        "likes": 24,
+        "retweets": 9,
+        "replies": 4,
+        "quotes": 0,
+        "views": 1866,
+        "bookmarks": 33
+      },
+      "createdAt": "Fri Jan 01 08:30:00 +0000 2027",
+      "createdAtLocal": "2027-01-01 16:30",
+      "createdAtISO": "2027-01-01T08:30:00+00:00",
+      "media": [
+        {
+          "type": "video",
+          "url": "https://video.twimg.com/amplify_video/2138885984401981441/vid/avc1/1920x1080/kRrrvwsOxnv0WzI7.mp4?tag=29",
+          "width": 1920,
+          "height": 1080
+        }
+      ],
+      "urls": [
+        "https://github.com/zhouwei713/luobo-ppt"
+      ],
+      "isRetweet": false,
+      "retweetedBy": null,
+      "lang": "zh",
+      "score": null
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "ok": false,
+  "schema_version": "1",
+  "error": {
+    "code": "api_error",
+    "message": "--max must be greater than 0"
+  }
+}

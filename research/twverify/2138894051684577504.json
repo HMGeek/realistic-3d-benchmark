@@ -1,0 +1,34 @@
+{
+  "ok": true,
+  "schema_version": "1",
+  "data": [
+    {
+      "id": "2138894051684577504",
+      "text": "12 月 GitHub 最火的 12 个开源项目：让 Agent 替你拍片、做游戏、写界面\n\n不是让你学新工具，是让 Agent 学会新本事。拍宣传片、做 2D 游戏、按设计规则写页面，全都能交给它。\n\n1. basalt｜针对 Blackwell 显卡的本地模型推理引擎\n显存装不下的 MoE 专家权重放内存里，支持 Qwen、DeepSeek 等模型，兼容 OpenAI/Anthropic 接口。\n🔗 https://t.co/1rOesc9oWa\n\n2. cinetic｜让 Agent 用代码制作产品宣传片\n告诉 Agent 要展示什么、片子多长，它写脚本、排镜头，交付视频和可修改源码。\n🔗 https://t.co/naZDK7Yh2C\n\n3. agent-sprite-forge｜用文字生成 2D 游戏素材和浏览器游戏\n先画角色等你确认外观，再生成待机、跑步、攻击等动作，还能检查碰撞和地图连通性。\n🔗 https://t.co/Go29XDzYZw\n\n4. demolab｜照着技能和脚本复现 Gemini 演示\nGemini 团队开源的技能、提示词和脚本合集，记录网页设计、深度研究、随滚动产生景深变化的展示页怎么做。\n🔗 https://t.co/6d7mTm8934\n\n5. Horizon｜帮你筛新闻的个人 AI 雷达\n盯 RSS、Hacker News、Reddit 和 GitHub 更新，按你设定的标准打分、合并重复报道，生成中英文简报。\n🔗 https://t.co/1dA6NVczYa\n\n6. awesome-design-md｜让 Agent 按设计规则生成界面\n收集了不同网站的 DESIGN.md 设计系统分析，挑一套规则让 Agent 照着写，字体配色按钮样式前后一致。\n🔗 https://t.co/3yvjOBpmto\n\n7. https://t.co/bVa1jCfFga Skills｜让 Agent 按书里的方法干活\n把《精益创业》《代码整洁之道》等书的方法整理成 67 项技能，分析步骤和检查标准写得清清楚楚。\n🔗 https://t.co/awME5I0MdQ\n\n8. MengTo/Skills｜让 Agent 跟着设计案例做网页和游戏\nDesignCode 创始人整理，从像素游戏翻滚招架到玻璃按钮雨滴效果，先出设计图再分析字体间距后写前端。\n🔗 https://t.co/at8UipZEbv\n\n9. OpenUI｜让 AI 用可交互的界面回答你\n模型按规则输出结构化界面描述，前端渲染器一边接收一边解析，直接画出图表、表格或表单。\n🔗 https://t.co/9cSlvTuzbn\n\n10. claude-code-best-practice｜学会安排 Claude Code 的开发流程\n整理了 Claude 团队和社区的经验，讲怎么写项目规则、管理上下文，先用规划模式讨论方案再动手。\n🔗 https://t.co/rhO6Q6OjCB\n\n11. Unsloth｜在本地运行和微调模型\n用 Triton 重写底层计算，LoRA/QLoRA 微调只训练少量新增参数，显存用量减少 70%，支持导出 GGUF 等格式。\n🔗 https://t.co/iSgHYW9gOI\n\n12. blender-skills｜让 Agent 按流程操作 Blender\n指导 Codex、Claude Code 做三维建模、调材质、绑骨骼、做动画，技能里写清了导出后怎么重新导入检查。\n🔗 https://t.co/8pUE5FQ0D8",
+      "author": {
+        "id": "1313284687020793856",
+        "name": "Denzii 🕊️",
+        "screenName": "denziideng",
+        "profileImageUrl": "https://pbs.twimg.com/profile_images/1720237128377126912/aLni_fuS_normal.jpg",
+        "verified": true
+      },
+      "metrics": {
+        "likes": 11,
+        "retweets": 0,
+        "replies": 16,
+        "quotes": 0,
+        "views": 490,
+        "bookmarks": 3
+      },
+      "createdAt": "Fri Jan 01 07:04:15 +0000 2027",
+      "createdAtLocal": "2027-01-01 15:04",
+      "createdAtISO": "2027-01-01T07:04:15+00:00",
+      "media": [],
+      "urls": [],
+      "isRetweet": false,
+      "retweetedBy": null,
+      "lang": "zh",
+      "score": null
+    }
+  ]
+}

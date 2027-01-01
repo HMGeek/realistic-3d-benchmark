@@ -1,0 +1,269 @@
+{
+  "ok": true,
+  "schema_version": "1",
+  "data": [
+    {
+      "id": "2133027051510898741",
+      "text": "We've been creating all day with GPT-6.3 Astra and the ElevenCreative MCP.\n\nNow it's your turn.\n\nSteal these 5 prompts for your next project.\n\n1. POV Shots:\nCreate a 20-second photorealistic 3D POV video based on [YOUR IDEA]. Build a detailed, living environment with cinematic lighting, realistic physics and continuous camera movement.\nStructure it as a captivating opening, building speed, a dramatic transition into a breathtaking new view, a brief calm, an energetic climax, then a seamless loop back to the opening shot.\nUse the ElevenCreative MCP for synced sound effects and instrumental music. Check it frame by frame for glitches, then export a 16:9 MP4 at 30fps.\n\n2. Narrated Tours:\nCreate an immersive first-person 3D world based on [YOUR IDEA], with realistic lighting, textures, and shadows. Users walk with WASD or on-screen controls and drag to look around.\nAdd clickable objects throughout. Clicking one brings it into focus with its name and a short description, while a tour-guide voiceover from the ElevenCreative MCP shares 20 to 30 seconds of stories and facts.\nKeep the interface minimal and cinematic, with fullscreen for screen recording. Test everything and deliver a shareable website link.\n\n3. Video Games:\nBuild a polished, AAA-quality 3D browser game from this idea: [YOUR GAME IDEA]\nUse Blender, Three.js and WebGPU for cinematic lighting, detailed environments, fluid animation and responsive controls. Use the ElevenCreative MCP for an original soundtrack, ambience and reactive sound effects.\nPlaytest and refine until it feels finished. Deliver a playable link with fullscreen and a hide-UI toggle for screen recording.\n\n4. Living Mood Boards:\nCreate an interactive moodboard website for [YOUR CREATIVE IDEA], acting as a creative director. Use the ElevenCreative MCP to generate original imagery, textures and voiceovers.\nDesign it as a realistic bulletin board with pushpins, tape, handwritten notes and overlapping photos, organized into sections like concept, typography, color palette and environment.\nHovering fades everything else to grayscale. Clicking zooms in while a voice explains the creative thinking behind it. Add free pan and zoom, plus a narrated guided tour.\nPublish it as a polished, shareable website.\n\n5. Interactive Mail:\nCreate a hyper-realistic 3D interactive mail experience for [YOUR IDEA].\nThe user opens a piece of mail step by step: picking up the envelope, breaking the wax seal, pulling out the letter and unfolding it, building to a surprising, shareable final reveal.\nUse cinematic lighting, realistic paper textures and physics, and smooth, weighty animation.\nUse the ElevenCreative MCP to generate synced sound effects for every interaction (paper rustles, the seal cracking, the unfold), plus original music and a voiceover reading the letter.\nKeep the UI minimal. Build it as one self-contained index.html in Three.js that works on desktop and mobile.\n\nUntil December 31, 2026: generations made through the ElevenCreative MCP use 50 percent fewer credits. Available on self-serve paid plans, Starter to Business.",
+      "author": {
+        "id": "2026352888084312065",
+        "name": "ElevenCreative",
+        "screenName": "ElevenCreative",
+        "profileImageUrl": "https://pbs.twimg.com/profile_images/2110016972675313664/eJKx5JcM_normal.jpg",
+        "verified": true
+      },
+      "metrics": {
+        "likes": 246,
+        "retweets": 63,
+        "replies": 17,
+        "quotes": 31,
+        "views": 134051,
+        "bookmarks": 77
+      },
+      "createdAt": "Wed Dec 16 02:30:53 +0000 2026",
+      "createdAtLocal": "2026-12-16 10:30",
+      "createdAtISO": "2026-12-16T02:30:53+00:00",
+      "media": [
+        {
+          "type": "photo",
+          "url": "https://pbs.twimg.com/media/HZoIp5MbEAAUmPi.jpg",
+          "width": 2160,
+          "height": 2700
+        },
+        {
+          "type": "video",
+          "url": "https://video.twimg.com/amplify_video/2133026894119632898/vid/avc1/1080x1350/ly3Pj_wBLqnnSUdt.mp4?tag=16",
+          "width": 1080,
+          "height": 1350
+        },
+        {
+          "type": "photo",
+          "url": "https://pbs.twimg.com/media/HZoIsBsbYAAI1AN.jpg",
+          "width": 1080,
+          "height": 1350
+        },
+        {
+          "type": "video",
+          "url": "https://video.twimg.com/amplify_video/2133026928387072000/vid/avc1/1080x1350/48M3jh9H0o_YXuhf.mp4?tag=16",
+          "width": 2160,
+          "height": 2700
+        },
+        {
+          "type": "photo",
+          "url": "https://pbs.twimg.com/media/HZoItV1aEAAgBWc.jpg",
+          "width": 1080,
+          "height": 1350
+        },
+        {
+          "type": "video",
+          "url": "https://video.twimg.com/amplify_video/2133026951099187200/vid/avc1/1080x1350/O5eVmpLSRBYcMXiW.mp4?tag=16",
+          "width": 1080,
+          "height": 1350
+        },
+        {
+          "type": "photo",
+          "url": "https://pbs.twimg.com/media/HZoIvj5bYAArgyv.jpg",
+          "width": 1080,
+          "height": 1350
+        },
+        {
+          "type": "video",
+          "url": "https://video.twimg.com/amplify_video/2133026989863047168/vid/avc1/1080x1350/-EC0ezI66l8noD85.mp4?tag=16",
+          "width": 2160,
+          "height": 2700
+        },
+        {
+          "type": "photo",
+          "url": "https://pbs.twimg.com/media/HZoIxambUAAdstM.jpg",
+          "width": 1080,
+          "height": 1350
+        },
+        {
+          "type": "video",
+          "url": "https://video.twimg.com/amplify_video/2133027021404225536/vid/avc1/1080x1350/yPFR8tAgmRvGtJ3g.mp4?tag=16",
+          "width": 2160,
+          "height": 2700
+        },
+        {
+          "type": "photo",
+          "url": "https://pbs.twimg.com/media/HZoIzKrbwAApMDm.jpg",
+          "width": 1080,
+          "height": 1350
+        }
+      ],
+      "urls": [],
+      "isRetweet": false,
+      "retweetedBy": null,
+      "lang": "en",
+      "score": null
+    },
+    {
+      "id": "2133027113083027478",
+      "text": "@ElevenCreative Thanks for this",
+      "author": {
+        "id": "748659009884815360",
+        "name": "motion | penny 💜",
+        "screenName": "ImozemhePeniel",
+        "profileImageUrl": "https://pbs.twimg.com/profile_images/1997377286127935488/vYpp1xlM_normal.jpg",
+        "verified": true
+      },
+      "metrics": {
+        "likes": 0,
+        "retweets": 0,
+        "replies": 0,
+        "quotes": 0,
+        "views": 193,
+        "bookmarks": 1
+      },
+      "createdAt": "Wed Dec 16 02:31:08 +0000 2026",
+      "createdAtLocal": "2026-12-16 10:31",
+      "createdAtISO": "2026-12-16T02:31:08+00:00",
+      "media": [],
+      "urls": [],
+      "isRetweet": false,
+      "retweetedBy": null,
+      "lang": "en",
+      "score": null
+    },
+    {
+      "id": "2078262056051200428",
+      "text": "Describe a voice in a prompt and generate it via API. No recordings, no voice actors. Save it to your library and call it from your app.",
+      "author": {
+        "id": "1864180452418048001",
+        "name": "ElevenLabs Developers",
+        "screenName": "ElevenLabsDevs",
+        "profileImageUrl": "https://pbs.twimg.com/profile_images/2109935828013072384/0J8-1RgZ_normal.jpg",
+        "verified": true
+      },
+      "metrics": {
+        "likes": 441,
+        "retweets": 31,
+        "replies": 41,
+        "quotes": 5,
+        "views": 8273109,
+        "bookmarks": 196
+      },
+      "createdAt": "Fri Jul 17 23:34:21 +0000 2026",
+      "createdAtLocal": "2026-07-18 07:34",
+      "createdAtISO": "2026-07-17T23:34:21+00:00",
+      "media": [],
+      "urls": [],
+      "isRetweet": false,
+      "retweetedBy": null,
+      "lang": "en",
+      "score": null
+    },
+    {
+      "id": "2133061805199245604",
+      "text": "@ElevenCreative These prompts are seriously next-level! The possibilities with AI and 3D creativity are endless.",
+      "author": {
+        "id": "1070347307193896960",
+        "name": "Veera Expert AI",
+        "screenName": "Veeratechinfo",
+        "profileImageUrl": "https://pbs.twimg.com/profile_images/2138140861594820608/GCTnsVuc_normal.jpg",
+        "verified": true
+      },
+      "metrics": {
+        "likes": 1,
+        "retweets": 0,
+        "replies": 0,
+        "quotes": 0,
+        "views": 209,
+        "bookmarks": 0
+      },
+      "createdAt": "Wed Dec 16 04:48:59 +0000 2026",
+      "createdAtLocal": "2026-12-16 12:48",
+      "createdAtISO": "2026-12-16T04:48:59+00:00",
+      "media": [],
+      "urls": [],
+      "isRetweet": false,
+      "retweetedBy": null,
+      "lang": "en",
+      "score": null
+    },
+    {
+      "id": "2133176771180929528",
+      "text": "@ElevenCreative internet used to be a fascinating place with real videos and or real art even 3d art now its going to be just ai slop all over the internet huh",
+      "author": {
+        "id": "1394768315734650880",
+        "name": "Yaku_crypto",
+        "screenName": "rascryptoLord",
+        "profileImageUrl": "https://pbs.twimg.com/profile_images/1571418215003328512/b8o_7vzy_normal.jpg",
+        "verified": false
+      },
+      "metrics": {
+        "likes": 0,
+        "retweets": 0,
+        "replies": 0,
+        "quotes": 0,
+        "views": 135,
+        "bookmarks": 0
+      },
+      "createdAt": "Wed Dec 16 12:25:49 +0000 2026",
+      "createdAtLocal": "2026-12-16 20:25",
+      "createdAtISO": "2026-12-16T12:25:49+00:00",
+      "media": [],
+      "urls": [],
+      "isRetweet": false,
+      "retweetedBy": null,
+      "lang": "en",
+      "score": null
+    },
+    {
+      "id": "2133027241449889946",
+      "text": "@ElevenCreative Will start experimenting more",
+      "author": {
+        "id": "1403305717503729666",
+        "name": "shadow.ninja",
+        "screenName": "shadowninjaa",
+        "profileImageUrl": "https://pbs.twimg.com/profile_images/2123564327068446720/BHQrESUE_normal.jpg",
+        "verified": true
+      },
+      "metrics": {
+        "likes": 0,
+        "retweets": 0,
+        "replies": 0,
+        "quotes": 0,
+        "views": 98,
+        "bookmarks": 0
+      },
+      "createdAt": "Wed Dec 16 02:31:38 +0000 2026",
+      "createdAtLocal": "2026-12-16 10:31",
+      "createdAtISO": "2026-12-16T02:31:38+00:00",
+      "media": [],
+      "urls": [],
+      "isRetweet": false,
+      "retweetedBy": null,
+      "lang": "en",
+      "score": null
+    },
+    {
+      "id": "2133063288963395848",
+      "text": "@ElevenCreative Prompts stolen 😄✅",
+      "author": {
+        "id": "1676260508372959234",
+        "name": "AI | SENSEI🥋",
+        "screenName": "defisensei7",
+        "profileImageUrl": "https://pbs.twimg.com/profile_images/1846847433306767360/__DPWTTv_normal.jpg",
+        "verified": true
+      },
+      "metrics": {
+        "likes": 0,
+        "retweets": 0,
+        "replies": 0,
+        "quotes": 0,
+        "views": 94,
+        "bookmarks": 0
+      },
+      "createdAt": "Wed Dec 16 04:54:53 +0000 2026",
+      "createdAtLocal": "2026-12-16 12:54",
+      "createdAtISO": "2026-12-16T04:54:53+00:00",
+      "media": [],
+      "urls": [],
+      "isRetweet": false,
+      "retweetedBy": null,
+      "lang": "en",
+      "score": null
+    }
+  ]
+}

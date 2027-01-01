@@ -1,0 +1,35 @@
+{
+  "group": "D",
+  "file_exists": true,
+  "bytes": 561202,
+  "lines": 5269,
+  "loaded": true,
+  "load_error": null,
+  "load_ms": 795,
+  "first_frame_ms": 1647,
+  "fps_avg": 48.7,
+  "fps_1pct_low": 28.3,
+  "frame_p99_ms": 35.3,
+  "frame_max_ms": 35.3,
+  "jank_pct": 6.9,
+  "frames_sampled": 611,
+  "sample_s": 12.5,
+  "js_heap_peak_mb": 26.3,
+  "chrome_rss_peak_mb": 687.6,
+  "interaction_changed": true,
+  "pageerrors": [],
+  "console_errors": [],
+  "gl": {
+    "canvas": true,
+    "w": 1440,
+    "h": 900,
+    "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1, Unspecified Version)",
+    "vendor": "Google Inc. (Apple)"
+  },
+  "body_text": "听雨巷\n江\n南\nW\nA\nS\nD\n行走\n拖动环顾\nR\n回到起点",
+  "shot_bytes": [
+    1900678,
+    1901781,
+    1688547
+  ]
+}

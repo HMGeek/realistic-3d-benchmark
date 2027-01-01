@@ -1,0 +1,237 @@
+{
+  "ok": true,
+  "schema_version": "1",
+  "data": [
+    {
+      "id": "2131522912675156443",
+      "text": "First quick test with GPT-6.3 Astra. A GTA-style game, one prompt and one follow-up.\n\nAll 35 3D models were generated from scratch in Blender using Python. The game runs on Threejs. https://t.co/Wegl313PZM",
+      "author": {
+        "id": "1573399256836309009",
+        "name": "Chubby♨️",
+        "screenName": "kimmonismus",
+        "profileImageUrl": "https://pbs.twimg.com/profile_images/1728327996375719936/RW7VBJfD_normal.jpg",
+        "verified": true
+      },
+      "metrics": {
+        "likes": 2347,
+        "retweets": 89,
+        "replies": 127,
+        "quotes": 52,
+        "views": 247856,
+        "bookmarks": 568
+      },
+      "createdAt": "Fri Dec 11 22:53:58 +0000 2026",
+      "createdAtLocal": "2026-12-12 06:53",
+      "createdAtISO": "2026-12-11T22:53:58+00:00",
+      "media": [
+        {
+          "type": "video",
+          "url": "https://video.twimg.com/amplify_video/2131521688105791488/vid/avc1/1920x1080/V-3MHCZCA7OXPET_.mp4?tag=29",
+          "width": 1920,
+          "height": 1080
+        }
+      ],
+      "urls": [],
+      "isRetweet": false,
+      "retweetedBy": null,
+      "lang": "en",
+      "score": null
+    },
+    {
+      "id": "2131525099195129898",
+      "text": "@kimmonismus its look similar to my game \n\nI build today using gpt 6.2 astra and Meshy assets",
+      "author": {
+        "id": "1548759486491402240",
+        "name": "K2S",
+        "screenName": "k2sbhai",
+        "profileImageUrl": "https://pbs.twimg.com/profile_images/2124511392070049792/5AnG6l7T_normal.jpg",
+        "verified": true
+      },
+      "metrics": {
+        "likes": 0,
+        "retweets": 0,
+        "replies": 1,
+        "quotes": 0,
+        "views": 3268,
+        "bookmarks": 0
+      },
+      "createdAt": "Fri Dec 11 23:02:40 +0000 2026",
+      "createdAtLocal": "2026-12-12 07:02",
+      "createdAtISO": "2026-12-11T23:02:40+00:00",
+      "media": [],
+      "urls": [],
+      "isRetweet": false,
+      "retweetedBy": null,
+      "lang": "en",
+      "score": null
+    },
+    {
+      "id": "2131525561612967966",
+      "text": "@k2sbhai nice! what was your prompt?",
+      "author": {
+        "id": "1573399256836309009",
+        "name": "Chubby♨️",
+        "screenName": "kimmonismus",
+        "profileImageUrl": "https://pbs.twimg.com/profile_images/1728327996375719936/RW7VBJfD_normal.jpg",
+        "verified": true
+      },
+      "metrics": {
+        "likes": 0,
+        "retweets": 0,
+        "replies": 1,
+        "quotes": 0,
+        "views": 2783,
+        "bookmarks": 0
+      },
+      "createdAt": "Fri Dec 11 23:04:30 +0000 2026",
+      "createdAtLocal": "2026-12-12 07:04",
+      "createdAtISO": "2026-12-11T23:04:30+00:00",
+      "media": [],
+      "urls": [],
+      "isRetweet": false,
+      "retweetedBy": null,
+      "lang": "en",
+      "score": null
+    },
+    {
+      "id": "2137406018514472974",
+      "text": "“房租……能不能再宽限几天？”\n\n拖欠了两个月房租的纱和子，来敲你这位房东的门。\n她今年32岁，为了保住女儿的升学费用，同时打着几份工。\n\n听完她的难处，你会怎么回答？\n\n▼ 点击图片开始聊天",
+      "author": {
+        "id": "1705566610873040896",
+        "name": "🎍MyChara🎍",
+        "screenName": "MyCharaAI",
+        "profileImageUrl": "https://pbs.twimg.com/profile_images/2136492430983831552/rVpLUJAs_normal.jpg",
+        "verified": true
+      },
+      "metrics": {
+        "likes": 573,
+        "retweets": 12,
+        "replies": 0,
+        "quotes": 2,
+        "views": 1868530,
+        "bookmarks": 249
+      },
+      "createdAt": "Mon Dec 28 04:31:20 +0000 2026",
+      "createdAtLocal": "2026-12-28 12:31",
+      "createdAtISO": "2026-12-28T04:31:20+00:00",
+      "media": [],
+      "urls": [],
+      "isRetweet": false,
+      "retweetedBy": null,
+      "lang": "zh",
+      "score": null
+    },
+    {
+      "id": "2131524520460845540",
+      "text": "@kimmonismus Holy shit, this looks insane.",
+      "author": {
+        "id": "1633557495166775298",
+        "name": "Jonas Bertelsen",
+        "screenName": "iamJonasB",
+        "profileImageUrl": "https://pbs.twimg.com/profile_images/1869506887453925376/N4jpOcBF_normal.jpg",
+        "verified": true
+      },
+      "metrics": {
+        "likes": 41,
+        "retweets": 0,
+        "replies": 2,
+        "quotes": 0,
+        "views": 7196,
+        "bookmarks": 0
+      },
+      "createdAt": "Fri Dec 11 23:00:22 +0000 2026",
+      "createdAtLocal": "2026-12-12 07:00",
+      "createdAtISO": "2026-12-11T23:00:22+00:00",
+      "media": [],
+      "urls": [],
+      "isRetweet": false,
+      "retweetedBy": null,
+      "lang": "en",
+      "score": null
+    },
+    {
+      "id": "2131525614716719321",
+      "text": "@iamJonasB 6.3 is a very good model ngl",
+      "author": {
+        "id": "1573399256836309009",
+        "name": "Chubby♨️",
+        "screenName": "kimmonismus",
+        "profileImageUrl": "https://pbs.twimg.com/profile_images/1728327996375719936/RW7VBJfD_normal.jpg",
+        "verified": true
+      },
+      "metrics": {
+        "likes": 39,
+        "retweets": 0,
+        "replies": 2,
+        "quotes": 0,
+        "views": 6391,
+        "bookmarks": 0
+      },
+      "createdAt": "Fri Dec 11 23:04:43 +0000 2026",
+      "createdAtLocal": "2026-12-12 07:04",
+      "createdAtISO": "2026-12-11T23:04:43+00:00",
+      "media": [],
+      "urls": [],
+      "isRetweet": false,
+      "retweetedBy": null,
+      "lang": "en",
+      "score": null
+    },
+    {
+      "id": "2131523621499609324",
+      "text": "@kimmonismus This looks really good! The cars look like LEGO :)",
+      "author": {
+        "id": "1684137514024460288",
+        "name": "Kryzern",
+        "screenName": "ethanddsouza",
+        "profileImageUrl": "https://pbs.twimg.com/profile_images/2137310538774233088/r9dEoRob_normal.jpg",
+        "verified": true
+      },
+      "metrics": {
+        "likes": 6,
+        "retweets": 0,
+        "replies": 1,
+        "quotes": 0,
+        "views": 3813,
+        "bookmarks": 0
+      },
+      "createdAt": "Fri Dec 11 22:56:47 +0000 2026",
+      "createdAtLocal": "2026-12-12 06:56",
+      "createdAtISO": "2026-12-11T22:56:47+00:00",
+      "media": [],
+      "urls": [],
+      "isRetweet": false,
+      "retweetedBy": null,
+      "lang": "en",
+      "score": null
+    },
+    {
+      "id": "2131525515307786684",
+      "text": "@ethanddsouza yes, reminds me on the lego games from the early 2000s :)",
+      "author": {
+        "id": "1573399256836309009",
+        "name": "Chubby♨️",
+        "screenName": "kimmonismus",
+        "profileImageUrl": "https://pbs.twimg.com/profile_images/1728327996375719936/RW7VBJfD_normal.jpg",
+        "verified": true
+      },
+      "metrics": {
+        "likes": 6,
+        "retweets": 0,
+        "replies": 0,
+        "quotes": 0,
+        "views": 3507,
+        "bookmarks": 0
+      },
+      "createdAt": "Fri Dec 11 23:04:19 +0000 2026",
+      "createdAtLocal": "2026-12-12 07:04",
+      "createdAtISO": "2026-12-11T23:04:19+00:00",
+      "media": [],
+      "urls": [],
+      "isRetweet": false,
+      "retweetedBy": null,
+      "lang": "en",
+      "score": null
+    }
+  ]
+}

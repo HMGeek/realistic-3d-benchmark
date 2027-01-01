@@ -1,0 +1,43 @@
+{
+  "ok": true,
+  "schema_version": "1",
+  "data": [
+    {
+      "id": "2138892823483310218",
+      "text": "Happy New Year guys! Crayon Humans is now open source.\n\nHere's the repo: https://t.co/IlrPKtKYPe\n\nFeel free to fork it, build your own, and share what you're working on.\nDrop any feedback, I'll keep working on it and adding to it.\nMore demos in replies. https://t.co/8VKMF5DRNS",
+      "author": {
+        "id": "1215867524861943808",
+        "name": "Tushar",
+        "screenName": "TusharXo",
+        "profileImageUrl": "https://pbs.twimg.com/profile_images/2107464141363683328/Hpn24JxI_normal.jpg",
+        "verified": true
+      },
+      "metrics": {
+        "likes": 207,
+        "retweets": 15,
+        "replies": 5,
+        "quotes": 3,
+        "views": 7740,
+        "bookmarks": 303
+      },
+      "createdAt": "Fri Jan 01 06:59:22 +0000 2027",
+      "createdAtLocal": "2027-01-01 14:59",
+      "createdAtISO": "2027-01-01T06:59:22+00:00",
+      "media": [
+        {
+          "type": "video",
+          "url": "https://video.twimg.com/amplify_video/2138887389313650688/vid/avc1/3840x2160/Yrvpj1WscBNEV8vy.mp4?tag=29",
+          "width": 3840,
+          "height": 2160
+        }
+      ],
+      "urls": [
+        "https://github.com/hyp3rclaw/crayon-humans"
+      ],
+      "isRetweet": false,
+      "retweetedBy": null,
+      "lang": "en",
+      "score": null
+    }
+  ]
+}

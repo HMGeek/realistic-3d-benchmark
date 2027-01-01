@@ -1,0 +1,34 @@
+{
+  "ok": true,
+  "schema_version": "1",
+  "data": [
+    {
+      "id": "2138948850073174258",
+      "text": "一句话让 Muse 做游戏，做出来能看不能玩；差的不是提示词。\n\n抖音小站有人靠小游戏单条百万点击、一天涨粉好几万，你丢一句「帮我生成个游戏」，结果画风敷衍、点两下就通关，连竖屏安全区都没顾上。以为提示词不够花，继续堆形容词，越加越像给没施工图的施工队喊口号。\n\nGitHub 上挖到一个 OpenGame，8278 星，2027 年 1 月 1 日更新。它补的就是施工图：25 个可玩模板、9:16 竖屏与 3D / 像素 / 动漫玩法，面向 Claude Code、Codex 等 20+ 编码 Agent，把核心循环、保底、数值、试玩迭代写成可执行技能。抖音生态已有创作者配给 Muse，一句「用 opengame 做一款盲盒游戏」跑通竖屏流程。\n\n上手：装仓库 Skill 到 Agent 技能目录再点名调用；也可先用官方 Cloud 在线改模板，省掉本地 Node 22.18+ 与 Playwright 配置。\n\n适合谁：想给抖音/微信小游戏做低成本原型的创作者，不会写代码也能起步。\n\n避坑：抖音无公开接口，「百万点击」来自生态实测贴非站内统计；模板只管起步，概率与上架合规自己核。\n\n你更愿意让 Muse 替你做「小游戏」还是「带货视频」？二选一，评论区打个 1 或 2。\n\nhttps://t.co/UX4xYSvGtX",
+      "author": {
+        "id": "2114169904261922816",
+        "name": "查无此人",
+        "screenName": "5o2enj",
+        "profileImageUrl": "https://pbs.twimg.com/profile_images/2134296680636010496/xeb9xdRG_normal.jpg",
+        "verified": true
+      },
+      "metrics": {
+        "likes": 1,
+        "retweets": 0,
+        "replies": 0,
+        "quotes": 0,
+        "views": 56,
+        "bookmarks": 0
+      },
+      "createdAt": "Fri Jan 01 10:42:00 +0000 2027",
+      "createdAtLocal": "2027-01-01 18:42",
+      "createdAtISO": "2027-01-01T10:42:00+00:00",
+      "media": [],
+      "urls": [],
+      "isRetweet": false,
+      "retweetedBy": null,
+      "lang": "zh",
+      "score": null
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "ok": true,
+  "schema_version": "1",
+  "data": [
+    {
+      "id": "2138866809675583619",
+      "text": "终于知道为什么别人用 AI 配 Blender 能做出电影级大片，自己跑出来的 3D 模型总有一股塑料味了。\n\n这 4 个 GitHub 项目累计 2.8 万 Star，直接给 AI 补上专业 3D 制作、影视渲染和自动化验证流程。\n\n玩 Codex 和 Claude Code 的直接接上，打头就是英伟达 NVlabs 官方开源的省 Token 狠货：\n\n1. Nanolize（3.3K Star）\n英伟达 NVlabs 官方开源项目，通过代码精简与验证机制降低 Token 消耗，在官方代码生成视频实验中，平均 Token 消耗减少 68.7%，成本降低 53.2%。\nhttps://t.co/jdCC0ZRgwS\n\n2. Blender Agent Skills（7.6K Star）\n提供 28 个专业 Skills 和 45 个自动化工具，涵盖精细建模、写实材质、骨骼绑定、物理模拟、影视运镜和自动化质量检查。\nhttps://t.co/DYX73e4fxI\n\n3. MengTo Skills（14.1K Star）\n将 3D 角色制作、动画、交互设计和游戏开发经验封装成 Skills，让 AI Agent 掌握更专业的视觉创作流程。\nhttps://t.co/ntDXBsFdOq\n\n4. CPP 3D Styles（3K Star）\n收录了 630 种动画视觉风格和 15 部较长的影片示例，为纯代码影视创作提供镜头、光影、动画与视觉风格参考。\nhttps://t.co/x7Nhh8zRsX",
+      "author": {
+        "id": "2130624513436209152",
+        "name": "mugen",
+        "screenName": "mugen_drift",
+        "profileImageUrl": "https://pbs.twimg.com/profile_images/2130625577648607232/rEGo4O-4_normal.jpg",
+        "verified": true
+      },
+      "metrics": {
+        "likes": 22,
+        "retweets": 1,
+        "replies": 5,
+        "quotes": 0,
+        "views": 1599,
+        "bookmarks": 41
+      },
+      "createdAt": "Fri Jan 01 05:16:00 +0000 2027",
+      "createdAtLocal": "2027-01-01 13:16",
+      "createdAtISO": "2027-01-01T05:16:00+00:00",
+      "media": [],
+      "urls": [],
+      "isRetweet": false,
+      "retweetedBy": null,
+      "lang": "zh",
+      "score": null
+    }
+  ]
+}

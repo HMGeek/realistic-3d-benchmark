@@ -1,0 +1,35 @@
+{
+  "group": "B",
+  "file_exists": true,
+  "bytes": 756277,
+  "lines": 5008,
+  "loaded": true,
+  "load_error": null,
+  "load_ms": 2235,
+  "first_frame_ms": 2635,
+  "fps_avg": 58.7,
+  "fps_1pct_low": 30,
+  "frame_p99_ms": 33.3,
+  "frame_max_ms": 34.5,
+  "jank_pct": 0.7,
+  "frames_sampled": 740,
+  "sample_s": 12.6,
+  "js_heap_peak_mb": 15.4,
+  "chrome_rss_peak_mb": 478.8,
+  "interaction_changed": true,
+  "pageerrors": [],
+  "console_errors": [],
+  "gl": {
+    "canvas": true,
+    "w": 1440,
+    "h": 900,
+    "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1, Unspecified Version)",
+    "vendor": "Google Inc. (Apple)"
+  },
+  "body_text": "雨歇南巷\n江南\nAFTER THE RAIN\nW\nA\nS\nD\n移动\n拖动环顾\nH\n隐藏界面",
+  "shot_bytes": [
+    2102422,
+    2102419,
+    2017757
+  ]
+}

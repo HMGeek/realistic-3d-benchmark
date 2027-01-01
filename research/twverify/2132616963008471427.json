@@ -1,0 +1,49 @@
+{
+  "ok": true,
+  "schema_version": "1",
+  "data": [
+    {
+      "id": "2132616963008471427",
+      "text": "GPT-6.3 Astra just turned into a game studio...\n\nthis is f*cking gold for indie devs\n\n20 free GitHub repos, one terminal, and you describe the level while the agent builds it\n\nEngines. Agents. 3D. Worlds. Sound.\n\nLumix Engine → 3D C++ engine with a full editor\nhttps://t.co/5b5wtT9Wc9\n\nArmory → a game engine living inside Blender\nhttps://t.co/96EO0Syh3b\n\nSpartan Engine → real-time engine with path-traced lighting\nhttps://t.co/ALtlGNK6Va\n\nUnity MCP → Codex drives the Unity editor for you\nhttps://t.co/JUfpxAZ8df\n\nUnreal Engine MCP → agents build Unreal scenes and Blueprints\nhttps://t.co/f6auj1egrm\n\nAICommand → type a prompt, Unity runs it\nhttps://t.co/nbn9G84GPK\n\nBlenderGPT → Blender in plain English\nhttps://t.co/9F1an6f4gC\n\nLaigter → normal maps for 2D sprites in one click\nhttps://t.co/uEwXrcVqL7\n\nCube 3D → Roblox's text-to-3D model\nhttps://t.co/MTgorLewJV\n\nLLaMA-Mesh → an LLM that writes 3D meshes\nhttps://t.co/CruZo6M2SQ\n\nInfinigen → photoreal worlds, fully procedural\nhttps://t.co/LC5bnHuLZN\n\nGodot Voxel → voxel terrain for Godot\nhttps://t.co/zhncZGDrJP\n\nInfinite WFC City → an endless procedural city\nhttps://t.co/2u59vegKEP\n\nBark → voices, music and SFX from text\nhttps://t.co/6yYdNCL587\n\nBespoke Synth → a modular synth you patch live\nhttps://t.co/TEP3ipZz4h\n\nHelio → free music sequencer, desktop and mobile\nhttps://t.co/slLkrW5p90\n\nRiffusion → music from spectrograms\nhttps://t.co/jz5FaB2gdl\n\nMirror → multiplayer for Unity\nhttps://t.co/22u0Aq3jT9\n\nFishNet → free Unity networking\nhttps://t.co/IN6aPrtnQK\n\ngodot-ci → Godot builds straight to https://t.co/g3qvjFLVtP\nhttps://t.co/3kXLfkBXCY\n\nsave this before your next game jam",
+      "author": {
+        "id": "1798113716648431616",
+        "name": "noonez",
+        "screenName": "0xnoonez",
+        "profileImageUrl": "https://pbs.twimg.com/profile_images/2065062455621865472/FFnQEB_1_normal.jpg",
+        "verified": true
+      },
+      "metrics": {
+        "likes": 518,
+        "retweets": 45,
+        "replies": 4,
+        "quotes": 0,
+        "views": 50833,
+        "bookmarks": 930
+      },
+      "createdAt": "Mon Dec 14 23:21:20 +0000 2026",
+      "createdAtLocal": "2026-12-15 07:21",
+      "createdAtISO": "2026-12-14T23:21:20+00:00",
+      "media": [
+        {
+          "type": "video",
+          "url": "https://video.twimg.com/amplify_video/2132616807542394880/vid/avc1/1440x1800/QqcRvQKlFZIkHEaM.mp4?tag=29",
+          "width": 1440,
+          "height": 1800
+        }
+      ],
+      "urls": [],
+      "isRetweet": false,
+      "retweetedBy": null,
+      "lang": "en",
+      "score": null,
+      "quotedTweet": {
+        "id": "2132100847135834439",
+        "text": "GPT-6.3 Astra dropped 2 days ago and most people use maybe 30% of it\n\nold 6.2 prompts, ∞ with no finish line, 400K pastes at double price\n\nI wrote the full playbook: 7 moves, 20 prompts, real demos ↓ https://t.co/kHJQKCnnfd",
+        "author": {
+          "screenName": "0xclayo",
+          "name": "clayo"
+        }
+      }
+    }
+  ]
+}
