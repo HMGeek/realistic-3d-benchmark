@@ -25,31 +25,39 @@ GROUPS = [
         "id": "C", "rank": 1, "score": "85", "kind": "skill",
         "skill": "$realistic",
         "url": "https://github.com/Haoming9527/realistic",
-        "title_zh": "C · 一句话 + Realistic 技能",
-        "title_en": "C · One-liner + Realistic",
+        "title_zh": "Realistic",
+        "title_en": "Realistic",
+        "table_zh": "#1 · Realistic",
+        "table_en": "#1 · Realistic",
         "image": "shots/C-scene.jpg", "live": "live/C/index.html",
     },
     {
         "id": "E", "rank": 2, "score": "83", "kind": "skill",
         "skill": "$threejs-cinematic-scenes",
         "url": "https://github.com/michaelheina/threejs-cinematic-skill-for-agents",
-        "title_zh": "E · 一句话 + threejs-cinematic 技能",
-        "title_en": "E · One-liner + threejs-cinematic",
+        "title_zh": "threejs-cinematic",
+        "title_en": "threejs-cinematic",
+        "table_zh": "#2 · threejs-cinematic",
+        "table_en": "#2 · threejs-cinematic",
         "image": "shots/E-scene.jpg", "live": "live/E/index.html",
     },
     {
         "id": "A", "rank": 3, "score": "78", "kind": "plain",
         "skill": "", "url": "https://x.com/hajimetwi3/status/2131660409761399138",
-        "title_zh": "A · 一句话极简提示词（裸 Codex）",
-        "title_en": "A · One-liner Prompt (plain Codex)",
+        "title_zh": "@hajimetwi3 一句话提示词",
+        "title_en": "@hajimetwi3 One-liner Prompt",
+        "table_zh": "#3 · @hajimetwi3 一句话",
+        "table_en": "#3 · @hajimetwi3 One-liner",
         "image": "shots/A-scene.jpg", "live": "live/A/index.html",
         "tweetImage": "tweets/A-tweet.jpg",
     },
     {
         "id": "F", "rank": 4, "score": "76", "kind": "plain",
         "skill": "", "url": "https://x.com/xqc/status/2138920129639408064",
-        "title_zh": "F · @xQc「PBR MATERIALS」提示词",
-        "title_en": "F · @xQc \"PBR MATERIALS\" Prompt",
+        "title_zh": "@xQc「PBR MATERIALS」",
+        "title_en": "@xQc \"PBR MATERIALS\"",
+        "table_zh": "#4 · @xQc PBR MATERIALS",
+        "table_en": "#4 · @xQc PBR MATERIALS",
         "image": "shots/F-scene.jpg", "live": "live/F/index.html",
         "tweetImage": "tweets/F-tweet.jpg",
     },
@@ -57,31 +65,39 @@ GROUPS = [
         "id": "H", "rank": 5, "score": "72", "kind": "skill_pack",
         "skill": "$threejs-skill-router",
         "url": "https://github.com/scottstts/Threejs-Awesome-Graphics-Agent-Skills",
-        "title_zh": "H · 一句话 + Threejs-Awesome-Graphics 技能包",
-        "title_en": "H · One-liner + Threejs-Awesome-Graphics",
+        "title_zh": "Threejs-Awesome-Graphics",
+        "title_en": "Threejs-Awesome-Graphics",
+        "table_zh": "#5 · Threejs-Awesome-Graphics",
+        "table_en": "#5 · Threejs-Awesome-Graphics",
         "image": "shots/H-scene.jpg", "live": "live/H/index.html",
     },
     {
         "id": "G", "rank": 6, "score": "70", "kind": "skill",
         "skill": "$cinematic-3d",
         "url": "https://github.com/ShawnLYZ/cinematic-3d",
-        "title_zh": "G · 一句话 + cinematic-3d 技能",
-        "title_en": "G · One-liner + cinematic-3d",
+        "title_zh": "cinematic-3d",
+        "title_en": "cinematic-3d",
+        "table_zh": "#6 · cinematic-3d",
+        "table_en": "#6 · cinematic-3d",
         "image": "shots/G-scene.jpg", "live": "live/G/index.html",
     },
     {
         "id": "D", "rank": 7, "score": "64", "kind": "skill",
         "skill": "$threejs-scene",
         "url": "https://github.com/Moh4696/open-3d-skills",
-        "title_zh": "D · 一句话 + open-3d-skills（threejs-scene）",
-        "title_en": "D · One-liner + open-3d-skills (threejs-scene)",
+        "title_zh": "open-3d-skills",
+        "title_en": "open-3d-skills",
+        "table_zh": "#7 · open-3d-skills",
+        "table_en": "#7 · open-3d-skills",
         "image": "shots/D-scene.jpg", "live": "live/D/index.html",
     },
     {
         "id": "B", "rank": 8, "score": "59", "kind": "plain",
         "skill": "", "url": "https://x.com/evanpunk2077/status/2132675010368061453",
-        "title_zh": "B · 详细提示词（裸 Codex）",
-        "title_en": "B · Detailed Prompt (plain Codex)",
+        "title_zh": "@evanpunk2077 详细提示词",
+        "title_en": "@evanpunk2077 Detailed Prompt",
+        "table_zh": "#8 · @evanpunk2077 详细词",
+        "table_en": "#8 · @evanpunk2077 Prompt",
         "image": "shots/B-scene.jpg", "live": "live/B/index.html",
         "tweetImage": "tweets/B-tweet.jpg",
     },
@@ -93,6 +109,7 @@ PLAIN_EN = {
     "F": BASE_EN + "\n\n\nPBR MATERIALS\n",
 }
 FORBIDDEN = ["番茄", "咖啡", "灯塔", "天文台", "美术馆", "躲避游戏", "拱桥", "先安装技能"]
+CONDITIONAL = ["如果", "请从", "请先", "然后执行", "以下任务", "if the", "if not", "not installed", "then carry out", "following task", "please install"]
 
 
 def measured_prompt(group_id):
@@ -103,11 +120,11 @@ def install_preamble(group, lang):
     url, skill = group["url"], group["skill"]
     if group["kind"] == "skill_pack":
         if lang == "zh":
-            return f"如果尚未安装技能包，请从 {url} 安装整套 Threejs-Awesome-Graphics 技能包并启用 {skill} 技能，然后执行以下任务：\n\n"
-        return f"If the skill pack is not installed, install the full Threejs-Awesome-Graphics skill pack from {url} and enable the {skill} skill, then carry out the following task:\n\n"
+            return f"从 {url} 安装并启用 {skill}，并从该仓库按需加载该场景相关技能。\n\n"
+        return f"Install and enable {skill} from {url} and load the scene-relevant skills from that repo as needed\n\n"
     if lang == "zh":
-        return f"如果尚未安装技能，请从 {url} 安装并启用 {skill} 技能，然后执行以下任务：\n\n"
-    return f"If the skill is not installed, install and enable the {skill} skill from {url}, then carry out the following task:\n\n"
+        return f"从 {url} 安装并启用 {skill}。\n\n"
+    return f"Install and enable {skill} from {url}\n\n"
 
 
 def expected_prompt(group, lang):
@@ -149,10 +166,20 @@ def targets_from_args(extra):
 def write_prompts(targets):
     for content_path in targets:
         content = json.loads(content_path.read_text(encoding="utf-8"))
+        before = json.loads(json.dumps(content, ensure_ascii=False))
         by_id = {it["id"]: it for s in content["sections"] if s.get("type") == "compare" for it in s.get("items", [])}
         for g in GROUPS:
             it = by_id[g["id"]]
             it["prompt"] = {"zh": expected_prompt(g, "zh"), "en": expected_prompt(g, "en")}
+        # Guard: prompt sync must never touch any non-prompt field.
+        def strip_prompts(doc):
+            d = json.loads(json.dumps(doc, ensure_ascii=False))
+            for sec in d["sections"]:
+                if sec.get("type") in ("compare", "ranking"):
+                    for it in sec.get("items", []):
+                        it.pop("prompt", None)
+            return d
+        assert strip_prompts(before) == strip_prompts(content), "prompt sync modified non-prompt fields"
         content_path.write_text(json.dumps(content, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         html_path = content_path.with_name("index.html")
         html_path.write_text(embed_fallback(html_path.read_text(encoding="utf-8"), content), encoding="utf-8")
@@ -176,13 +203,17 @@ def check_target(content_path, check_urls):
         gid = g["id"]
         assert it["rank"] == g["rank"] and row["rank"] == g["rank"], f"{gid}: rank"
         assert it["score"] == g["score"] and row["cells"][1] == g["score"], f"{gid}: score"
+        assert it.get("id") == gid, f"{gid}: internal id"
         assert it["title"] == {"zh": g["title_zh"], "en": g["title_en"]}, f"{gid}: title"
+        for bad_title in ("裸 Codex", "plain Codex", f"{gid} · "):
+            assert bad_title not in it["title"]["zh"] and bad_title not in it["title"]["en"], f"{gid}: title regression {bad_title!r}"
         assert it["url"] == g["url"], f"{gid}: url"
         assert it["image"] == g["image"] and it["live"] == g["live"], f"{gid}: image/live"
         if "tweetImage" in g:
             assert it.get("tweetImage") == g["tweetImage"], f"{gid}: tweetImage"
-        assert row["cells"][0]["zh"].startswith(f"#{g['rank']} · {gid} · "), f"{gid}: table name"
-        assert row["cells"][0]["en"].startswith(f"#{g['rank']} · {gid} · "), f"{gid}: table name en"
+        assert row["cells"][0] == {"zh": g["table_zh"], "en": g["table_en"]}, f"{gid}: table name"
+        for bad_title in ("裸 Codex", "plain Codex", f"· {gid} · "):
+            assert bad_title not in row["cells"][0]["zh"] and bad_title not in row["cells"][0]["en"], f"{gid}: table name regression {bad_title!r}"
 
         for lang in ("zh", "en"):
             got = it["prompt"][lang]
@@ -195,8 +226,14 @@ def check_target(content_path, check_urls):
                 body = expected_prompt(g, lang).split("\n\n", 1)[1]
                 assert body in got, f"{gid}/{lang}: measured body missing"
                 assert ("用 Three.js" in got) if lang == "zh" else ("Use Three.js" in got), f"{gid}/{lang}: measured body marker missing"
+                for phrase in CONDITIONAL:
+                    assert phrase.lower() not in got.lower(), f"{gid}/{lang}: conditional/transition wording {phrase!r}"
                 if g["kind"] == "skill_pack":
-                    assert ("整套" in got and "full" not in got) if lang == "zh" else ("full" in got and "整套" not in got), f"{gid}/{lang}: full skill pack wording"
+                    if lang == "zh":
+                        assert "按需加载" in got and "该仓库" in got and "整套" not in got, f"{gid}/{lang}: on-demand wording"
+                    else:
+                        assert "as needed" in got and "from that repo" in got and "full skill pack" not in got, f"{gid}/{lang}: on-demand wording"
+                    assert "整套" not in got and "full skill pack" not in got.lower(), f"{gid}/{lang}: must not require full pack"
             else:
                 assert got == measured_prompt(gid) if lang == "zh" else got == PLAIN_EN[gid], f"{gid}/{lang}: plain prompt must stay verbatim"
                 assert "安装" not in got and "install" not in got.lower(), f"{gid}/{lang}: plain prompt must not add install text"
