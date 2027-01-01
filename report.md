@@ -33,24 +33,24 @@ Each generated `runs/{A..H}/index.html` was evaluated sequentially in Chrome via
 - Interactive control checks (drag look + `W` + left arrow) and console/page error count
 
 ### Scoring Rubric
-- **Realism (30 pts)**: Lighting & shadows (6) + Material & texture response (6) + Geometry & scale (5) + Atmosphere & color (5) + Camera & post-processing (4) + Overall photographic impression (4), rated on uniform `1440×900` captures.
-- **Low-Spec Performance (10 pts)**: Average FPS (4) + Frame pacing (2) + Load latency (2) + Memory footprint (2), computed from fixed thresholds.
-- **100-Point Score**: Scaled proportionally from the 40-point total (`Realism + Low-Spec`). Ties break by higher low-spec score, then lower Chrome RSS.
+- **Realism (0–100)**: Overall photographic realism on uniform `1440×900` captures — lighting & shadows, material & texture response, geometry & scale, atmosphere & color, camera & post-processing, and overall photographic impression.
+- **Tie-break**: Higher average frame rate ranks first.
+- Runtime metrics (FPS, load latency, memory) are reported alongside as low-spec reference.
 
 ---
 
 ## 2. Leaderboard (A–H)
 
-| Rank | Approach & Source | Score (/100) | Raw (/40) | Realism (/30) | Low-Spec (/10) | Avg FPS / 1% low | Load | Chrome RSS | Time | Tokens | File Size |
-|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| **#1** | **H · Threejs-Awesome-Graphics** ([repo](https://github.com/scottstts/Threejs-Awesome-Graphics-Agent-Skills)) | **94** | 37.5 | 27.5 (91.7%) | 10 | 60.0 / 53.8 | 1003 ms | 974.5 MB | 17.71 min | 4.16M | 14.58 MB |
-| **#2** | **C · Realistic** ([repo](https://github.com/Haoming9527/realistic)) | **94** | 37.5 | 27.5 (91.7%) | 10 | 60.0 / 53.5 | 932 ms | 1032.5 MB | 25.58 min | 10.69M (+0.42M sub) | 11.39 MB |
-| **#3** | **E · threejs-cinematic** ([repo](https://github.com/michaelheina/threejs-cinematic-skill-for-agents)) | **93** | 37.0 | 27.0 (90.0%) | 10 | 60.0 / 53.5 | 847 ms | 684.0 MB | 13.69 min | 3.13M | 3.88 MB |
-| **#4** | **A · One-liner Prompt** ([post](https://x.com/hajimetwi3/status/2131660409761399138)) | **91** | 36.5 | 26.5 (88.3%) | 10 | 60.0 / 53.5 | 1749 ms | 521.4 MB | 12.74 min | 2.46M | 2.99 MB |
-| **#5** | **F · @xQc "PBR MATERIALS"** ([post](https://x.com/xqc/status/2138920129639408064)) | **91** | 36.5 | 26.5 (88.3%) | 10 | 60.0 / 53.5 | 588 ms | 844.9 MB | 13.04 min | 2.59M | 7.04 MB |
-| **#6** | **G · cinematic-3d** ([repo](https://github.com/ShawnLYZ/cinematic-3d)) | **85** | 34.0 | 26.0 (86.7%) | 8 | 49.5 / 28.4 | 4392 ms | 519.3 MB | 14.80 min | 4.31M | 0.91 MB |
-| **#7** | **B · @evanpunk2077 Detailed Prompt** ([post](https://x.com/evanpunk2077/status/2132675010368061453)) | **84** | 33.5 | 24.5 (81.7%) | 9 | 58.7 / 30.0 | 2235 ms | 478.8 MB | 14.23 min | 2.08M | 0.72 MB |
-| **#8** | **D · open-3d-skills** ([repo](https://github.com/Moh4696/open-3d-skills)) | **80** | 32.0 | 23.0 (76.7%) | 9 | 48.7 / 28.3 | 795 ms | 687.6 MB | 11.66 min | 1.89M | 0.54 MB |
+| Rank | Approach & Source | Score (/100) | Avg FPS / 1% low | Load | Chrome RSS | Time | Tokens | File Size |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| **#1** | **C · Realistic** ([repo](https://github.com/Haoming9527/realistic)) | **85** | 60.0 / 53.5 | 932 ms | 1032.5 MB | 25.58 min | 10.69M (+0.42M sub) | 11.39 MB |
+| **#2** | **E · threejs-cinematic** ([repo](https://github.com/michaelheina/threejs-cinematic-skill-for-agents)) | **83** | 60.0 / 53.5 | 847 ms | 684.0 MB | 13.69 min | 3.13M | 3.88 MB |
+| **#3** | **A · One-liner Prompt** ([post](https://x.com/hajimetwi3/status/2131660409761399138)) | **78** | 60.0 / 53.5 | 1749 ms | 521.4 MB | 12.74 min | 2.46M | 2.99 MB |
+| **#4** | **F · @xQc "PBR MATERIALS"** ([post](https://x.com/xqc/status/2138920129639408064)) | **76** | 60.0 / 53.5 | 588 ms | 844.9 MB | 13.04 min | 2.59M | 7.04 MB |
+| **#5** | **H · Threejs-Awesome-Graphics** ([repo](https://github.com/scottstts/Threejs-Awesome-Graphics-Agent-Skills)) | **72** | 60.0 / 53.8 | 1003 ms | 974.5 MB | 17.71 min | 4.16M | 14.58 MB |
+| **#6** | **G · cinematic-3d** ([repo](https://github.com/ShawnLYZ/cinematic-3d)) | **70** | 49.5 / 28.4 | 4392 ms | 519.3 MB | 14.80 min | 4.31M | 0.91 MB |
+| **#7** | **D · open-3d-skills** ([repo](https://github.com/Moh4696/open-3d-skills)) | **64** | 48.7 / 28.3 | 795 ms | 687.6 MB | 11.66 min | 1.89M | 0.54 MB |
+| **#8** | **B · @evanpunk2077 Detailed Prompt** ([post](https://x.com/evanpunk2077/status/2132675010368061453)) | **59** | 58.7 / 30.0 | 2235 ms | 478.8 MB | 14.23 min | 2.08M | 0.72 MB |
 
 > All 8 scenes ran on `ANGLE Metal Apple M1` with zero console/page errors and verified interactive controls.
 
@@ -73,14 +73,14 @@ Each generated `runs/{A..H}/index.html` was evaluated sequentially in Chrome via
 
 ## 4. Per-Approach Notes
 
-- **#1 · H (`Threejs-Awesome-Graphics`)** — Tied for highest realism (27.5/30) with rain ripples, wet stone specular contrast, arched windows, distant pagoda silhouette, and vines, holding locked 60 FPS (1% low 53.8) and 1.0 s load time. Largest output file (14.58 MB) and 974.5 MB RSS.
-- **#2 · C (`Realistic`)** — Tied for top realism (27.5/30) with natural stone-joint relief, grounded puddle reflections, and subtle wall light falloff across a 45-meter walkable alley at 60 FPS. Longest generation time (25.6 min), highest token budget (10.69M + 0.42M across 6 review subagents), and highest memory footprint (1.03 GB RSS).
-- **#3 · E (`threejs-cinematic`)** — Strong cinematic framing (warm golden backlight, mist, bamboo shadows, bicycle and potted-plant depth) at locked 60 FPS, 3.88 MB HTML, and 684 MB RSS. Well-balanced between visual quality and runtime cost.
-- **#4 · A (`One-liner Prompt`)** — Rich scene composition (lanterns, potted plants, bicycle, storefronts) at locked 60 FPS and low 521 MB RSS from a single sentence, with foliage and surfaces leaning slightly illustrative.
-- **#5 · F (`@xQc "PBR MATERIALS"`)** — Appending `PBR MATERIALS` noticeably improves wood, stone, and wet-surface specular response while keeping 60 FPS and 588 ms DOM load; first-frame texture decode takes 4.3 s and RSS reaches 845 MB.
-- **#6 · G (`cinematic-3d`)** — Natural stone reflections and warm lantern bounce in a compact 0.91 MB file with 519 MB RSS, while heavy post-processing raises load time to 4.39 s and lowers frame rate to 49.5 FPS (6.8% jank).
-- **#7 · B (`@evanpunk2077 Detailed Prompt`)** — Golden-hour backlighting, distant headlights, and rich street props in a 0.72 MB file with the lowest RSS (479 MB); color grading leans high-saturation HDR and 1% low drops to 30 FPS.
-- **#8 · D (`open-3d-skills`)** — Fastest generation (11.7 min), lowest token usage (1.89M), and smallest output (0.54 MB) with atmospheric twilight blue mood and pagoda skyline, but dark exposure and 48.7 FPS (6.9% jank) hold back smoothness.
+- **#1 · C (`Realistic`)** — Highest realism score (85/100): natural stone-joint relief, grounded puddle reflections, subtle wall light falloff, and misty depth across a 45-meter walkable alley at 60 FPS. Longest generation time (25.6 min), highest token budget (10.69M + 0.42M across 6 review subagents), and highest memory footprint (1.03 GB RSS).
+- **#2 · E (`threejs-cinematic`)** — Second-highest realism (83/100) with warm golden backlight, mist, weathered plaster walls, bamboo shadows, and potted-plant depth at locked 60 FPS, 3.88 MB HTML, and 684 MB RSS. Well balanced between visual quality and runtime cost.
+- **#3 · A (`One-liner Prompt`)** — Rich scene composition (lanterns, potted plants, bicycle, storefronts) at locked 60 FPS and low 521 MB RSS from a single sentence (78/100); foliage and some props lean slightly illustrative.
+- **#4 · F (`@xQc "PBR MATERIALS"`)** — Appending `PBR MATERIALS` noticeably improves wood, stone, and wet-surface specular response (76/100) while keeping 60 FPS and 588 ms DOM load; first-frame texture decode takes 4.3 s and RSS reaches 845 MB.
+- **#5 · H (`Threejs-Awesome-Graphics`)** — Layered rain ripples, wet stone reflections, arched windows, distant pagoda silhouette, and vines (72/100) at locked 60 FPS (1% low 53.8) and 1.0 s load time; foreground foliage and repetitive details show some CG regularity, and it is the largest output (14.58 MB) with 974.5 MB RSS.
+- **#6 · G (`cinematic-3d`)** — Natural stone reflections and warm lantern bounce (70/100) in a compact 0.91 MB file with 519 MB RSS, while flat plant geometry and heavy post-processing raise load time to 4.39 s and lower frame rate to 49.5 FPS (6.8% jank).
+- **#7 · D (`open-3d-skills`)** — Fastest generation (11.7 min), lowest token usage (1.89M), and smallest output (0.54 MB) with atmospheric twilight blue mood and pagoda skyline (64/100); flat foreground leaves, dark exposure, and 48.7 FPS (6.9% jank) hold back realism and smoothness.
+- **#8 · B (`@evanpunk2077 Detailed Prompt`)** — Golden-hour backlighting, distant headlights, and rich street props in a 0.72 MB file with the lowest RSS (479 MB) (59/100); oversaturated colors, simplified props, and 1% low at 30 FPS give it a stronger game-render feel.
 
 ---
 
@@ -89,7 +89,7 @@ Each generated `runs/{A..H}/index.html` was evaluated sequentially in Chrome via
 1. **Protect 60 FPS before stacking post-processing**: Five runs (`H`, `C`, `E`, `A`, `F`) held locked 60 FPS on Apple M1; heavier dark-scene post-processing (`D`, `G`) dropped below 50 FPS with ~7% jank frames.
 2. **Material roughness contrast beats raw polygon count**: Wet-vs-matte specular contrast, stone height variation, and restrained warm/cool light separation drove photographic realism far more than dense geometry.
 3. **Balanced daily setup**: `E` (`threejs-cinematic`, 3.88 MB / 684 MB RSS / 60 FPS), `A` (2.99 MB / 521 MB RSS / 60 FPS), and `F` (`PBR MATERIALS`, 7.04 MB / 60 FPS) deliver high visual quality comfortably within 8 GB RAM.
-4. **Maximum realism trade-off**: `H` and `C` reach the top realism tier (94/100) at 11–15 MB single-file sizes, ~1 GB Chrome RSS, and 18–26 minutes of generation.
+4. **Maximum realism trade-off**: `C` and `E` reach the top realism tier (85 and 83 /100) at 3.9–11.4 MB single-file sizes, 684 MB–1.03 GB Chrome RSS, and 13.7–25.6 minutes of generation.
 
 ---
 

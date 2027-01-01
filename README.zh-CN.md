@@ -17,16 +17,16 @@
 
 | 排名 | 方案与出处 | 评分 (/100) | 帧率 (1% low) | 内存 (RSS) | 耗时 | Token | 加载 | 单文件体积 | 实时场景 |
 |---:|---|---:|---:|---:|---:|---:|---:|---:|---|
-| **#1** | **H · Threejs-Awesome-Graphics**（[scottstts/Threejs-Awesome-Graphics-Agent-Skills](https://github.com/scottstts/Threejs-Awesome-Graphics-Agent-Skills)） | **94** | 60 (53.8) | 975 MB | 17.7 分 | 4.16M | 1003 ms | 14.58 MB | [`runs/H/index.html`](runs/H/index.html) |
-| **#2** | **C · Realistic**（[Haoming9527/realistic](https://github.com/Haoming9527/realistic)） | **94** | 60 (53.5) | 1.03 GB | 25.6 分 | 10.69M | 932 ms | 11.39 MB | [`runs/C/index.html`](runs/C/index.html) |
-| **#3** | **E · threejs-cinematic**（[michaelheina/threejs-cinematic-skill-for-agents](https://github.com/michaelheina/threejs-cinematic-skill-for-agents)） | **93** | 60 (53.5) | 684 MB | 13.7 分 | 3.13M | 847 ms | 3.88 MB | [`runs/E/index.html`](runs/E/index.html) |
-| **#4** | **A · 一句话极简提示词**（参考 [@hajimetwi3](https://x.com/hajimetwi3/status/2131660409761399138)） | **91** | 60 (53.5) | 521 MB | 12.7 分 | 2.46M | 1749 ms | 2.99 MB | [`runs/A/index.html`](runs/A/index.html) |
-| **#5** | **F · @xQc「PBR MATERIALS」**（[@xQc 原帖](https://x.com/xqc/status/2138920129639408064)） | **91** | 60 (53.5) | 845 MB | 13.0 分 | 2.59M | 588 ms | 7.04 MB | [`runs/F/index.html`](runs/F/index.html) |
-| **#6** | **G · cinematic-3d**（[ShawnLYZ/cinematic-3d](https://github.com/ShawnLYZ/cinematic-3d)） | **85** | 49.5 (28.4) | 519 MB | 14.8 分 | 4.31M | 4392 ms | 0.91 MB | [`runs/G/index.html`](runs/G/index.html) |
-| **#7** | **B · @evanpunk2077 详细提示词**（[@evanpunk2077 原帖](https://x.com/evanpunk2077/status/2132675010368061453)） | **84** | 58.7 (30.0) | 479 MB | 14.2 分 | 2.08M | 2235 ms | 0.72 MB | [`runs/B/index.html`](runs/B/index.html) |
-| **#8** | **D · open-3d-skills**（[Moh4696/open-3d-skills](https://github.com/Moh4696/open-3d-skills)） | **80** | 48.7 (28.3) | 688 MB | 11.7 分 | 1.89M | 795 ms | 0.54 MB | [`runs/D/index.html`](runs/D/index.html) |
+| **#1** | **C · Realistic**（[Haoming9527/realistic](https://github.com/Haoming9527/realistic)） | **85** | 60 (53.5) | 1.03 GB | 25.6 分 | 10.69M | 932 ms | 11.39 MB | [`runs/C/index.html`](runs/C/index.html) |
+| **#2** | **E · threejs-cinematic**（[michaelheina/threejs-cinematic-skill-for-agents](https://github.com/michaelheina/threejs-cinematic-skill-for-agents)） | **83** | 60 (53.5) | 684 MB | 13.7 分 | 3.13M | 847 ms | 3.88 MB | [`runs/E/index.html`](runs/E/index.html) |
+| **#3** | **A · 一句话极简提示词**（参考 [@hajimetwi3](https://x.com/hajimetwi3/status/2131660409761399138)） | **78** | 60 (53.5) | 521 MB | 12.7 分 | 2.46M | 1749 ms | 2.99 MB | [`runs/A/index.html`](runs/A/index.html) |
+| **#4** | **F · @xQc「PBR MATERIALS」**（[@xQc 原帖](https://x.com/xqc/status/2138920129639408064)） | **76** | 60 (53.5) | 845 MB | 13.0 分 | 2.59M | 588 ms | 7.04 MB | [`runs/F/index.html`](runs/F/index.html) |
+| **#5** | **H · Threejs-Awesome-Graphics**（[scottstts/Threejs-Awesome-Graphics-Agent-Skills](https://github.com/scottstts/Threejs-Awesome-Graphics-Agent-Skills)） | **72** | 60 (53.8) | 975 MB | 17.7 分 | 4.16M | 1003 ms | 14.58 MB | [`runs/H/index.html`](runs/H/index.html) |
+| **#6** | **G · cinematic-3d**（[ShawnLYZ/cinematic-3d](https://github.com/ShawnLYZ/cinematic-3d)） | **70** | 49.5 (28.4) | 519 MB | 14.8 分 | 4.31M | 4392 ms | 0.91 MB | [`runs/G/index.html`](runs/G/index.html) |
+| **#7** | **D · open-3d-skills**（[Moh4696/open-3d-skills](https://github.com/Moh4696/open-3d-skills)） | **64** | 48.7 (28.3) | 688 MB | 11.7 分 | 1.89M | 795 ms | 0.54 MB | [`runs/D/index.html`](runs/D/index.html) |
+| **#8** | **B · @evanpunk2077 详细提示词**（[@evanpunk2077 原帖](https://x.com/evanpunk2077/status/2132675010368061453)） | **59** | 58.7 (30.0) | 479 MB | 14.2 分 | 2.08M | 2235 ms | 0.72 MB | [`runs/B/index.html`](runs/B/index.html) |
 
-> 说明：所有第三方技能与社区提示词均归原作者所有。百分制评分由 40 分制（真实感 30 + 低配性能 10）按比例换算，完整细节见 [report.zh-CN.md](report.zh-CN.md)。
+> 说明：所有第三方技能与社区提示词均归原作者所有。百分制评分为整体真实感得分（0–100，基于统一 `1440×900` 截图评估），同分时参考帧率更高者靠前。完整细节见 [report.zh-CN.md](report.zh-CN.md)。
 
 ---
 

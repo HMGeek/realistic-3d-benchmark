@@ -6,72 +6,6 @@
   "date": "2027-01-01",
   "rank": [
     {
-      "id": "H",
-      "round": 2,
-      "name": "方案 H · 一句话 + Threejs-Awesome-Graphics 技能包",
-      "short": "一句话 + Threejs-Awesome-Graphics",
-      "tool": "Threejs-Awesome-Graphics-Agent-Skills（scottstts）",
-      "tool_url": "https://github.com/scottstts/Threejs-Awesome-Graphics-Agent-Skills",
-      "prompt": "$threejs-skill-router\n\n用 Three.js 写一个单文件 HTML 的写实 3D 场景：雨后黄昏的中国南方窄巷，青石板路面有积水倒影，两侧是白墙黛瓦的老宅和暖黄店灯，第一人称视角可 WASD 走动、鼠标拖动环顾，画面尽量接近实拍，所有代码内联在一个 index.html 里。",
-      "prompt_file": "runs/H/prompt.txt",
-      "finished": true,
-      "exit_code": 0,
-      "duration_s": 1062.48,
-      "duration_min": 17.71,
-      "tokens": {
-        "input": 4127880,
-        "cached_input": 4018312,
-        "output": 32902,
-        "reasoning": 3437,
-        "total": 4160782,
-        "subagent_tokens": null
-      },
-      "commands": 36,
-      "messages": 10,
-      "subagents": 0,
-      "artifact": {
-        "path": "runs/H/index.html",
-        "bytes": 15292423,
-        "lines": 5969,
-        "size_mb": 15.29
-      },
-      "low_spec": {
-        "loaded": true,
-        "load_ms": 1003,
-        "first_frame_ms": 1332,
-        "fps_avg": 60,
-        "fps_1pct_low": 53.8,
-        "frame_p99_ms": 18.6,
-        "frame_max_ms": 18.7,
-        "jank_pct": 0,
-        "js_heap_peak_mb": 179.3,
-        "chrome_rss_peak_mb": 974.5,
-        "interaction_changed": true,
-        "pageerrors": 0,
-        "console_errors": 0,
-        "webgl_renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1, Unspecified Version)"
-      },
-      "realism_scores": {
-        "lighting": 5.5,
-        "materials": 5,
-        "geometry": 5,
-        "atmosphere": 5,
-        "camera": 4,
-        "overall": 3
-      },
-      "realism_total": 27.5,
-      "realism_percent": 91.7,
-      "low_spec_total": 10,
-      "total_score": 37.5,
-      "total_percent": 93.8,
-      "screenshot": "web/shots/H-scene.png",
-      "screenshot_abs": "/Users/xiaoming/orca/workspaces/agent-bench/agent-bench/web/shots/H-scene.png",
-      "conclusion": "Threejs-Awesome-Graphics 技能包把雨面涟漪、湿石反光、圆窗/远塔和暖冷对比做得最完整，真实感并列第一，60fps，但文件 15.3MB、RSS 975MB、耗时 17.7 分钟。",
-      "pros": "雨面涟漪+湿石反光+圆窗/远塔层次最丰富，真实感并列第一；60fps 零卡顿；加载 1.0s",
-      "cons": "文件 15.3MB、JS 堆 179MB、RSS 975MB 偏重；17.7 分钟、4.16M tokens；植被仍略风格化",
-      "rank": 1
-    },
-    {
       "id": "C",
       "round": 1,
       "name": "方案 C · 一句话 + Realistic 技能",
@@ -139,7 +73,8 @@
       "conclusion": "Realistic 技能把石板缝、积水倒影和墙面光感做得最接近实拍，60fps，但文件 11.9MB、内存占用最高，且迭代最久。",
       "pros": "画面真实感第一：石板高低差/水洼倒影/墙面受光最自然；60fps 零卡顿；无报错",
       "cons": "文件 11.9MB、JS 堆 179MB、Chrome RSS 1.03GB 最高；耗时最长（Realistic 自带盲审迭代）",
-      "rank": 2
+      "rank": 1,
+      "realism_100": 85
     },
     {
       "id": "E",
@@ -205,7 +140,8 @@
       "conclusion": "threejs-cinematic 的暖金逆光、竹影和湿石板最像电影剧照，60fps/4MB 轻量，综合最均衡。",
       "pros": "电影感最强：暖金逆光、薄雾、竹影/自行车/花盆层次；60fps 零卡顿；4MB 体积与 684MB 内存均衡",
       "cons": "首帧 1.27s 时仍是加载画面（场景随后出现）；树叶略风格化",
-      "rank": 3
+      "rank": 2,
+      "realism_100": 83
     },
     {
       "id": "A",
@@ -271,7 +207,8 @@
       "conclusion": "一句话就让裸 Codex 交出最完整的巷景，60fps 流畅，但材质偏插画感；综合表现意外地强。",
       "pros": "构图饱满、道具最多（灯笼/盆栽/自行车/招牌）、60fps 流畅、加载 1.7s",
       "cons": "材质与植被略偏插画/CG，暗部与远景层次一般",
-      "rank": 4
+      "rank": 3,
+      "realism_100": 78
     },
     {
       "id": "F",
@@ -337,7 +274,75 @@
       "conclusion": "只加一句 PBR MATERIALS，材质和积水反光明显更扎实，60fps，但首帧 4.3s、文件 7.4MB，植被仍偏平。",
       "pros": "木/石/灯笼的 PBR 材质与湿面反射明显更强；60fps 零卡顿；加载 0.59s 很快",
       "cons": "首帧 4.3s 偏慢（纹理解码）；文件 7.4MB、RSS 845MB 偏重；树叶/盆栽仍偏插画",
-      "rank": 5
+      "rank": 4,
+      "realism_100": 76
+    },
+    {
+      "id": "H",
+      "round": 2,
+      "name": "方案 H · 一句话 + Threejs-Awesome-Graphics 技能包",
+      "short": "一句话 + Threejs-Awesome-Graphics",
+      "tool": "Threejs-Awesome-Graphics-Agent-Skills（scottstts）",
+      "tool_url": "https://github.com/scottstts/Threejs-Awesome-Graphics-Agent-Skills",
+      "prompt": "$threejs-skill-router\n\n用 Three.js 写一个单文件 HTML 的写实 3D 场景：雨后黄昏的中国南方窄巷，青石板路面有积水倒影，两侧是白墙黛瓦的老宅和暖黄店灯，第一人称视角可 WASD 走动、鼠标拖动环顾，画面尽量接近实拍，所有代码内联在一个 index.html 里。",
+      "prompt_file": "runs/H/prompt.txt",
+      "finished": true,
+      "exit_code": 0,
+      "duration_s": 1062.48,
+      "duration_min": 17.71,
+      "tokens": {
+        "input": 4127880,
+        "cached_input": 4018312,
+        "output": 32902,
+        "reasoning": 3437,
+        "total": 4160782,
+        "subagent_tokens": null
+      },
+      "commands": 36,
+      "messages": 10,
+      "subagents": 0,
+      "artifact": {
+        "path": "runs/H/index.html",
+        "bytes": 15292423,
+        "lines": 5969,
+        "size_mb": 15.29
+      },
+      "low_spec": {
+        "loaded": true,
+        "load_ms": 1003,
+        "first_frame_ms": 1332,
+        "fps_avg": 60,
+        "fps_1pct_low": 53.8,
+        "frame_p99_ms": 18.6,
+        "frame_max_ms": 18.7,
+        "jank_pct": 0,
+        "js_heap_peak_mb": 179.3,
+        "chrome_rss_peak_mb": 974.5,
+        "interaction_changed": true,
+        "pageerrors": 0,
+        "console_errors": 0,
+        "webgl_renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1, Unspecified Version)"
+      },
+      "realism_scores": {
+        "lighting": 5.5,
+        "materials": 5,
+        "geometry": 5,
+        "atmosphere": 5,
+        "camera": 4,
+        "overall": 3
+      },
+      "realism_total": 27.5,
+      "realism_percent": 91.7,
+      "low_spec_total": 10,
+      "total_score": 37.5,
+      "total_percent": 93.8,
+      "screenshot": "web/shots/H-scene.png",
+      "screenshot_abs": "/Users/xiaoming/orca/workspaces/agent-bench/agent-bench/web/shots/H-scene.png",
+      "conclusion": "Threejs-Awesome-Graphics 技能包把雨面涟漪、湿石反光、圆窗/远塔和暖冷对比做得最完整，真实感 72/100，60fps，但文件 15.3MB、RSS 975MB、耗时 17.7 分钟。",
+      "pros": "雨面涟漪+湿石反光+圆窗/远塔层次最丰富，真实感 72/100；60fps 零卡顿；加载 1.0s",
+      "cons": "文件 15.3MB、JS 堆 179MB、RSS 975MB 偏重；17.7 分钟、4.16M tokens；植被仍略风格化",
+      "rank": 5,
+      "realism_100": 72
     },
     {
       "id": "G",
@@ -403,73 +408,8 @@
       "conclusion": "cinematic-3d 的石板/灯笼光影和自然黄昏感很稳，但后期开销让加载 4.4s、只有 49.5fps，低配最吃亏。",
       "pros": "石板与湿面反射、灯笼暖光自然；文件 0.95MB、RSS 519MB 全场最低；0 报错",
       "cons": "加载 4.39s、首帧 4.94s 最慢；平均 49.5fps、1% low 28.4fps、6.8% 卡顿帧（后期开销）",
-      "rank": 6
-    },
-    {
-      "id": "B",
-      "round": 1,
-      "name": "方案 B · 详细提示词（裸 Codex）",
-      "short": "详细提示词",
-      "tool": "Codex CLI（无技能）",
-      "tool_url": "https://github.com/openai/codex",
-      "prompt": "用 Three.js 写一个单文件 HTML 的写实 3D 场景，所有代码内联在 index.html 里，不依赖外部网络，浏览器打开即可运行。\n\n场景：中国南方老城区雨刚停的窄巷，微弯的青石板加修补柏油路面，中央留一条连起来的积水倒影；两侧是粉墙黛瓦的老宅，带雨渍、墙脚青苔、木格窗、旧空调、锈水管、老电线和靠墙的旧自行车；右侧一家暖黄灯光的小店，旧木匾配红灯笼；巷尾远处露出一对暖色车灯。\n\n光照与氛围：雨后黄金时刻过渡到蓝调时刻，巷尾上方留开阔天空；冷蓝灰天光与暖黄店灯、红灯笼、车灯形成色温对比，晚霞和灯光在积水里拉出长倒影；暗部保留木纹和墙面层次，亮处不过曝，巷尾加一层很薄的湿雾。\n\n材质：重点表现湿润积水的强镜面反射，以及哑光斑驳白墙、旧木、干石板之间的粗糙度反差，避免 CG 塑料感。\n\n相机与交互：第一人称视角，视线高度约 1.55 米，轻微步态晃动、平滑自动曝光、轻微胶片颗粒；支持 WASD 或方向键行走、鼠标拖动环顾，H 隐藏界面。",
-      "prompt_file": "runs/B/prompt.txt",
-      "finished": true,
-      "exit_code": 0,
-      "duration_s": 853.79,
-      "duration_min": 14.23,
-      "tokens": {
-        "input": 2042682,
-        "cached_input": 1960350,
-        "output": 34501,
-        "reasoning": 2990,
-        "total": 2077183,
-        "subagent_tokens": null
-      },
-      "commands": 23,
-      "messages": 10,
-      "subagents": 0,
-      "artifact": {
-        "path": "runs/B/index.html",
-        "bytes": 756277,
-        "lines": 5008,
-        "size_mb": 0.76
-      },
-      "low_spec": {
-        "loaded": true,
-        "load_ms": 2235,
-        "first_frame_ms": 2635,
-        "fps_avg": 58.7,
-        "fps_1pct_low": 30,
-        "frame_p99_ms": 33.3,
-        "frame_max_ms": 34.5,
-        "jank_pct": 0.7,
-        "js_heap_peak_mb": 15.4,
-        "chrome_rss_peak_mb": 478.8,
-        "interaction_changed": true,
-        "pageerrors": 0,
-        "console_errors": 0,
-        "webgl_renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1, Unspecified Version)"
-      },
-      "realism_scores": {
-        "lighting": 4.5,
-        "materials": 4,
-        "geometry": 4.5,
-        "atmosphere": 4.5,
-        "camera": 4,
-        "overall": 3
-      },
-      "realism_total": 24.5,
-      "realism_percent": 81.7,
-      "low_spec_total": 9,
-      "total_score": 33.5,
-      "total_percent": 83.8,
-      "screenshot": "web/shots/B-scene.png",
-      "screenshot_abs": "/Users/xiaoming/orca/workspaces/agent-bench/agent-bench/web/shots/B-scene.png",
-      "conclusion": "详细提示词把黄昏车灯和积水倒影拉满，构图最抓眼，但 HDR/饱和偏 CG，1% low 掉到 30fps。",
-      "pros": "黄金时刻逆光+车灯倒影最抢眼，生活细节丰富（空调/电线/车），首帧 2.6s",
-      "cons": "天空和色彩偏 HDR/CG 感，1% low 30fps、p99 33ms 有轻微卡顿",
-      "rank": 7
+      "rank": 6,
+      "realism_100": 70
     },
     {
       "id": "D",
@@ -535,15 +475,83 @@
       "conclusion": "open-3d-skills 的蓝调氛围和宝塔轮廓很有戏，但整体偏暗、偏游戏感，48.7fps + 6.9% 卡顿是低配短板。",
       "pros": "蓝调氛围强、宝塔/酒坛/植物细节多；文件最小 548KB、加载最快 0.8s",
       "cons": "画面偏暗偏游戏感；48.7fps、1% low 28.3fps、6.9% 帧 >33ms，低配流畅度最弱",
-      "rank": 8
+      "rank": 7,
+      "realism_100": 64
+    },
+    {
+      "id": "B",
+      "round": 1,
+      "name": "方案 B · 详细提示词（裸 Codex）",
+      "short": "详细提示词",
+      "tool": "Codex CLI（无技能）",
+      "tool_url": "https://github.com/openai/codex",
+      "prompt": "用 Three.js 写一个单文件 HTML 的写实 3D 场景，所有代码内联在 index.html 里，不依赖外部网络，浏览器打开即可运行。\n\n场景：中国南方老城区雨刚停的窄巷，微弯的青石板加修补柏油路面，中央留一条连起来的积水倒影；两侧是粉墙黛瓦的老宅，带雨渍、墙脚青苔、木格窗、旧空调、锈水管、老电线和靠墙的旧自行车；右侧一家暖黄灯光的小店，旧木匾配红灯笼；巷尾远处露出一对暖色车灯。\n\n光照与氛围：雨后黄金时刻过渡到蓝调时刻，巷尾上方留开阔天空；冷蓝灰天光与暖黄店灯、红灯笼、车灯形成色温对比，晚霞和灯光在积水里拉出长倒影；暗部保留木纹和墙面层次，亮处不过曝，巷尾加一层很薄的湿雾。\n\n材质：重点表现湿润积水的强镜面反射，以及哑光斑驳白墙、旧木、干石板之间的粗糙度反差，避免 CG 塑料感。\n\n相机与交互：第一人称视角，视线高度约 1.55 米，轻微步态晃动、平滑自动曝光、轻微胶片颗粒；支持 WASD 或方向键行走、鼠标拖动环顾，H 隐藏界面。",
+      "prompt_file": "runs/B/prompt.txt",
+      "finished": true,
+      "exit_code": 0,
+      "duration_s": 853.79,
+      "duration_min": 14.23,
+      "tokens": {
+        "input": 2042682,
+        "cached_input": 1960350,
+        "output": 34501,
+        "reasoning": 2990,
+        "total": 2077183,
+        "subagent_tokens": null
+      },
+      "commands": 23,
+      "messages": 10,
+      "subagents": 0,
+      "artifact": {
+        "path": "runs/B/index.html",
+        "bytes": 756277,
+        "lines": 5008,
+        "size_mb": 0.76
+      },
+      "low_spec": {
+        "loaded": true,
+        "load_ms": 2235,
+        "first_frame_ms": 2635,
+        "fps_avg": 58.7,
+        "fps_1pct_low": 30,
+        "frame_p99_ms": 33.3,
+        "frame_max_ms": 34.5,
+        "jank_pct": 0.7,
+        "js_heap_peak_mb": 15.4,
+        "chrome_rss_peak_mb": 478.8,
+        "interaction_changed": true,
+        "pageerrors": 0,
+        "console_errors": 0,
+        "webgl_renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1, Unspecified Version)"
+      },
+      "realism_scores": {
+        "lighting": 4.5,
+        "materials": 4,
+        "geometry": 4.5,
+        "atmosphere": 4.5,
+        "camera": 4,
+        "overall": 3
+      },
+      "realism_total": 24.5,
+      "realism_percent": 81.7,
+      "low_spec_total": 9,
+      "total_score": 33.5,
+      "total_percent": 83.8,
+      "screenshot": "web/shots/B-scene.png",
+      "screenshot_abs": "/Users/xiaoming/orca/workspaces/agent-bench/agent-bench/web/shots/B-scene.png",
+      "conclusion": "详细提示词把黄昏车灯和积水倒影拉满，构图最抓眼，但 HDR/饱和偏 CG，1% low 掉到 30fps。",
+      "pros": "黄金时刻逆光+车灯倒影最抢眼，生活细节丰富（空调/电线/车），首帧 2.6s",
+      "cons": "天空和色彩偏 HDR/CG 感，1% low 30fps、p99 33ms 有轻微卡顿",
+      "rank": 8,
+      "realism_100": 59
     }
   ],
   "notes": [
     "所有组统一 gpt-6.3-astra、effort high、同一台 M1 8GB、同一题目、同批并行启动；无硬超时。",
     "第一轮 A–E（2027-01-01 19:21–19:47）：A 一句话极简、B 详细提示词、C +Realistic、D +open-3d-skills、E +threejs-cinematic。",
     "第二轮 F–H（2027-01-01 21:01–）：F xQc 帖「PBR MATERIALS」提示词加法、G +cinematic-3d、H +Threejs-Awesome-Graphics-Agent-Skills。",
-    "真实感 30 分 = 光照阴影6 + 材质纹理6 + 几何尺度5 + 氛围色彩5 + 镜头后处理4 + 整体像照片4，换算百分制 = 真实感/30×100；低配 10 分 = FPS4 + 卡顿2 + 加载2 + 内存2；总分 /40。",
-    "评分为本机 1440×900 截图按同一 rubric 的人工打分，供参考；耗时/token/FPS/加载/内存为实测值。",
+    "真实感 0–100 分基于统一 1440×900 截图评估（光照阴影、材质纹理、几何尺度、氛围色彩、镜头后处理、整体照片感）；同分时参考帧率更高者靠前。",
+    "评分基于本机 1440×900 截图的真实感盲评，供参考；耗时/token/FPS/加载/内存为实测值。",
     "token 为 Codex JSONL turn.completed 的 input_tokens + output_tokens；C 另有 6 个子代理 rollout 约 0.42M tokens 单列。"
   ]
 }

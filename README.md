@@ -17,16 +17,16 @@ All 8 runs (`A–H`) generated a self-contained single-file Three.js HTML scene 
 
 | Rank | Approach & Source | Score (/100) | FPS (1% low) | RAM (RSS) | Time | Tokens | Load | File Size | Live HTML |
 |---:|---|---:|---:|---:|---:|---:|---:|---:|---|
-| **#1** | **H · Threejs-Awesome-Graphics** ([scottstts/Threejs-Awesome-Graphics-Agent-Skills](https://github.com/scottstts/Threejs-Awesome-Graphics-Agent-Skills)) | **94** | 60 (53.8) | 975 MB | 17.7 min | 4.16M | 1003 ms | 14.58 MB | [`runs/H/index.html`](runs/H/index.html) |
-| **#2** | **C · Realistic** ([Haoming9527/realistic](https://github.com/Haoming9527/realistic)) | **94** | 60 (53.5) | 1.03 GB | 25.6 min | 10.69M | 932 ms | 11.39 MB | [`runs/C/index.html`](runs/C/index.html) |
-| **#3** | **E · threejs-cinematic** ([michaelheina/threejs-cinematic-skill-for-agents](https://github.com/michaelheina/threejs-cinematic-skill-for-agents)) | **93** | 60 (53.5) | 684 MB | 13.7 min | 3.13M | 847 ms | 3.88 MB | [`runs/E/index.html`](runs/E/index.html) |
-| **#4** | **A · One-liner Prompt** (inspired by [@hajimetwi3](https://x.com/hajimetwi3/status/2131660409761399138)) | **91** | 60 (53.5) | 521 MB | 12.7 min | 2.46M | 1749 ms | 2.99 MB | [`runs/A/index.html`](runs/A/index.html) |
-| **#5** | **F · @xQc "PBR MATERIALS"** ([@xQc post](https://x.com/xqc/status/2138920129639408064)) | **91** | 60 (53.5) | 845 MB | 13.0 min | 2.59M | 588 ms | 7.04 MB | [`runs/F/index.html`](runs/F/index.html) |
-| **#6** | **G · cinematic-3d** ([ShawnLYZ/cinematic-3d](https://github.com/ShawnLYZ/cinematic-3d)) | **85** | 49.5 (28.4) | 519 MB | 14.8 min | 4.31M | 4392 ms | 0.91 MB | [`runs/G/index.html`](runs/G/index.html) |
-| **#7** | **B · @evanpunk2077 Detailed Prompt** ([@evanpunk2077 post](https://x.com/evanpunk2077/status/2132675010368061453)) | **84** | 58.7 (30.0) | 479 MB | 14.2 min | 2.08M | 2235 ms | 0.72 MB | [`runs/B/index.html`](runs/B/index.html) |
-| **#8** | **D · open-3d-skills** ([Moh4696/open-3d-skills](https://github.com/Moh4696/open-3d-skills)) | **80** | 48.7 (28.3) | 688 MB | 11.7 min | 1.89M | 795 ms | 0.54 MB | [`runs/D/index.html`](runs/D/index.html) |
+| **#1** | **C · Realistic** ([Haoming9527/realistic](https://github.com/Haoming9527/realistic)) | **85** | 60 (53.5) | 1.03 GB | 25.6 min | 10.69M | 932 ms | 11.39 MB | [`runs/C/index.html`](runs/C/index.html) |
+| **#2** | **E · threejs-cinematic** ([michaelheina/threejs-cinematic-skill-for-agents](https://github.com/michaelheina/threejs-cinematic-skill-for-agents)) | **83** | 60 (53.5) | 684 MB | 13.7 min | 3.13M | 847 ms | 3.88 MB | [`runs/E/index.html`](runs/E/index.html) |
+| **#3** | **A · One-liner Prompt** (inspired by [@hajimetwi3](https://x.com/hajimetwi3/status/2131660409761399138)) | **78** | 60 (53.5) | 521 MB | 12.7 min | 2.46M | 1749 ms | 2.99 MB | [`runs/A/index.html`](runs/A/index.html) |
+| **#4** | **F · @xQc "PBR MATERIALS"** ([@xQc post](https://x.com/xqc/status/2138920129639408064)) | **76** | 60 (53.5) | 845 MB | 13.0 min | 2.59M | 588 ms | 7.04 MB | [`runs/F/index.html`](runs/F/index.html) |
+| **#5** | **H · Threejs-Awesome-Graphics** ([scottstts/Threejs-Awesome-Graphics-Agent-Skills](https://github.com/scottstts/Threejs-Awesome-Graphics-Agent-Skills)) | **72** | 60 (53.8) | 975 MB | 17.7 min | 4.16M | 1003 ms | 14.58 MB | [`runs/H/index.html`](runs/H/index.html) |
+| **#6** | **G · cinematic-3d** ([ShawnLYZ/cinematic-3d](https://github.com/ShawnLYZ/cinematic-3d)) | **70** | 49.5 (28.4) | 519 MB | 14.8 min | 4.31M | 4392 ms | 0.91 MB | [`runs/G/index.html`](runs/G/index.html) |
+| **#7** | **D · open-3d-skills** ([Moh4696/open-3d-skills](https://github.com/Moh4696/open-3d-skills)) | **64** | 48.7 (28.3) | 688 MB | 11.7 min | 1.89M | 795 ms | 0.54 MB | [`runs/D/index.html`](runs/D/index.html) |
+| **#8** | **B · @evanpunk2077 Detailed Prompt** ([@evanpunk2077 post](https://x.com/evanpunk2077/status/2132675010368061453)) | **59** | 58.7 (30.0) | 479 MB | 14.2 min | 2.08M | 2235 ms | 0.72 MB | [`runs/B/index.html`](runs/B/index.html) |
 
-> **Credits & Scoring**: All third-party skills and community prompts belong to their respective authors. The 100-point score scales the 40-point rubric (`Realism /30 + Low-Spec Performance /10`). See [report.md](report.md) for full details.
+> **Credits & Scoring**: All third-party skills and community prompts belong to their respective authors. The 100-point score rates overall visual realism (0–100) on uniform `1440×900` captures; ties break by higher frame rate. See [report.md](report.md) for full details.
 
 ---
 
